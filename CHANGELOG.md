@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.3-1.270.5] - 2026-12-01
+### :bug: Bug Fixes
+- [`3059bdf`](https://github.com/klikli-dev/occultism/commit/3059bdf6e89c8fb0a471928d9a42e796a90b0567) - freeze during world generation preparation when JEI is not installed *(PR [#1755](https://github.com/klikli-dev/occultism/pull/1755) by [@Geometror](https://github.com/Geometror))*
+
+
 ## [release/v26.3-1.270.4] - 2026-11-29
 ### :bug: Bug Fixes
 - [`09f7399`](https://github.com/klikli-dev/occultism/commit/09f73998f7605ab30abb181809c309280cbcb7a1) - populate copied inventory handler when syncing sacrificial bowls *(PR [#1754](https://github.com/klikli-dev/occultism/pull/1754) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -3144,3 +3149,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-1.270.2]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.270.0...release/v26.3-1.270.2
 [release/v26.3-1.270.3]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.270.2...release/v26.3-1.270.3
 [release/v26.3-1.270.4]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.270.3...release/v26.3-1.270.4
+[release/v26.3-1.270.5]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.270.4...release/v26.3-1.270.5
