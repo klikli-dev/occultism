@@ -64,15 +64,13 @@ import java.util.List;
 public class JeiPlugin implements IModPlugin {
 
     protected static IJeiRuntime runtime;
-    private static RecipeMap syncedRecipes = RecipeMap.EMPTY;
-    private static List<BattlefieldRecipeJEI> battlefieldRecipeJEI = new ArrayList<>();
 
     public static IJeiRuntime getJeiRuntime() {
         return runtime;
     }
 
     public static RecipeMap getSyncedRecipes() {
-        return syncedRecipes;
+        return ClientRecipeSync.syncedRecipes;
     }
 
     @Override
@@ -95,13 +93,14 @@ public class JeiPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(RecipeTypes.CRAFTING, BoundBookRecipeMaker.createRecipes());
 
+        RecipeMap syncedRecipes = getSyncedRecipes();
         registration.addRecipes(JeiRecipeTypes.SPIRIT_FIRE, this.getRecipes(syncedRecipes, OccultismRecipes.SPIRIT_FIRE_TYPE.get()));
         registration.addRecipes(JeiRecipeTypes.CRUSHING, this.getRecipes(syncedRecipes, OccultismRecipes.CRUSHING_TYPE.get()));
         registration.addRecipes(JeiRecipeTypes.CRYSTALLIZE, this.getRecipes(syncedRecipes, OccultismRecipes.CRYSTALLIZE_TYPE.get()));
         registration.addRecipes(JeiRecipeTypes.SPIRIT_TRADE, this.getRecipes(syncedRecipes, OccultismRecipes.SPIRIT_TRADE_TYPE.get()));
         registration.addRecipes(JeiRecipeTypes.MINER, this.getRecipes(syncedRecipes, OccultismRecipes.MINER_TYPE.get()));
         registration.addRecipes(JeiRecipeTypes.RITUAL, this.getRecipes(syncedRecipes, OccultismRecipes.RITUAL_TYPE.get()));
-        registration.addRecipes(BattlefieldRecipeCategory.TYPE, battlefieldRecipeJEI);
+        registration.addRecipes(BattlefieldRecipeCategory.TYPE, ClientRecipeSync.battlefieldRecipes);
 
         this.registerIngredientInfo(registration, OccultismItems.TALLOW.get());
         this.registerIngredientInfo(registration, OccultismBlocks.OTHERSTONE.get());
@@ -213,15 +212,18 @@ public class JeiPlugin implements IModPlugin {
 
     @EventBusSubscriber(modid = Occultism.MODID, value = Dist.CLIENT)
     public static class ClientRecipeSync {
+        private static RecipeMap syncedRecipes = RecipeMap.EMPTY;
+        private static List<BattlefieldRecipeJEI> battlefieldRecipes = new ArrayList<>();
+
         @SubscribeEvent
         public static void onRecipesReceived(RecipesReceivedEvent event) {
             syncedRecipes = event.getRecipeMap();
-            battlefieldRecipeJEI = BattlefieldRecipeJEI.getClientRecipes();
+            battlefieldRecipes = BattlefieldRecipeJEI.getClientRecipes();
         }
 
         @SubscribeEvent
         public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
-            battlefieldRecipeJEI = new ArrayList<>();
+            battlefieldRecipes = new ArrayList<>();
             BattlefieldRecipeJEI.setClientRecipes(new ArrayList<>());
         }
     }
