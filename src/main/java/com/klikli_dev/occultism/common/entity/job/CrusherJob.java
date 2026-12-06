@@ -31,6 +31,7 @@ import com.klikli_dev.occultism.crafting.recipe.TieredSingleRecipeInput;
 import com.klikli_dev.occultism.registry.OccultismBlocks;
 import com.klikli_dev.occultism.registry.OccultismRecipes;
 import com.klikli_dev.occultism.registry.OccultismSounds;
+import com.klikli_dev.occultism.util.RandomUtil;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
@@ -115,6 +116,7 @@ public class CrusherJob extends SpiritJob {
         ItemStack handHeld = this.entity.getItemInHand(InteractionHand.MAIN_HAND);
         var recipeInput = new TieredSingleRecipeInput(handHeld, this.tier.get());
         Level level = this.entity.level();
+        var random = this.entity.getRandom();
 
         if (!this.currentRecipe.isPresent() && !handHeld.isEmpty()) {
             this.currentRecipe = level.getRecipeManager().getRecipeFor(OccultismRecipes.CRUSHING_TYPE.get(),
@@ -125,7 +127,7 @@ public class CrusherJob extends SpiritJob {
                 //play crushing sound
                 level
                         .playSound(null, this.entity.blockPosition(), OccultismSounds.CRUNCHING.get(), SoundSource.NEUTRAL, 1f,
-                                1 + 0.5f * this.entity.getRandom().nextFloat());
+                                1 + 0.5f * random.nextFloat());
             } else {
                 //if no recipe is found, drop hand held item as we can't process it
                 this.entity.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -156,7 +158,7 @@ public class CrusherJob extends SpiritJob {
                 if (this.crushingTimer % 40 == 0) {
                     level.playSound(null, this.entity.blockPosition(), OccultismSounds.CRUNCHING.get(),
                             SoundSource.NEUTRAL, 1f,
-                            1 + 0.5f * this.entity.getRandom().nextFloat());
+                            1 + 0.5f * random.nextFloat());
                 }
 
                 if (this.crushingTimer >= this.currentRecipe.get().value().getCrushingTime() * this.crushingTimeMultiplier.get()) {
@@ -169,7 +171,7 @@ public class CrusherJob extends SpiritJob {
                     if (this.currentRecipe.get().value().getIgnoreCrushingMultiplier())
                         outputMultiplier = 1;
                     int a = Math.min(this.operationCount.get(), handHeld.getCount());
-                    result.setCount((int) (result.getCount() * a * outputMultiplier));
+                    result.setCount((int) RandomUtil.stochasticRound((long) result.getCount() * a * outputMultiplier, random));
                     ItemStack inputCopy = handHeld.copy();
                     inputCopy.setCount(a);
                     handHeld.shrink(a);
