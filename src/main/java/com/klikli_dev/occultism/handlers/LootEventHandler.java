@@ -60,6 +60,7 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 public class LootEventHandler {
 
     private static final int BLACKSMITH_REPAIR_PER_CHARGE = 2;
+    private static final long NO_REPAIR_TARGET = -1;
 
     @SubscribeEvent
     public static void onExpDrop(LivingExperienceDropEvent event) {
@@ -83,11 +84,11 @@ public class LootEventHandler {
 
         ItemEntity entity = event.getItemEntity();
         ItemStack stack = entity.getItem();
-
-        if ((event.canPickup().isDefault() && entity.hasPickUpDelay())
-                || event.canPickup().isFalse())
-            return;
         if (!(stack.is(Tags.Items.COBBLESTONES) || stack.is(Tags.Items.STONES)))
+            return;
+
+        var pickup = event.canPickup();
+        if (pickup.isFalse() || (pickup.isDefault() && entity.hasPickUpDelay()))
             return;
 
         Player player = event.getPlayer();
@@ -100,14 +101,16 @@ public class LootEventHandler {
             return;
 
         long charges = (long) RandomUtil.stochasticRound(stack.getCount() * chargesPerStone, player.getRandom());
-        if (charges == 0)
+        long repairBudget = Math.min(charges, Long.MAX_VALUE / BLACKSMITH_REPAIR_PER_CHARGE)
+                * BLACKSMITH_REPAIR_PER_CHARGE;
+        long remainingRepair = repairEquipment(player, repairBudget);
+        if (remainingRepair == NO_REPAIR_TARGET)
             return;
 
-        long chargesUsed = charges - repairEquipment(player, charges);
-        if (chargesUsed == 0)
-            return;
-
-        int stonesUsed = (int) Math.min(stack.getCount(), Math.ceil(chargesUsed / chargesPerStone));
+        long chargesUsed = Math.ceilDiv(repairBudget - remainingRepair, BLACKSMITH_REPAIR_PER_CHARGE);
+        // An eligible repair attempt consumes the offered stones even if the roll grants no charges.
+        int stonesUsed = repairBudget == 0 ? stack.getCount()
+                : (int) Math.min(stack.getCount(), Math.ceil(chargesUsed / chargesPerStone));
 
         stack.shrink(stonesUsed);
         if (stack.isEmpty()) {
@@ -116,20 +119,22 @@ public class LootEventHandler {
         }
     }
 
-    private static long repairEquipment(Player player, long charges) {
+    private static long repairEquipment(Player player, long remainingRepair) {
+        boolean hasRepairTarget = false;
         for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
             if (!stack.isDamaged())
                 continue;
 
+            hasRepairTarget = true;
             int damage = stack.getDamageValue();
-            long chargesNeeded = (damage + (long) BLACKSMITH_REPAIR_PER_CHARGE - 1) / BLACKSMITH_REPAIR_PER_CHARGE;
-            long used = Math.min(charges, chargesNeeded);
-            stack.setDamageValue((int) (damage - used * BLACKSMITH_REPAIR_PER_CHARGE));
-            charges -= used;
-            if (charges == 0)
+            int repair = (int) Math.min(damage, remainingRepair);
+            if (repair > 0)
+                stack.setDamageValue(damage - repair);
+            remainingRepair -= repair;
+            if (remainingRepair == 0)
                 break;
         }
-        return charges;
+        return hasRepairTarget ? remainingRepair : NO_REPAIR_TARGET;
     }
 
     @SubscribeEvent
