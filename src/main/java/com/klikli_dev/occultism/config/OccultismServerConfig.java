@@ -310,7 +310,7 @@ public class OccultismServerConfig {
                             "The duration of slow falling effect given by Drikwing Familiar in seconds.")
                     .defineInRange("drikwingFamiliarSlowFallingSeconds", 15, 0, Integer.MAX_VALUE);
             this.blacksmithFamiliarRepairChance = builder.comment(
-                            "The chance for a blacksmith familiar to repair an item (by 2 durability) whenever stone is picked up. 1.0 = 100%, 0.0 = 0%.")
+                            "The chance per stone picked up for a blacksmith familiar to repair equipment by 2 durability. 1.0 = 100%, 0.0 = 0%.")
                     .defineInRange("blacksmithFamiliarRepairChance", 0.33, 0.0, Double.MAX_VALUE);
             this.blacksmithFamiliarUpgradeCost = builder.comment(
                             "The amount of iron required for a blacksmith familiar to upgrade another familiar.")
