@@ -31,6 +31,7 @@ import com.klikli_dev.occultism.crafting.recipe.TieredSingleRecipeInput;
 import com.klikli_dev.occultism.registry.OccultismBlocks;
 import com.klikli_dev.occultism.registry.OccultismRecipes;
 import com.klikli_dev.occultism.util.ItemTransferUtil;
+import com.klikli_dev.occultism.util.RandomUtil;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.particles.ParticleTypes;
@@ -115,6 +116,7 @@ public class CrystallizerJob extends FilterableProcessingSpiritJob {
         ItemStack handHeld = this.entity.getItemInHand(InteractionHand.MAIN_HAND);
         var recipeInput = new TieredSingleRecipeInput(handHeld, this.tier.get());
         Level level = this.entity.level();
+        var random = this.entity.getRandom();
 
         if (!this.currentRecipe.isPresent() && !handHeld.isEmpty()) {
             this.currentRecipe = ((ServerLevel) level).recipeAccess().getRecipeFor(OccultismRecipes.CRYSTALLIZE_TYPE.get(),
@@ -124,7 +126,7 @@ public class CrystallizerJob extends FilterableProcessingSpiritJob {
             if (this.currentRecipe.isPresent()) {
                 //play crystallize sound
                 level.playSound(null, this.entity.blockPosition(), SoundEvents.AMETHYST_CLUSTER_STEP,
-                        SoundSource.NEUTRAL, 1f, 1 + 0.5f * this.entity.getRandom().nextFloat());
+                        SoundSource.NEUTRAL, 1f, 1 + 0.5f * random.nextFloat());
             } else {
                 //if no recipe is found, drop hand held item as we can't process it
                 this.entity.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -155,7 +157,7 @@ public class CrystallizerJob extends FilterableProcessingSpiritJob {
                 if (level.getGameTime() % 40 == 0) {
                     level.playSound(null, this.entity.blockPosition(), SoundEvents.AMETHYST_CLUSTER_STEP,
                             SoundSource.NEUTRAL, 1f,
-                            1 + 0.5f * this.entity.getRandom().nextFloat());
+                            1 + 0.5f * random.nextFloat());
                 }
 
                 if (this.crystallizeTimer >= this.currentRecipe.get().value().getCrystallizeTime() * this.crystallizeTimeMultiplier.get()) {
@@ -168,7 +170,7 @@ public class CrystallizerJob extends FilterableProcessingSpiritJob {
                     if (this.currentRecipe.get().value().getIgnoreCrystallizeMultiplier())
                         outputMultiplier = 1;
                     int a = Math.min(this.operationCount.get(), handHeld.getCount());
-                    result.setCount((int) (result.getCount() * a * outputMultiplier));
+                    result.setCount((int) RandomUtil.stochasticRound((long) result.getCount() * a * outputMultiplier, random));
                     ItemStack inputCopy = handHeld.copy();
                     inputCopy.setCount(a);
                     handHeld.shrink(a);

@@ -31,13 +31,13 @@ import com.klikli_dev.occultism.util.CuriosUtil;
 import com.klikli_dev.occultism.util.FamiliarUtil;
 import com.klikli_dev.occultism.util.ItemNBTUtil;
 import com.klikli_dev.occultism.util.OtherworldUtil;
+import com.klikli_dev.occultism.util.RandomUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.TriState;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -59,6 +59,8 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 @EventBusSubscriber(modid = Occultism.MODID)
 public class LootEventHandler {
 
+    private static final int BLACKSMITH_REPAIR_PER_CHARGE = 2;
+
     @SubscribeEvent
     public static void onExpDrop(LivingExperienceDropEvent event) {
         if (event.getDroppedExperience() == 0)
@@ -75,60 +77,59 @@ public class LootEventHandler {
 
     @SubscribeEvent
     public static void giveStoneToBlacksmith(Pre event) {
+        double chargesPerStone = Occultism.SERVER_CONFIG.familiar.blacksmithFamiliarRepairChance.get();
+        if (chargesPerStone <= 0)
+            return;
+
         ItemEntity entity = event.getItemEntity();
         ItemStack stack = entity.getItem();
 
-        if ((event.canPickup().isDefault() && event.getItemEntity().hasPickUpDelay())
+        if ((event.canPickup().isDefault() && entity.hasPickUpDelay())
                 || event.canPickup().isFalse())
             return;
         if (!(stack.is(Tags.Items.COBBLESTONES) || stack.is(Tags.Items.STONES)))
             return;
 
         Player player = event.getPlayer();
+        var target = entity.getTarget();
+        if (target != null && !target.equals(player.getUUID()))
+            return; // stack meant for other player
 
-        if (!FamiliarUtil.isFamiliarEnabled(player, OccultismEntities.BLACKSMITH_FAMILIAR.get())
-                || !FamiliarUtil.hasFamiliar(player, OccultismEntities.BLACKSMITH_FAMILIAR.get()))
+        var blacksmith = OccultismEntities.BLACKSMITH_FAMILIAR.get();
+        if (!FamiliarUtil.isFamiliarEnabled(player, blacksmith) || !FamiliarUtil.hasFamiliar(player, blacksmith))
             return;
 
-        int amount = stack.getCount();
-        double repairChance = Occultism.SERVER_CONFIG.familiar.blacksmithFamiliarRepairChance.get();
-        double chance = repairChance * amount;
-        if (chance > 1) {
-            if (repairEquipment(player, 2 * (int) (amount*repairChance)) > 0) {
-                event.setCanPickup(TriState.FALSE);
-                entity.remove(RemovalReason.DISCARDED);
-            }
-        } else if (player.getRandom().nextDouble() < chance) {
-            if (repairEquipment(player, 2 * amount) > 0) {
-                event.setCanPickup(TriState.FALSE);
-                entity.remove(RemovalReason.DISCARDED);
-            }
-        } else {
-            for (ItemStack test : player.getInventory().getNonEquipmentItems()) {
-                if (!test.isDamaged())
-                    continue;
-                event.setCanPickup(TriState.FALSE);
-                entity.remove(RemovalReason.DISCARDED);
-                break;
-            }
+        long charges = (long) RandomUtil.stochasticRound(stack.getCount() * chargesPerStone, player.getRandom());
+        if (charges == 0)
+            return;
+
+        long chargesUsed = charges - repairEquipment(player, charges);
+        if (chargesUsed == 0)
+            return;
+
+        int stonesUsed = (int) Math.min(stack.getCount(), Math.ceil(chargesUsed / chargesPerStone));
+
+        stack.shrink(stonesUsed);
+        if (stack.isEmpty()) {
+            event.setCanPickup(TriState.FALSE);
+            entity.discard();
         }
     }
 
-    private static int repairEquipment(Player player, int amount) {
-        int repaired = 0;
+    private static long repairEquipment(Player player, long charges) {
         for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
             if (!stack.isDamaged())
                 continue;
 
             int damage = stack.getDamageValue();
-            int repair = Math.min(damage, amount);
-            stack.setDamageValue(damage - repair);
-            amount -= repair;
-            repaired += damage;
-            if (amount <= 0)
+            long chargesNeeded = (damage + (long) BLACKSMITH_REPAIR_PER_CHARGE - 1) / BLACKSMITH_REPAIR_PER_CHARGE;
+            long used = Math.min(charges, chargesNeeded);
+            stack.setDamageValue((int) (damage - used * BLACKSMITH_REPAIR_PER_CHARGE));
+            charges -= used;
+            if (charges == 0)
                 break;
         }
-        return repaired;
+        return charges;
     }
 
     @SubscribeEvent

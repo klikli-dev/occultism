@@ -28,6 +28,7 @@ import com.klikli_dev.occultism.common.entity.possessed.PossessedMob;
 import com.klikli_dev.occultism.registry.*;
 import com.klikli_dev.occultism.registry.OccultismTags.Entities;
 import com.klikli_dev.occultism.util.ItemTransferUtil;
+import com.klikli_dev.occultism.util.RandomUtil;
 import com.klikli_dev.occultism.util.StorageUtil;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
@@ -42,7 +43,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
@@ -325,7 +325,8 @@ public class DimensionalBattlefieldBlockEntity extends NetworkedBlockEntity impl
         if (!(this.level instanceof ServerLevel serverLevel))
             return;
 
-        if (serverLevel.getRandom().nextFloat() < soul.getOrDefault(OccultismDataComponents.FAIL_CHANCE, 0F))
+        var random = serverLevel.getRandom();
+        if (random.nextFloat() < soul.getOrDefault(OccultismDataComponents.FAIL_CHANCE, 0F))
             return;
 
         LivingEntity entity = this.storedLivingEntity;
@@ -342,13 +343,11 @@ public class DimensionalBattlefieldBlockEntity extends NetworkedBlockEntity impl
         if (entity == null)
             return;
 
-        luck = Math.min(luck, DEFAULT_MAX_LUCK); //Cap luck
-        luck = Math.max(luck, 1); //Always positive
-        rolls = rolls + (int) (luck * luck / 100F);
-        if (RandomSource.create().nextIntBetweenInclusive(0, 99) < (luck * luck) % 100)
-            rolls++;
+        luck = Math.clamp(luck, -DEFAULT_MAX_LUCK, DEFAULT_MAX_LUCK);
+        rolls += (int) RandomUtil.stochasticRound(luck * Math.abs(luck) / 100.0, random);
+        rolls = Math.max(1, rolls);
 
-        if (serverLevel.getRandom().nextFloat() < soul.getOrDefault(OccultismDataComponents.CONSUME_CHANCE, 0F) / luck) {
+        if (random.nextFloat() < soul.getOrDefault(OccultismDataComponents.CONSUME_CHANCE, 0F) / Math.max(luck, 1)) {
             soul.shrink(1);
             this.inputSoulHandler.set(0, ItemResource.of(soul), soul.getCount());
         }
