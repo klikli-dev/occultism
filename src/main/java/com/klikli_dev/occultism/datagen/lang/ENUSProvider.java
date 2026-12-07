@@ -1844,6 +1844,7 @@ public class ENUSProvider extends AbstractModonomiconLanguageProvider {
         this.addItemTag(Miners.NETHERITE, "Miners Netherite Tier");
         this.addItemTag(Miners.ELDRITCH, "Miners Eldritch Tier");
         this.addItemTag(Items.ELYTRA, "Elytras");
+        this.addItemTag(Items.REPAIR_ARMORS, "Repairable Armors");
         this.addItemTag(Items.OTHERWORLD_GOGGLES, "Otherworld Goggles");
         this.addItemTag(Items.DATURA_SEEDS, "Demon's Dream Seeds");
         this.addItemTag(Items.DATURA_CROP, "Demon's Dream Fruit");

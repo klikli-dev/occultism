@@ -275,6 +275,9 @@ public class OccultismItemTagProvider extends TagsProvider<Item> {
                 .add(this.key(OccultismItems.IESNIUM_BUTCHER_KNIFE.get()));
         this.tag(Tags.Items.TOOLS).addOptionalTag(OccultismTags.Items.TOOLS_KNIFE); //Don't place chalks
         this.tag(OccultismTags.Items.ELYTRA).add(this.key(Items.ELYTRA));
+        this.tag(OccultismTags.Items.REPAIR_ARMORS)
+                .addTag(Tags.Items.ARMORS)
+                .addTag(OccultismTags.Items.ELYTRA);
         this.tag(OccultismTags.Items.OTHERWORLD_GOGGLES).add(this.key(OccultismItems.OTHERWORLD_GOGGLES.get()));
         this.tag(OccultismTags.Items.OTHERSTONE).add(this.key(OccultismBlocks.OTHERSTONE.asItem()));
         this.tag(OccultismTags.Items.OTHERCOBBLESTONE).add(this.key(OccultismBlocks.OTHERCOBBLESTONE.asItem()));

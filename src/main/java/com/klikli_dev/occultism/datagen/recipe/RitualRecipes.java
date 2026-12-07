@@ -2205,7 +2205,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                 )
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/repair_tools")));
-        RitualRecipeBuilder.ritualRecipeBuilder(ofTag(registries, Tags.Items.ARMORS),
+        RitualRecipeBuilder.ritualRecipeBuilder(ofTag(registries, OccultismTags.Items.REPAIR_ARMORS),
                         makeLoreSpawnEgg(OccultismItems.REPAIR_ICON.get(), "item.occultism.ritual_dummy.repair_armors"),
                         makeRitualDummy(OccultismItems.RITUAL_DUMMY_REPAIR_ARMORS.get()),
                         BASE_TIME * REPAIR_MULT * AFRIT_TIER,
