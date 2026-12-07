@@ -278,6 +278,9 @@ public class OccultismItemTagProvider extends IntrinsicHolderTagsProvider<Item> 
                 .add(OccultismItems.IESNIUM_BUTCHER_KNIFE.get());
         this.tag(Tags.Items.TOOLS).addOptionalTag(OccultismTags.Items.TOOLS_KNIFE).replace(false); //Don't place chalks
         this.tag(OccultismTags.Items.ELYTRA).add(Items.ELYTRA).replace(false);
+        this.tag(OccultismTags.Items.REPAIR_ARMORS)
+                .addTag(Tags.Items.ARMORS)
+                .addTag(OccultismTags.Items.ELYTRA);
         this.tag(OccultismTags.Items.OTHERWORLD_GOGGLES).add(OccultismItems.OTHERWORLD_GOGGLES.get()).replace(false);
         this.tag(OccultismTags.Items.OTHERSTONE).add(OccultismBlocks.OTHERSTONE.asItem());
         this.tag(OccultismTags.Items.OTHERCOBBLESTONE).add(OccultismBlocks.OTHERCOBBLESTONE.asItem());

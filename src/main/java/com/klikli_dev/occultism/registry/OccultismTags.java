@@ -205,6 +205,7 @@ public class OccultismTags {
 
         public static final TagKey<Item> OTHERWORLD_GOGGLES = makeItemTag(Identifier.fromNamespaceAndPath(Occultism.MODID, "otherworld_goggles"));
         public static final TagKey<Item> ELYTRA = makeItemTag(Identifier.fromNamespaceAndPath(Occultism.MODID, "elytra"));
+        public static final TagKey<Item> REPAIR_ARMORS = makeItemTag(Identifier.fromNamespaceAndPath(Occultism.MODID, "repair_armors"));
         public static final TagKey<Item> BOOKS = makeItemTag(Identifier.fromNamespaceAndPath("c", "books"));
         public static final TagKey<Item> FRUITS = makeItemTag(Identifier.fromNamespaceAndPath("c", "fruits"));
         public static final TagKey<Item> TALLOW = makeItemTag(Identifier.fromNamespaceAndPath("c", "tallow"));

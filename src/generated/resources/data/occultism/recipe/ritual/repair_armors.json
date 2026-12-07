@@ -1,6 +1,6 @@
 {
   "type": "occultism:ritual",
-  "activation_item": "#c:armors",
+  "activation_item": "#occultism:repair_armors",
   "duration": 15,
   "ingredients": [
     "occultism:otherworld_essence",
