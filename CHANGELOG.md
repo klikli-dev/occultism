@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.1.2-1.268.0] - 2026-12-07
+### :sparkles: New Features
+- [`3e50260`](https://github.com/klikli-dev/occultism/commit/3e502604ecd2933c05b4f67a703a42633a6f66fe) - allow elytra to be repaired with the repair armor ritual *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.1.2-1.267.1] - 2026-12-06
 ### :bug: Bug Fixes
 - [`d2bfc50`](https://github.com/klikli-dev/occultism/commit/d2bfc502c50bdfe29a340016a51402ce5ca0f3df) - followup fix on default branch merge of blacksmith behaviour *(PR [#1758](https://github.com/klikli-dev/occultism/pull/1758) by [@antessial](https://github.com/antessial))*
@@ -3049,3 +3054,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.1.2-1.266.3]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.266.2...release/v26.1.2-1.266.3
 [release/v26.1.2-1.267.0]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.266.3...release/v26.1.2-1.267.0
 [release/v26.1.2-1.267.1]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.267.0...release/v26.1.2-1.267.1
+[release/v26.1.2-1.268.0]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.267.1...release/v26.1.2-1.268.0
