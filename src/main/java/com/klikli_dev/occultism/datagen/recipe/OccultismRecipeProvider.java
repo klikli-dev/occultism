@@ -893,7 +893,7 @@ public class OccultismRecipeProvider extends RecipeProvider {
                 .pattern("ggg")
                 .define('g', Tags.Items.INGOTS_GOLD)
                 .define('d', OccultismItems.PITAYA)
-                .unlockedBy("has_pitaya", this.has(OccultismItems.PITAYA))
+                .unlockedBy("has_pitaya", this.has(OccultismItems.PITAYA.get()))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crafting/golden_pitaya")));
 
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, OccultismItems.DICTIONARY_OF_SPIRITS.get())

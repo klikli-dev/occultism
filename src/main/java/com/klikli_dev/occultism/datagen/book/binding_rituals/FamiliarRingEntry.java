@@ -38,7 +38,7 @@ public class FamiliarRingEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.FAMILIAR_RING))
+                .withItem(Ingredient.of(OccultismItems.FAMILIAR_RING.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Familiar Rings consist of a {0}, that contains a {1}, mounted on a ring.

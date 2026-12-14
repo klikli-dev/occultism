@@ -26,7 +26,7 @@ public class FlamingPasteEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.FLAMING_PASTE))
+                .withItem(Ingredient.of(OccultismItems.FLAMING_PASTE.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Flaming Paste is a versatile flammable paste created with

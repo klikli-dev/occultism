@@ -37,7 +37,7 @@ public class MinerAfritEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.MINER_AFRIT_DEEPS))
+                .withItem(Ingredient.of(OccultismItems.MINER_AFRIT_DEEPS.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The {0} miner harvests ores, like djinni miners, and additionally

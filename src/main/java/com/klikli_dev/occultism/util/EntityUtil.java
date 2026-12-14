@@ -102,7 +102,7 @@ public class EntityUtil {
     }
 
     public static EntityType<?> getEntityInTag(Level level, TagKey<EntityType<?>> tag) {
-        HolderLookup<EntityType<?>> lookup = level.registryAccess().lookupOrThrow(Registries.ENTITY_TYPE);
+        HolderGetter<EntityType<?>> lookup = level.registryAccess().lookupOrThrow(Registries.ENTITY_TYPE);
         HolderSet<EntityType<?>> set = lookup.getOrThrow(tag);
         List<? extends EntityType<?>> list = set.stream().map(Holder::value)
                 .filter(type -> type != EntityTypes.PLAYER).toList();

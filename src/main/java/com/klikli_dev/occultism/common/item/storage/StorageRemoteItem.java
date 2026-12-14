@@ -137,6 +137,10 @@ public class StorageRemoteItem extends Item implements MenuProvider, IMenuProvid
         }
     }
 
+    public void setPendingSelectedSlot(int pendingSelectedSlot) {
+        this.pendingSelectedSlot = pendingSelectedSlot;
+    }
+
     @Override
     public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
         buffer.writeVarInt(this.pendingSelectedSlot);

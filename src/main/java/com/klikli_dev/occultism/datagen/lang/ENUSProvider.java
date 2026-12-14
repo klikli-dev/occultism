@@ -22,7 +22,6 @@
 
 package com.klikli_dev.occultism.datagen.lang;
 
-import com.klikli_dev.modonomicon.api.ModonomiconAPI;
 import com.klikli_dev.modonomicon.api.datagen.AbstractModonomiconLanguageProvider;
 import com.klikli_dev.modonomicon.api.datagen.BookContextHelper;
 import com.klikli_dev.modonomicon.api.datagen.LanguageProviderCache;
@@ -1121,7 +1120,7 @@ public class ENUSProvider extends AbstractModonomiconLanguageProvider {
     }
 
     private void addBook() {
-        var helper = ModonomiconAPI.get().getContextHelper(Occultism.MODID);
+        var helper = new BookContextHelper(Occultism.MODID);
         helper.book("dictionary_of_spirits");
 
         this.addRitualsCategory(helper);

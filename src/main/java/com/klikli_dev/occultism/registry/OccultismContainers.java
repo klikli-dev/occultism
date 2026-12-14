@@ -19,9 +19,7 @@
  * OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
  * OTHER DEALINGS IN THE SOFTWARE.
  */
-
 package com.klikli_dev.occultism.registry;
-
 import com.klikli_dev.occultism.Occultism;
 import com.klikli_dev.occultism.common.blockentity.DimensionalBattlefieldBlockEntity;
 import com.klikli_dev.occultism.common.blockentity.DimensionalMineshaftBlockEntity;
@@ -44,73 +42,60 @@ import com.klikli_dev.occultism.common.entity.spirit.SpiritEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
-
 public class OccultismContainers {
-
     public static final DeferredRegister<MenuType<?>> CONTAINERS = DeferredRegister.create(
             BuiltInRegistries.MENU, Occultism.MODID);
-
-    public static final Supplier<MenuType<StorageControllerContainer>> STORAGE_CONTROLLER =
+    public static final DeferredHolder<MenuType<?>, MenuType<StorageControllerContainer>> STORAGE_CONTROLLER =
             CONTAINERS.register("storage_controller",
                     () -> IMenuTypeExtension
                             .create((windowId, inv, data) -> new StorageControllerContainer(windowId, inv,
                                     (StorageControllerBlockEntity) inv.player.level()
                                             .getBlockEntity(data.readBlockPos()))));
-
-    public static final Supplier<MenuType<StableWormholeContainer>> STABLE_WORMHOLE =
+    public static final DeferredHolder<MenuType<?>, MenuType<StableWormholeContainer>> STABLE_WORMHOLE =
             CONTAINERS.register("stable_wormhole",
                     () -> IMenuTypeExtension
                             .create((windowId, inv, data) -> new StableWormholeContainer(windowId, inv,
                                     (StableWormholeBlockEntity) inv.player.level()
                                             .getBlockEntity(data.readBlockPos()))));
-
-    public static final Supplier<MenuType<StorageRemoteContainer>> STORAGE_REMOTE =
+    public static final DeferredHolder<MenuType<?>, MenuType<StorageRemoteContainer>> STORAGE_REMOTE =
             CONTAINERS.register("storage_remote",
                     () -> IMenuTypeExtension
                             .create((windowId, inv, data) -> new StorageRemoteContainer(windowId, inv, data.readVarInt())));
-
-    public static final Supplier<MenuType<SpiritContainer>> SPIRIT =
+    public static final DeferredHolder<MenuType<?>, MenuType<SpiritContainer>> SPIRIT =
             CONTAINERS.register("spirit",
                     () -> IMenuTypeExtension
                             .create((windowId, inv, data) -> {
                                 return new SpiritContainer(windowId, inv,
                                         (SpiritEntity) inv.player.level().getEntity(data.readInt()));
                             }));
-
-    public static final Supplier<MenuType<SpiritTransporterContainer>> SPIRIT_TRANSPORTER =
+    public static final DeferredHolder<MenuType<?>, MenuType<SpiritTransporterContainer>> SPIRIT_TRANSPORTER =
             CONTAINERS.register("spirit_transporter",
                     () -> IMenuTypeExtension
                             .create((windowId, inv, data) -> {
                                 return new SpiritTransporterContainer(windowId, inv,
                                         (IFilterConfigurable) inv.player.level().getEntity(data.readInt()));
                             }));
-
-    public static final Supplier<MenuType<DimensionalMineshaftContainer>> OTHERWORLD_MINER =
+    public static final DeferredHolder<MenuType<?>, MenuType<DimensionalMineshaftContainer>> OTHERWORLD_MINER =
             CONTAINERS.register("otherworld_miner",
                     () -> IMenuTypeExtension
                             .create((windowId, inv, data) -> new DimensionalMineshaftContainer(windowId, inv,
                                     (DimensionalMineshaftBlockEntity) inv.player.level().getBlockEntity(
                                             data.readBlockPos()))));
-
-    public static final Supplier<MenuType<DimensionalBattlefieldContainer>> OTHERWORLD_BUTCHER =
+    public static final DeferredHolder<MenuType<?>, MenuType<DimensionalBattlefieldContainer>> OTHERWORLD_BUTCHER =
             CONTAINERS.register("otherworld_butcher",
                     () -> IMenuTypeExtension
                             .create((windowId, inv, data) -> new DimensionalBattlefieldContainer(windowId, inv,
                                     (DimensionalBattlefieldBlockEntity) inv.player.level().getBlockEntity(
                                             data.readBlockPos()))));
-
-    public static final Supplier<MenuType<AbstractSatchelContainer>> SATCHEL =
+    public static final DeferredHolder<MenuType<?>, MenuType<AbstractSatchelContainer>> SATCHEL =
             CONTAINERS.register("satchel", () -> IMenuTypeExtension.create(StorageSatchelContainer::createClientContainer));
-
-    public static final Supplier<MenuType<RitualSatchelT1Container>> RITUAL_SATCHEL_T1 =
+    public static final DeferredHolder<MenuType<?>, MenuType<RitualSatchelT1Container>> RITUAL_SATCHEL_T1 =
             CONTAINERS.register("ritual_satchel_t1", () -> IMenuTypeExtension.create(RitualSatchelT1Container::createClientContainer));
-
-    public static final Supplier<MenuType<RitualSatchelT2Container>> RITUAL_SATCHEL_T2 =
+    public static final DeferredHolder<MenuType<?>, MenuType<RitualSatchelT2Container>> RITUAL_SATCHEL_T2 =
             CONTAINERS.register("ritual_satchel_t2", () -> IMenuTypeExtension.create(RitualSatchelT2Container::createClientContainer));
-
-    public static final Supplier<MenuType<TeleportTabletContainer>> TELEPORT_TABLET =
+    public static final DeferredHolder<MenuType<?>, MenuType<TeleportTabletContainer>> TELEPORT_TABLET =
             CONTAINERS.register("teleport_tablet", () -> IMenuTypeExtension.create(TeleportTabletContainer::createClientContainer));
 }

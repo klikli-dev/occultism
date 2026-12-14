@@ -22,7 +22,7 @@ public class MasterChalksEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.CHALK_RAINBOW))
+                .withItem(Ingredient.of(OccultismItems.CHALK_RAINBOW.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Forging the [](item://occultism:chalk_rainbow) is a service provided by an {0}.
@@ -40,7 +40,7 @@ public class MasterChalksEntry extends EntryProvider {
         );
         //no text
         this.page("spotlight2", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.CHALK_VOID))
+                .withItem(Ingredient.of(OccultismItems.CHALK_VOID.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Forging the [](item://occultism:chalk_void) is a service provided by an {0}.

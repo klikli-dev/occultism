@@ -43,6 +43,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 import org.jetbrains.annotations.NotNull;
@@ -203,7 +204,8 @@ public class MessageSetRecipeByTemplate implements IMessage {
         }
 
         // If the recipe is unavailable for any reason, use the templates provided by the client
-        var ingredients = NonNullList.withSize(9, Ingredient.of());
+        //26.4 removed Ingredient.EMPTY; barrier is a never-matched placeholder that always gets overwritten or fails extraction below
+        var ingredients = NonNullList.withSize(9, Ingredient.of(Items.BARRIER));
         Preconditions.checkArgument(ingredients.size() == this.ingredientTemplates.size(),
                 "Got %d ingredient templates from client, expected %d",
                 this.ingredientTemplates.size(), ingredients.size());

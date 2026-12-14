@@ -39,7 +39,7 @@ public class OtherworldGogglesEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("goggles_spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.OTHERWORLD_GOGGLES))
+                .withItem(Ingredient.of(OccultismItems.OTHERWORLD_GOGGLES.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The {0} give the wearer permanent {1}, allowing to view even blocks hidden from those partaking of {2}.
@@ -62,7 +62,7 @@ public class OtherworldGogglesEntry extends EntryProvider {
                 this.entryLink("Iesnium Pick", "getting_started", "iesnium_pickaxe"));
 
         this.page("lenses_spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.LENSES))
+                .withItem(Ingredient.of(OccultismItems.LENSES.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Otherworld Goggles make use of a {0} bound into the lenses.

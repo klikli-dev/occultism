@@ -45,7 +45,10 @@ import com.klikli_dev.occultism.client.render.entity.*;
 import com.klikli_dev.occultism.client.render.entity.DragonRendering.ThrownSwordRenderer;
 import com.klikli_dev.occultism.client.render.entity.MummyFamiliarRenderer.KapowModel;
 import com.klikli_dev.occultism.common.capability.FamiliarSettingsData;
+import com.klikli_dev.occultism.common.container.satchel.RitualSatchelT1Container;
+import com.klikli_dev.occultism.common.container.satchel.RitualSatchelT2Container;
 import com.klikli_dev.occultism.common.container.spirit.SpiritContainer;
+import com.klikli_dev.occultism.common.container.tablet.TeleportTabletContainer;
 import com.klikli_dev.occultism.common.entity.spirit.demonicpartner.husband.DemonicHusbandRenderer;
 import com.klikli_dev.occultism.common.entity.spirit.demonicpartner.wife.DemonicWifeRenderer;
 import com.klikli_dev.occultism.integration.modonomicon.PageRenderers;
@@ -55,13 +58,17 @@ import com.klikli_dev.occultism.registry.OccultismEntities;
 import com.klikli_dev.occultism.registry.OccultismModelLayers;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.InputConstants.Type;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.KeyMapping.Category;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.object.boat.BoatModel;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
 import net.minecraft.client.renderer.entity.*;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
+import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -73,8 +80,9 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -129,82 +137,121 @@ public class ClientSetupEventHandler {
         event.registerLayerDefinition(OccultismModelLayers.OTHERPLANKS_BOAT_CHEST, BoatModel::createChestBoatModel);
     }
 
-    @SubscribeEvent
-    public static void onRegisterEntityRenderers(RegisterRenderers event) {
+    public static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS =
+            DependentDeferredRegister.createEntityRenderers(Occultism.MODID);
+    public static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS =
+            DependentDeferredRegister.createBlockEntityRenderers(Occultism.MODID);
+    public static final DependentDeferredRegister.MenuScreen MENU_SCREENS =
+            DependentDeferredRegister.createMenuScreens(Occultism.MODID);
+    public static final DeferredRegister<MapCodec<? extends ConditionalItemModelProperty>> CONDITIONAL_ITEM_MODEL_PROPERTIES =
+            DeferredRegister.create(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, Occultism.MODID);
+    public static final DeferredRegister<MapCodec<? extends RangeSelectItemModelProperty>> RANGE_SELECT_ITEM_MODEL_PROPERTIES =
+            DeferredRegister.create(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Occultism.MODID);
+
+    static {
         //Register Entity Renderers
-        event.registerEntityRenderer(OccultismEntities.FOLIOT.get(), FoliotRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.DJINNI.get(), DjinniRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.AFRIT.get(), AfritRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.AFRIT_UNBOUND.get(), AfritUnboundRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.MARID.get(), MaridRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.MARID_UNBOUND.get(), MaridUnboundRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WONDERING_TRADER.get(), WonderingTraderRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.GREEDY_FAMILIAR.get(), GreedyFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.BAT_FAMILIAR.get(), BatFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.DEER_FAMILIAR.get(), DeerFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.CTHULHU_FAMILIAR.get(), CthulhuFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.DEVIL_FAMILIAR.get(), DevilFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.DRAGON_FAMILIAR.get(), DragonFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.BLACKSMITH_FAMILIAR.get(), BlacksmithFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.GUARDIAN_FAMILIAR.get(), GuardianFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.HEADLESS_FAMILIAR.get(), HeadlessFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.THROWN_SWORD.get(), ThrownSwordRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.CHIMERA_FAMILIAR.get(), ChimeraFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.SHUB_NIGGURATH_FAMILIAR.get(), ShubNiggurathFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.BEHOLDER_FAMILIAR.get(), BeholderFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.FAIRY_FAMILIAR.get(), FairyFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.MUMMY_FAMILIAR.get(), MummyFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.BEAVER_FAMILIAR.get(), BeaverFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.GOAT_FAMILIAR.get(), GoatFamiliarRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.SHUB_NIGGURATH_SPAWN.get(), ShubNiggurathSpawnRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.IESNIUM_GOLEM.get(), IesniumGolemRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_ENDERMITE.get(), EndermiteRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_SKELETON.get(), SkeletonRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_ENDERMAN.get(), EndermanRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_GHAST.get(), GhastRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_PHANTOM.get(), PhantomRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_WEAK_SHULKER.get(), ShulkerRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_SHULKER.get(), ShulkerRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_ELDER_GUARDIAN.get(), ElderGuardianRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_WARDEN.get(), WardenRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_HOGLIN.get(), HoglinRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_WITCH.get(), WitchRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_BLAZE.get(), BlazeRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_ZOMBIFIED_PIGLIN.get(), PossessedZombifiedPiglinRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_GUARDIAN.get(), GuardianRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_BEE.get(), BeeRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.GOAT_OF_MERCY.get(), GoatRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_HUNT_SKELETON.get(), SkeletonRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_HUNT_WITHER_SKELETON.get(), WitherSkeletonRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.DRIKWING_FAMILIAR.get(), DrikwingRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WINGNIS_FAMILIAR.get(), WingnisRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.FOLIOT, FoliotRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.DJINNI, DjinniRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.AFRIT, AfritRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.AFRIT_UNBOUND, AfritUnboundRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.MARID, MaridRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.MARID_UNBOUND, MaridUnboundRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WONDERING_TRADER, WonderingTraderRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.GREEDY_FAMILIAR, GreedyFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.BAT_FAMILIAR, BatFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.DEER_FAMILIAR, DeerFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.CTHULHU_FAMILIAR, CthulhuFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.DEVIL_FAMILIAR, DevilFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.DRAGON_FAMILIAR, DragonFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.BLACKSMITH_FAMILIAR, BlacksmithFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.GUARDIAN_FAMILIAR, GuardianFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.HEADLESS_FAMILIAR, HeadlessFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.THROWN_SWORD, ThrownSwordRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.CHIMERA_FAMILIAR, ChimeraFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.SHUB_NIGGURATH_FAMILIAR, ShubNiggurathFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.BEHOLDER_FAMILIAR, BeholderFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.FAIRY_FAMILIAR, FairyFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.MUMMY_FAMILIAR, MummyFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.BEAVER_FAMILIAR, BeaverFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.GOAT_FAMILIAR, GoatFamiliarRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.SHUB_NIGGURATH_SPAWN, ShubNiggurathSpawnRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.IESNIUM_GOLEM, IesniumGolemRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_ENDERMITE, EndermiteRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_SKELETON, SkeletonRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_ENDERMAN, EndermanRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_GHAST, GhastRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_PHANTOM, PhantomRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_WEAK_SHULKER, ShulkerRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_SHULKER, ShulkerRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_ELDER_GUARDIAN, ElderGuardianRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_WARDEN, WardenRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_HOGLIN, HoglinRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_WITCH, WitchRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_BLAZE, BlazeRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_ZOMBIFIED_PIGLIN, PossessedZombifiedPiglinRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_GUARDIAN, GuardianRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_BEE, BeeRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.GOAT_OF_MERCY, GoatRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_HUNT_SKELETON, SkeletonRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_HUNT_WITHER_SKELETON, WitherSkeletonRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.DRIKWING_FAMILIAR, DrikwingRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WINGNIS_FAMILIAR, WingnisRenderer::new);
 
-        event.registerEntityRenderer(OccultismEntities.WILD_HORDE_HUSK.get(), HuskRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_HORDE_PARCHED.get(), ParchedRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_HORDE_DROWNED.get(), DrownedRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_HORDE_CREEPER.get(), CreeperRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_HORDE_SILVERFISH.get(), SilverfishRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_WEAK_BREEZE.get(), BreezeRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_BREEZE.get(), BreezeRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_STRONG_BREEZE.get(), BreezeRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.POSSESSED_EVOKER.get(), EvokerRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_HORDE_HUSK, HuskRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_HORDE_PARCHED, ParchedRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_HORDE_DROWNED, DrownedRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_HORDE_CREEPER, CreeperRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_HORDE_SILVERFISH, SilverfishRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_WEAK_BREEZE, BreezeRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_BREEZE, BreezeRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_STRONG_BREEZE, BreezeRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.POSSESSED_EVOKER, EvokerRenderer::new);
 
-        event.registerEntityRenderer(OccultismEntities.WILD_ZOMBIE.get(), ZombieRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_SKELETON.get(), SkeletonRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_SILVERFISH.get(), SilverfishRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_SPIDER.get(), SpiderRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_BOGGED.get(), BoggedRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_SLIME.get(), SlimeRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_HUSK.get(), HuskRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_STRAY.get(), StrayRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.WILD_CAVE_SPIDER.get(), CaveSpiderRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_ZOMBIE, ZombieRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_SKELETON, SkeletonRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_SILVERFISH, SilverfishRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_SPIDER, SpiderRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_BOGGED, BoggedRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_SLIME, SlimeRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_HUSK, HuskRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_STRAY, StrayRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.WILD_CAVE_SPIDER, CaveSpiderRenderer::new);
 
-        event.registerEntityRenderer(OccultismEntities.DEMONIC_WIFE.get(), DemonicWifeRenderer::new);
-        event.registerEntityRenderer(OccultismEntities.DEMONIC_HUSBAND.get(), DemonicHusbandRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.DEMONIC_WIFE, DemonicWifeRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.DEMONIC_HUSBAND, DemonicHusbandRenderer::new);
 
-        event.registerEntityRenderer(OccultismEntities.OTHERPLANKS_BOAT.get(), context -> new BoatRenderer(context, OccultismModelLayers.OTHERPLANKS_BOAT));
-        event.registerEntityRenderer(OccultismEntities.OTHERPLANKS_BOAT_CHEST.get(), context -> new BoatRenderer(context, OccultismModelLayers.OTHERPLANKS_BOAT_CHEST));
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.OTHERPLANKS_BOAT, context -> new BoatRenderer(context, OccultismModelLayers.OTHERPLANKS_BOAT));
+        ENTITY_RENDERERS.registerRenderer(OccultismEntities.OTHERPLANKS_BOAT_CHEST, context -> new BoatRenderer(context, OccultismModelLayers.OTHERPLANKS_BOAT_CHEST));
 
+        //Register Block Entity Renderers
+        BLOCK_ENTITY_RENDERERS.registerRenderer(OccultismBlockEntities.STORAGE_CONTROLLER, StorageControllerGeoRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(OccultismBlockEntities.SACRIFICIAL_BOWL, SacrificialBowlRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(OccultismBlockEntities.GOLDEN_SACRIFICIAL_BOWL, GoldenSacrificialBowlRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(OccultismBlockEntities.RITUAL_CATCHER, RitualCatcherRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(OccultismBlockEntities.ENTITY_WORMHOLE, EntityWormholeRenderer::new);
+        // Use vanilla sign renderers for custom sign types
+        BLOCK_ENTITY_RENDERERS.registerRenderer(OccultismBlockEntities.OTHERPLANKS_SIGN, StandingSignRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(OccultismBlockEntities.OTHERPLANKS_HANGING_SIGN, HangingSignRenderer::new);
+
+        //Register Menu Screens
+        MENU_SCREENS.registerScreen(OccultismContainers.STORAGE_CONTROLLER, StorageControllerGui::new);
+        MENU_SCREENS.registerScreen(OccultismContainers.STABLE_WORMHOLE, StableWormholeGui::new);
+        MENU_SCREENS.registerScreen(OccultismContainers.STORAGE_REMOTE, StorageRemoteGui::new);
+        MENU_SCREENS.registerScreen(OccultismContainers.SPIRIT, (SpiritContainer menu, Inventory inv, Component title) -> new SpiritGui<>(menu, inv, title));
+        MENU_SCREENS.registerScreen(OccultismContainers.SPIRIT_TRANSPORTER, SpiritTransporterGui::new);
+        MENU_SCREENS.registerScreen(OccultismContainers.OTHERWORLD_MINER, DimensionalMineshaftScreen::new);
+        MENU_SCREENS.registerScreen(OccultismContainers.OTHERWORLD_BUTCHER, DimensionalBattlefieldScreen::new);
+        MENU_SCREENS.registerScreen(OccultismContainers.SATCHEL, SatchelScreen::new);
+        MENU_SCREENS.registerScreen(OccultismContainers.RITUAL_SATCHEL_T1, (RitualSatchelT1Container menu, Inventory inv, Component title) -> new RitualSatchelScreen<>(menu, inv, title));
+        MENU_SCREENS.registerScreen(OccultismContainers.RITUAL_SATCHEL_T2, (RitualSatchelT2Container menu, Inventory inv, Component title) -> new RitualSatchelScreen<>(menu, inv, title));
+        MENU_SCREENS.registerScreen(OccultismContainers.TELEPORT_TABLET, (TeleportTabletContainer menu, Inventory inv, Component title) -> new TeleportTabletScreen<>(menu, inv, title));
+
+        //Register Item Model Properties
+        CONDITIONAL_ITEM_MODEL_PROPERTIES.register("has_entity", () -> SoulGemItemPropertyGetter.MAP_CODEC);
+        CONDITIONAL_ITEM_MODEL_PROPERTIES.register("linked", () -> StorageRemoteItemPropertyGetter.MAP_CODEC);
+        CONDITIONAL_ITEM_MODEL_PROPERTIES.register("simulated", () -> OtherworldBlockItemPropertyGetter.MAP_CODEC);
+        RANGE_SELECT_ITEM_MODEL_PROPERTIES.register("distance", () -> DivinationDistanceItemPropertyGetter.MAP_CODEC);
+        RANGE_SELECT_ITEM_MODEL_PROPERTIES.register("angle", () -> VitalityCompassItemPropertyGetter.MAP_CODEC);
     }
 
     @SubscribeEvent
@@ -245,16 +292,6 @@ public class ClientSetupEventHandler {
         NeoForge.EVENT_BUS.register(Occultism.THIRD_EYE_EFFECT_RENDERER);
         NeoForge.EVENT_BUS.addListener((Pre e) -> StorageControllerGuiBase.onScreenMouseClickedPre(e));
 
-        //Register Tile Entity Renderers
-        BlockEntityRenderers.register(OccultismBlockEntities.STORAGE_CONTROLLER.get(), StorageControllerGeoRenderer::new);
-        BlockEntityRenderers.register(OccultismBlockEntities.SACRIFICIAL_BOWL.get(), SacrificialBowlRenderer::new);
-        BlockEntityRenderers.register(OccultismBlockEntities.GOLDEN_SACRIFICIAL_BOWL.get(), GoldenSacrificialBowlRenderer::new);
-        BlockEntityRenderers.register(OccultismBlockEntities.RITUAL_CATCHER.get(), RitualCatcherRenderer::new);
-        BlockEntityRenderers.register(OccultismBlockEntities.ENTITY_WORMHOLE.get(), EntityWormholeRenderer::new);
-        // Use vanilla sign renderers for custom sign types
-        BlockEntityRenderers.register(OccultismBlockEntities.OTHERPLANKS_SIGN.get(), StandingSignRenderer::new);
-        BlockEntityRenderers.register(OccultismBlockEntities.OTHERPLANKS_HANGING_SIGN.get(), HangingSignRenderer::new);
-
         PageRenderers.onClientSetup(event);
 
         Occultism.LOGGER.debug("Registered Overlays");
@@ -262,33 +299,8 @@ public class ClientSetupEventHandler {
         Occultism.LOGGER.info("Client setup complete.");
     }
 
-    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(OccultismContainers.STORAGE_CONTROLLER.get(), StorageControllerGui::new);
-        event.register(OccultismContainers.STABLE_WORMHOLE.get(), StableWormholeGui::new);
-        event.register(OccultismContainers.STORAGE_REMOTE.get(), StorageRemoteGui::new);
-        event.register(OccultismContainers.SPIRIT.get(), (SpiritContainer menu, Inventory inv, Component title) -> new SpiritGui<>(menu, inv, title));
-        event.register(OccultismContainers.SPIRIT_TRANSPORTER.get(), SpiritTransporterGui::new);
-        event.register(OccultismContainers.OTHERWORLD_MINER.get(), DimensionalMineshaftScreen::new);
-        event.register(OccultismContainers.OTHERWORLD_BUTCHER.get(), DimensionalBattlefieldScreen::new);
-        event.register(OccultismContainers.SATCHEL.get(), SatchelScreen::new);
-        event.register(OccultismContainers.RITUAL_SATCHEL_T1.get(), RitualSatchelScreen::new);
-        event.register(OccultismContainers.RITUAL_SATCHEL_T2.get(), RitualSatchelScreen::new);
-        event.register(OccultismContainers.TELEPORT_TABLET.get(), TeleportTabletScreen::new);
-    }
-
-    public static void onRegisterConditionalItemModelProperties(RegisterConditionalItemModelPropertyEvent event) {
-        event.register(HAS_ENTITY_ITEM_MODEL_PROPERTY, SoulGemItemPropertyGetter.MAP_CODEC);
-        event.register(LINKED_ITEM_MODEL_PROPERTY, StorageRemoteItemPropertyGetter.MAP_CODEC);
-        event.register(SIMULATED_ITEM_MODEL_PROPERTY, OtherworldBlockItemPropertyGetter.MAP_CODEC);
-    }
-
     public static void onRegisterRenderPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(OccultismRenderType.OVERLAY_LINES_NO_DEPTH_PIPELINE);
-    }
-
-    public static void onRegisterRangeSelectItemModelProperties(RegisterRangeSelectItemModelPropertyEvent event) {
-        event.register(DISTANCE_ITEM_MODEL_PROPERTY, DivinationDistanceItemPropertyGetter.MAP_CODEC);
-        event.register(ANGLE_ITEM_MODEL_PROPERTY, VitalityCompassItemPropertyGetter.MAP_CODEC);
+        event.registerStaticPipeline(OccultismRenderType.OVERLAY_LINES_NO_DEPTH_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
     }
 
     @SubscribeEvent

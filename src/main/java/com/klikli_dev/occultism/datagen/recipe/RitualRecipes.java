@@ -194,7 +194,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * SUMMON_MULT * AFRIT_TIER,
                         RITUAL_SUMMON_JOB,
                         PENTACLE_SUMMON_AFRIT, registries,
-                        Ingredient.of(OccultismItems.GRAY_PASTE),
+                        Ingredient.of(OccultismItems.GRAY_PASTE.get()),
                         ofTag(registries, Tags.Items.STORAGE_BLOCKS_LAPIS),
                         Ingredient.of(Items.AMETHYST_BLOCK),
                         Ingredient.of(Items.QUARTZ_BLOCK),
@@ -308,7 +308,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * SUMMON_MULT * DJINNI_TIER,
                         RITUAL_SUMMON_JOB,
                         PENTACLE_SUMMON_DJINNI, registries,
-                        Ingredient.of(OccultismItems.GRAY_PASTE),
+                        Ingredient.of(OccultismItems.GRAY_PASTE.get()),
                         ofTag(registries, Tags.Items.GEMS_LAPIS),
                         ofTag(registries, Tags.Items.GEMS_AMETHYST),
                         ofTag(registries, Tags.Items.GEMS_EMERALD))
@@ -396,9 +396,9 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * SUMMON_MULT * DJINNI_TIER,
                         RITUAL_SUMMON,
                         PENTACLE_SUMMON_DJINNI, registries,
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
                         ofTag(registries, Tags.Items.GEMS_EMERALD),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
                         ofTag(registries, Tags.Items.GEMS_EMERALD))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .entityToSummon(OccultismEntities.WONDERING_TRADER.get())
@@ -462,7 +462,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * SUMMON_MULT * FOLIOT_TIER,
                         RITUAL_SUMMON_JOB,
                         PENTACLE_SUMMON_FOLIOT, registries,
-                        Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL),
+                        Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.get()),
                         ofTag(registries, OccultismTags.Items.AMETHYST_DUST),
                         ofTag(registries, OccultismTags.Items.LAPIS_DUST),
                         ofTag(registries, OccultismTags.Items.EMERALD_DUST))
@@ -493,7 +493,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * SUMMON_MULT * FOLIOT_TIER,
                         RITUAL_SUMMON_JOB,
                         PENTACLE_SUMMON_FOLIOT, registries,
-                        Ingredient.of(OccultismItems.DATURA),
+                        Ingredient.of(OccultismItems.DATURA.get()),
                         Ingredient.of(Items.WHEAT),
                         Ingredient.of(Items.CARROT),
                         Ingredient.of(Items.POTATO),
@@ -604,7 +604,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * SUMMON_MULT * MARID_TIER,
                         RITUAL_SUMMON_JOB,
                         PENTACLE_SUMMON_MARID, registries,
-                        Ingredient.of(OccultismItems.GRAY_PASTE),
+                        Ingredient.of(OccultismItems.GRAY_PASTE.get()),
                         ofTag(registries, OccultismTags.Items.STORAGE_BLOCK_IESNIUM),
                         Ingredient.of(Items.BUDDING_AMETHYST),
                         Ingredient.of(Items.SEA_LANTERN),
@@ -680,7 +680,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(Items.PORKCHOP),
                         Ingredient.of(Items.PORKCHOP),
                         Ingredient.of(Items.PORKCHOP),
-                        Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL))
+                        Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.get()))
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT.get()))
                 .entityToSummon(OccultismEntities.POSSESSED_HOGLIN_TYPE.get())
                 .entityToSacrificeDisplayName("ritual.occultism.sacrifice.pigs")
@@ -752,7 +752,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/possess_guardian")));
 
         //Djinni
-        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI),
+        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
                         makeLoreSpawnEgg(OccultismItems.SPAWN_EGG_POSSESSED_ENDERMAN.get(), "item.occultism.ritual_dummy.possess_enderman"),
                         makeRitualDummy(OccultismItems.RITUAL_DUMMY_POSSESS_ENDERMAN.get()),
                         BASE_TIME * POSSESS_MULT * DJINNI_TIER,
@@ -927,10 +927,10 @@ public abstract class RitualRecipes extends RecipeProvider {
                         ofTag(registries, OccultismTags.Items.STORAGE_BLOCK_IESNIUM),
                         ofTag(registries, OccultismTags.Items.STORAGE_BLOCK_IESNIUM),
                         ofTag(registries, OccultismTags.Items.STORAGE_BLOCK_IESNIUM),
-                        Ingredient.of(OccultismItems.MARID_ESSENCE),
+                        Ingredient.of(OccultismItems.MARID_ESSENCE.get()),
                         Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.asItem()),
                         ofTag(registries, Tags.Items.NETHER_STARS),
-                        Ingredient.of(OccultismItems.SOUL_GEM_ITEM))
+                        Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()))
                 .unlockedBy("has_bound_marid", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_MARID.get()))
                 .entityToSummon(OccultismEntities.IESNIUM_GOLEM_TYPE.get())
                 .entityToSacrificeDisplayName("ritual.occultism.sacrifice.iron_golem")
@@ -1271,7 +1271,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         RITUAL_CRAFT,
                         PENTACLE_CRAFT_AFRIT, registries,
                         Ingredient.of(OccultismBlocks.GOLDEN_SACRIFICIAL_BOWL.asItem()),
-                        Ingredient.of(OccultismItems.RESEARCH_FRAGMENT_DUST),
+                        Ingredient.of(OccultismItems.RESEARCH_FRAGMENT_DUST.get()),
                         Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.asItem()),
                         ofTag(registries, OccultismTags.Items.STORAGE_BLOCK_IESNIUM),
                         Ingredient.of(OccultismItems.AFRIT_ESSENCE.get()))
@@ -1284,7 +1284,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         RITUAL_CRAFT,
                         PENTACLE_CRAFT_AFRIT, registries,
                         Ingredient.of(OccultismBlocks.DARK_GOLDEN_SACRIFICIAL_BOWL.asItem()),
-                        Ingredient.of(OccultismItems.RESEARCH_FRAGMENT_DUST),
+                        Ingredient.of(OccultismItems.RESEARCH_FRAGMENT_DUST.get()),
                         Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.asItem()),
                         ofTag(registries, OccultismTags.Items.STORAGE_BLOCK_IESNIUM),
                         Ingredient.of(OccultismItems.AFRIT_ESSENCE.get()))
@@ -1309,9 +1309,9 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * INFUSE_MULT * AFRIT_TIER,
                         RITUAL_CRAFT_WITH_SPIRIT_NAME,
                         PENTACLE_CRAFT_AFRIT, registries,
-                        Ingredient.of(OccultismItems.BUTCHER_KNIFE),
+                        Ingredient.of(OccultismItems.BUTCHER_KNIFE.get()),
                         ofTag(registries, OccultismTags.Items.IESNIUM_INGOT),
-                        Ingredient.of(OccultismItems.AFRIT_ESSENCE),
+                        Ingredient.of(OccultismItems.AFRIT_ESSENCE.get()),
                         ofTag(registries, OccultismTags.Items.IESNIUM_INGOT),
                         ofTag(registries, OccultismTags.Items.NETHERITE_DUST))
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT.get()))
@@ -1329,7 +1329,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         ofTag(registries, Tags.Items.INGOTS_NETHERITE),
                         ofTag(registries, OccultismTags.Items.STORAGE_BLOCK_IESNIUM),
                         Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.get()),
-                        Ingredient.of(OccultismItems.AFRIT_ESSENCE))
+                        Ingredient.of(OccultismItems.AFRIT_ESSENCE.get()))
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_dimensional_battlefield")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT.get()),
@@ -1338,13 +1338,13 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * INFUSE_MULT * AFRIT_TIER,
                         RITUAL_CRAFT,
                         PENTACLE_CRAFT_AFRIT, registries,
-                        Ingredient.of(OccultismItems.AFRIT_ESSENCE),
+                        Ingredient.of(OccultismItems.AFRIT_ESSENCE.get()),
                         ofTag(registries, Tags.Items.BUCKETS_LAVA),
                         ofTag(registries, Tags.Items.RODS_BLAZE),
                         ofTag(registries, Tags.Items.TOOLS_IGNITER),
                         Ingredient.of(Items.MAGMA_CREAM),
                         Ingredient.of(Items.FIRE_CHARGE),
-                        Ingredient.of(OccultismItems.DEMONIC_MEAT),
+                        Ingredient.of(OccultismItems.DEMONIC_MEAT.get()),
                         ofTag(registries, Tags.Items.CLUMPS_RESIN))
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_flaming_paste")));
@@ -1399,8 +1399,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_PICKAXE.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_pickaxe")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1412,8 +1412,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_AXE.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_axe")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1425,8 +1425,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_SHOVEL.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_shovel")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1438,8 +1438,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_HOE.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_hoe")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1451,8 +1451,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_SWORD.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_sword")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1464,8 +1464,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_SPEAR.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_spear")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1477,8 +1477,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_HELMET.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_helmet")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1490,8 +1490,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_CHESTPLATE.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_chestplate")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1503,8 +1503,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_LEGGINGS.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_leggings")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1516,8 +1516,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismItems.SILVER_BOOTS.get()),
                         Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_infused_boots")));
         RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()),
@@ -1526,7 +1526,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * INFUSE_MULT * DJINNI_TIER,
                         RITUAL_UPGRADE,
                         PENTACLE_CRAFT_DJINNI, registries,
-                        Ingredient.of(OccultismItems.FRAGILE_SOUL_GEM_ITEM),
+                        Ingredient.of(OccultismItems.FRAGILE_SOUL_GEM_ITEM.get()),
                         ofTag(registries, Tags.Items.INGOTS_COPPER),
                         ofTag(registries, OccultismTags.Items.SILVER_INGOT),
                         ofTag(registries, Tags.Items.INGOTS_GOLD),
@@ -1608,7 +1608,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         PENTACLE_CRAFT_DJINNI, registries,
                         Ingredient.of(Items.GRINDSTONE),
                         ofTag(registries, Tags.Items.GLASS_BLOCKS),
-                        Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL),
+                        Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.get()),
                         ofTag(registries, Tags.Items.GEMS_PRISMARINE))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_spirit_grindstone")));
@@ -1635,7 +1635,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         Ingredient.of(OccultismBlocks.OTHERSTONE_PEDESTAL, OccultismBlocks.OTHERROCK_PEDESTAL),
                         Ingredient.of(Items.HOPPER),
                         ofTag(registries, Tags.Items.STORAGE_BLOCKS_GOLD),
-                        Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL),
+                        Ingredient.of(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.get()),
                         ofTag(registries, OccultismTags.Items.IESNIUM_INGOT),
                         ofTag(registries, OccultismTags.Items.IESNIUM_INGOT))
                 .unlockedBy("has_bound_djinni", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_DJINNI.get()))
@@ -1664,7 +1664,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * INFUSE_MULT * FOLIOT_TIER,
                         RITUAL_CRAFT_WITH_SPIRIT_NAME,
                         PENTACLE_CRAFT_FOLIOT, registries,
-                        Ingredient.of(OccultismItems.OTHERWORLDLY_TABLET),
+                        Ingredient.of(OccultismItems.OTHERWORLDLY_TABLET.get()),
                         ofTag(registries, OccultismTags.Items.RESEARCH_DUST),
                         ofTag(registries, OccultismTags.Items.SPIRIT_ATTUNED_GEM),
                         ofTag(registries, Tags.Items.ENDER_PEARLS))
@@ -1839,11 +1839,11 @@ public abstract class RitualRecipes extends RecipeProvider {
                         RITUAL_CRAFT,
                         PENTACLE_CRAFT_MARID, registries,
                         ofTag(registries, Tags.Items.INGOTS_NETHERITE),
-                        Ingredient.of(OccultismItems.IESNIUM_PICKAXE),
+                        Ingredient.of(OccultismItems.IESNIUM_PICKAXE.get()),
                         ofTag(registries, OccultismTags.Items.OTHERWORLD_GOGGLES),
-                        Ingredient.of(OccultismItems.DIVINATION_ROD),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.MARID_ESSENCE))
+                        Ingredient.of(OccultismItems.DIVINATION_ROD.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.MARID_ESSENCE.get()))
                 .unlockedBy("has_bound_marid", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_MARID.get()))
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/craft_true_sight_staff")));
     }
@@ -2185,9 +2185,9 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * REPAIR_MULT * DJINNI_TIER,
                         RITUAL_REPAIR,
                         PENTACLE_CRAFT_DJINNI, registries,
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
                         ofTag(registries, OccultismTags.Items.SPIRIT_ATTUNED_GEM)
                 )
                 .unlockedBy("has_white_chalk", has(registries, OccultismItems.CHALK_WHITE))
@@ -2198,9 +2198,9 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * REPAIR_MULT * AFRIT_TIER,
                         RITUAL_REPAIR,
                         PENTACLE_CRAFT_AFRIT, registries,
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
                         ofTag(registries, OccultismTags.Items.SPIRIT_ATTUNED_GEM)
                 )
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT))
@@ -2211,9 +2211,9 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * REPAIR_MULT * AFRIT_TIER,
                         RITUAL_REPAIR,
                         PENTACLE_CRAFT_AFRIT, registries,
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
                         ofTag(registries, OccultismTags.Items.SPIRIT_ATTUNED_GEM)
                 )
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT))
@@ -2224,9 +2224,9 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * REPAIR_MULT * AFRIT_TIER,
                         RITUAL_REPAIR,
                         PENTACLE_CRAFT_AFRIT, registries,
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
-                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.OTHERWORLD_ESSENCE.get()),
                         ofTag(registries, OccultismTags.Items.SPIRIT_ATTUNED_GEM)
                 )
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT))
@@ -2572,10 +2572,10 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * FORGE_MULT * WILD_TIER,
                         RITUAL_CRAFT,
                         PENTACLE_CONTACT_WILD_SPIRIT, registries,
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM),
-                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM))
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()),
+                        Ingredient.of(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .unlockedBy("has_bound_afrit", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_AFRIT.get()))
                 .entityToSacrificeDisplayName("ritual.occultism.sacrifice.armadillos")
                 .entityToSacrifice(Entities.ARMADILLOS)
@@ -2636,7 +2636,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                 .entityToSacrificeDisplayName("ritual.occultism.sacrifice.squid")
                 .entityToSacrifice(Entities.SQUID)
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/misc_diamond_nautilus_armor")));
-        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.SILVER_HORSE_ARMOR),
+        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.SILVER_HORSE_ARMOR.get()),
                         new ItemStackTemplate(OccultismItems.SILVER_NAUTILUS_ARMOR),
                         makeRitualDummy(OccultismItems.RITUAL_DUMMY_FORGE_SILVER_NAUTILUS_ARMOR.get()),
                         BASE_TIME * FORGE_MULT * WILD_TIER,
@@ -2650,7 +2650,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                 .entityToSacrificeDisplayName("ritual.occultism.sacrifice.squid")
                 .entityToSacrifice(Entities.SQUID)
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/misc_silver_nautilus_armor")));
-        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.INFUSED_HORSE_ARMOR),
+        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.INFUSED_HORSE_ARMOR.get()),
                         new ItemStackTemplate(OccultismItems.INFUSED_NAUTILUS_ARMOR),
                         makeRitualDummy(OccultismItems.RITUAL_DUMMY_FORGE_INFUSED_NAUTILUS_ARMOR.get()),
                         BASE_TIME * FORGE_MULT * WILD_TIER,
@@ -2708,51 +2708,51 @@ public abstract class RitualRecipes extends RecipeProvider {
                 .entityToSacrificeDisplayName("ritual.occultism.sacrifice.ravager")
                 .entityToSacrifice(Entities.RAVAGER)
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/misc_celestial_chalice")));
-        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BRUSH),
+        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BRUSH.get()),
                         new ItemStackTemplate(OccultismItems.CHALK_RAINBOW.get()),
                         makeRitualDummy(OccultismItems.RITUAL_DUMMY_FORGE_CHALK_RAINBOW.get()),
                         BASE_TIME * FORGE_MULT * GREAT_TIER,
                         RITUAL_CRAFT,
                         PENTACLE_CONTACT_ELDRITCH_SPIRIT, registries,
-                        Ingredient.of(OccultismItems.CHALK_RED),
-                        Ingredient.of(OccultismItems.CHALK_BROWN),
-                        Ingredient.of(OccultismItems.CHALK_ORANGE),
-                        Ingredient.of(OccultismItems.CHALK_YELLOW),
-                        Ingredient.of(OccultismItems.CHALK_LIME),
-                        Ingredient.of(OccultismItems.CHALK_GREEN),
-                        Ingredient.of(OccultismItems.CHALK_CYAN),
-                        Ingredient.of(OccultismItems.CHALK_BLUE),
-                        Ingredient.of(OccultismItems.CHALK_LIGHT_BLUE),
-                        Ingredient.of(OccultismItems.CHALK_PINK),
-                        Ingredient.of(OccultismItems.CHALK_MAGENTA),
-                        Ingredient.of(OccultismItems.CHALK_PURPLE))
+                        Ingredient.of(OccultismItems.CHALK_RED.get()),
+                        Ingredient.of(OccultismItems.CHALK_BROWN.get()),
+                        Ingredient.of(OccultismItems.CHALK_ORANGE.get()),
+                        Ingredient.of(OccultismItems.CHALK_YELLOW.get()),
+                        Ingredient.of(OccultismItems.CHALK_LIME.get()),
+                        Ingredient.of(OccultismItems.CHALK_GREEN.get()),
+                        Ingredient.of(OccultismItems.CHALK_CYAN.get()),
+                        Ingredient.of(OccultismItems.CHALK_BLUE.get()),
+                        Ingredient.of(OccultismItems.CHALK_LIGHT_BLUE.get()),
+                        Ingredient.of(OccultismItems.CHALK_PINK.get()),
+                        Ingredient.of(OccultismItems.CHALK_MAGENTA.get()),
+                        Ingredient.of(OccultismItems.CHALK_PURPLE.get()))
                 .unlockedBy("has_bound_marid", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_MARID.get()))
                 .entityToSacrificeDisplayName("ritual.occultism.sacrifice.sheep")
                 .entityToSacrifice(Entities.SHEEP)
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/misc_chalk_rainbow")));
-        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BRUSH),
+        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.BRUSH.get()),
                         new ItemStackTemplate(OccultismItems.CHALK_VOID.get()),
                         makeRitualDummy(OccultismItems.RITUAL_DUMMY_FORGE_CHALK_VOID.get()),
                         BASE_TIME * FORGE_MULT * GREAT_TIER,
                         RITUAL_CRAFT,
                         PENTACLE_CONTACT_ELDRITCH_SPIRIT, registries,
-                        Ingredient.of(OccultismItems.CHALK_WHITE),
-                        Ingredient.of(OccultismItems.CHALK_LIGHT_GRAY),
-                        Ingredient.of(OccultismItems.CHALK_GRAY),
-                        Ingredient.of(OccultismItems.CHALK_BLACK))
+                        Ingredient.of(OccultismItems.CHALK_WHITE.get()),
+                        Ingredient.of(OccultismItems.CHALK_LIGHT_GRAY.get()),
+                        Ingredient.of(OccultismItems.CHALK_GRAY.get()),
+                        Ingredient.of(OccultismItems.CHALK_BLACK.get()))
                 .unlockedBy("has_bound_marid", has(registries, OccultismItems.BOOK_OF_BINDING_BOUND_MARID.get()))
                 .entityToSacrificeDisplayName("ritual.occultism.sacrifice.squid")
                 .entityToSacrifice(Entities.SQUID)
                 .save(recipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual/misc_chalk_void")));
-        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.SOUL_GEM_ITEM),
+        RitualRecipeBuilder.ritualRecipeBuilder(Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()),
                         new ItemStackTemplate(OccultismItems.TRINITY_GEM_ITEM.get()),
                         makeRitualDummy(OccultismItems.RITUAL_DUMMY_FORGE_TRINITY_GEM.get()),
                         BASE_TIME * FORGE_MULT * GREAT_TIER,
                         RITUAL_CRAFT,
                         PENTACLE_CONTACT_ELDRITCH_SPIRIT, registries,
-                        Ingredient.of(OccultismItems.AFRIT_ESSENCE),
-                        Ingredient.of(OccultismItems.MARID_ESSENCE),
-                        Ingredient.of(OccultismItems.CRUELTY_ESSENCE),
+                        Ingredient.of(OccultismItems.AFRIT_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.MARID_ESSENCE.get()),
+                        Ingredient.of(OccultismItems.CRUELTY_ESSENCE.get()),
                         ofTag(registries, OccultismTags.Items.ECHO_DUST),
                         ofTag(registries, OccultismTags.Items.DRAGONYST_DUST),
                         ofTag(registries, OccultismTags.Items.WITHERITE_DUST),
@@ -2807,7 +2807,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * REPAIR_MULT * GREAT_TIER,
                         RITUAL_UNBREAKABLE,
                         PENTACLE_CONTACT_ELDRITCH_SPIRIT, registries,
-                        Ingredient.of(OccultismItems.BEDROCK_GEM_CLUSTER),
+                        Ingredient.of(OccultismItems.BEDROCK_GEM_CLUSTER.get()),
                         ofTag(registries, OccultismTags.Items.IESNIUM_INGOT),
                         ofTag(registries, Tags.Items.NETHER_STARS),
                         ofTag(registries, Tags.Items.INGOTS_NETHERITE)
@@ -3043,8 +3043,8 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * INFUSE_MULT * AFRIT_TIER * HALF_MULT, //optional upgrading, half the time
                         RITUAL_UPGRADE,
                         PENTACLE_CRAFT_AFRIT, registries,
-                        Ingredient.of(OccultismItems.RITUAL_SATCHEL_T1),
-                        Ingredient.of(OccultismItems.AFRIT_ESSENCE),
+                        Ingredient.of(OccultismItems.RITUAL_SATCHEL_T1.get()),
+                        Ingredient.of(OccultismItems.AFRIT_ESSENCE.get()),
                         ofTag(registries, Tags.Items.ENDER_PEARLS),
                         ofTag(registries, Tags.Items.ENDER_PEARLS),
                         ofTag(registries, Tags.Items.ENDER_PEARLS),
@@ -3057,7 +3057,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * FORGE_MULT * GREAT_TIER,
                         RITUAL_UPGRADE,
                         PENTACLE_CONTACT_ELDRITCH_SPIRIT, registries,
-                        Ingredient.of(OccultismBlocks.STORAGE_CONTROLLER),
+                        Ingredient.of(OccultismBlocks.STORAGE_CONTROLLER.get()),
                         Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER5, OccultismBlocks.STORAGE_STABILIZER_TIER5_DARK),
                         Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER5, OccultismBlocks.STORAGE_STABILIZER_TIER5_DARK),
                         Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER5, OccultismBlocks.STORAGE_STABILIZER_TIER5_DARK),
@@ -3076,7 +3076,7 @@ public abstract class RitualRecipes extends RecipeProvider {
                         BASE_TIME * FORGE_MULT * GREAT_TIER,
                         RITUAL_UPGRADE,
                         PENTACLE_CONTACT_ELDRITCH_SPIRIT, registries,
-                        Ingredient.of(OccultismBlocks.STORAGE_CONTROLLER_DARK),
+                        Ingredient.of(OccultismBlocks.STORAGE_CONTROLLER_DARK.get()),
                         Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER5, OccultismBlocks.STORAGE_STABILIZER_TIER5_DARK),
                         Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER5, OccultismBlocks.STORAGE_STABILIZER_TIER5_DARK),
                         Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER5, OccultismBlocks.STORAGE_STABILIZER_TIER5_DARK),

@@ -23,7 +23,7 @@ public class TrinityGemEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.TRINITY_GEM_ITEM))
+                .withItem(Ingredient.of(OccultismItems.TRINITY_GEM_ITEM.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Forging the [](item://occultism:trinity_gem) is a service provided by an {0}.

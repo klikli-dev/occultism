@@ -22,7 +22,7 @@ public class ResearchDustEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.RESEARCH_FRAGMENT_DUST))
+                .withItem(Ingredient.of(OccultismItems.RESEARCH_FRAGMENT_DUST.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Research Fragment dust is an enhanced ingredient for rituals.

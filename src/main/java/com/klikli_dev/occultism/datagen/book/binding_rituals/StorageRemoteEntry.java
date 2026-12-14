@@ -38,7 +38,7 @@ public class StorageRemoteEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.STORAGE_REMOTE))
+                .withItem(Ingredient.of(OccultismItems.STORAGE_REMOTE.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The {0} can be linked to a {1} by shift-clicking.

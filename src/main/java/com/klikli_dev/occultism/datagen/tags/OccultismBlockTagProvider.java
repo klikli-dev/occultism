@@ -3,7 +3,7 @@ package com.klikli_dev.occultism.datagen.tags;
 import com.klikli_dev.occultism.Occultism;
 import com.klikli_dev.occultism.registry.OccultismBlocks;
 import com.klikli_dev.occultism.registry.OccultismTags;
-import net.minecraft.core.HolderGetter.Provider;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.data.PackOutput;

@@ -23,7 +23,7 @@ public class VitalityCompassEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.VITALITY_COMPASS))
+                .withItem(Ingredient.of(OccultismItems.VITALITY_COMPASS.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The [](item://occultism:vitality_compass) is a mystical tool infused with a {0}

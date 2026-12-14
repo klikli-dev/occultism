@@ -37,6 +37,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -349,7 +350,8 @@ public class StorageUtil {
         // Return empty list for now
         List<Ingredient> ingredients = new ArrayList<>();
 
-        var expandedIngredients = NonNullList.withSize(9, Ingredient.of());
+        //26.4 removed Ingredient.EMPTY; barrier is a never-matched placeholder for slots outside the recipe shape
+        var expandedIngredients = NonNullList.withSize(9, Ingredient.of(Items.BARRIER));
 
         Preconditions.checkArgument(ingredients.size() <= 9);
 

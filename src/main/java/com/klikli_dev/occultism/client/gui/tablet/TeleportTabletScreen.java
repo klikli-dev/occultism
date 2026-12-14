@@ -27,11 +27,11 @@ import com.klikli_dev.occultism.common.container.tablet.AbstractTabletContainer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public class TeleportTabletScreen extends AbstractTabletScreen<AbstractTabletContainer> {
+public class TeleportTabletScreen<T extends AbstractTabletContainer> extends AbstractTabletScreen<T> {
     private static final int GUI_WIDTH = 182;
     private static final int GUI_HEIGHT = 194;
 
-    public TeleportTabletScreen(AbstractTabletContainer screenContainer, Inventory inv, Component titleIn) {
+    public TeleportTabletScreen(T screenContainer, Inventory inv, Component titleIn) {
         super(screenContainer, inv, titleIn, GUI_WIDTH, GUI_HEIGHT);
     }
 

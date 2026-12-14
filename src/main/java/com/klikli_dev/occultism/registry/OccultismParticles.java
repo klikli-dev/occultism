@@ -26,23 +26,24 @@ import com.klikli_dev.occultism.Occultism;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
+
 
 public class OccultismParticles {
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(
             BuiltInRegistries.PARTICLE_TYPE, Occultism.MODID);
 
-    public static final Supplier<SimpleParticleType> RITUAL_WAITING = PARTICLES.register(
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> RITUAL_WAITING = PARTICLES.register(
             "ritual_waiting", () -> new SimpleParticleType(false));
-    public static final Supplier<SimpleParticleType> SNOWFLAKE = PARTICLES.register(
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SNOWFLAKE = PARTICLES.register(
             "snowflake", () -> new SimpleParticleType(false));
-    public static final Supplier<SimpleParticleType> SPIRIT_FIRE_FLAME = PARTICLES.register(
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPIRIT_FIRE_FLAME = PARTICLES.register(
             "spirit_fire_flame", () -> new SimpleParticleType(false));
-    public static final Supplier<SimpleParticleType> RED_FIRE_FLAME = PARTICLES.register(
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> RED_FIRE_FLAME = PARTICLES.register(
             "red_fire_flame", () -> new SimpleParticleType(false));
-    public static final Supplier<SimpleParticleType> BLACK_MARKER = PARTICLES.register(
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLACK_MARKER = PARTICLES.register(
             "black_marker", () -> new SimpleParticleType(false));
 
     //NOTE: IF adding new particles, Register in ClientRegistryEventHandler.onRegisterParticleFactories

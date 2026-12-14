@@ -227,7 +227,7 @@ public class PlayerEventHandler {
             }
             if (weapon.is(OccultismTags.Items.TOOLS_KNIFE_IESNIUM)) {
                 event.setAmount(event.getAmount() * 3);
-                if (event.getEntity().getName().contains(Component.literal("EqisEdu"))) //You found an Easter Egg
+                if (event.getEntity().getName().getString().contains("EqisEdu")) //You found an Easter Egg
                     event.setAmount(250918); //Instantly kill any spirit with this collaborator name
                 //Release date (YY/MM/DD) of a video sacrificing EqisEdu with powerful butcher knife for a ritual
             }

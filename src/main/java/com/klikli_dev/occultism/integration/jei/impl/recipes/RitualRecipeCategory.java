@@ -54,7 +54,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -503,7 +503,7 @@ public class RitualRecipeCategory implements IRecipeCategory<RecipeHolder<Ritual
 
         @Override
         public void draw(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.sprite, xOffset, yOffset, this.width, this.height);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.sprite, xOffset, yOffset, this.width, this.height);
         }
     }
 }

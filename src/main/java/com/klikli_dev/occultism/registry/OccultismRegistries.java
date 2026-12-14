@@ -18,6 +18,8 @@ public class OccultismRegistries {
 
     public static void onRegisterRegistries(NewRegistryEvent event) {
         event.register(RECIPE_RESULT_TYPES);
+        event.register(OccultismRituals.REGISTRY);
+        event.register(OccultismSpiritJobs.REGISTRY);
     }
 
     public static final class Keys {

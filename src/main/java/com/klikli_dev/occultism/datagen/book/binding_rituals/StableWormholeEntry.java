@@ -36,7 +36,7 @@ public class StableWormholeEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismBlocks.STABLE_WORMHOLE))
+                .withItem(Ingredient.of(OccultismBlocks.STABLE_WORMHOLE.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The stable wormhole allows access to a dimensional matrix from a remote destination.

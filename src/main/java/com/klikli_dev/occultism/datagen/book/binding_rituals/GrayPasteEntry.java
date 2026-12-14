@@ -24,7 +24,7 @@ public class GrayPasteEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.GRAY_PASTE))
+                .withItem(Ingredient.of(OccultismItems.GRAY_PASTE.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Gray Paste is a versatile crafting paste created with the help of {0}. \\

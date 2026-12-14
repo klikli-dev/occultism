@@ -12,6 +12,7 @@ import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger.TriggerInstance;
 import net.minecraft.advancements.predicates.ItemPredicate.Builder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -47,7 +48,7 @@ public abstract class SpiritJobRecipes extends RecipeProvider {
         return Ingredient.of(registries.lookup(Registries.ITEM).getOrThrow(tag));
     }
 
-    // Helper method to create has() criterion for tags (requires HolderGetter.Provider)
+    // Helper method to create has() criterion for tags (requires HolderLookup.Provider)
     protected static Criterion<TriggerInstance> hasTag(TagKey<Item> tag, RecipeOutput registries) {
         HolderGetter<Item> items = registries.lookup(Registries.ITEM);
         return TriggerInstance.hasItems(Builder.item().of(items, tag).build());

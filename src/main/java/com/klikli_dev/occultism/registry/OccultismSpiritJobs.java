@@ -30,14 +30,15 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegistryBuilder;
 
 public class OccultismSpiritJobs {
 
     public static final ResourceKey<Registry<SpiritJobFactory>> JOBS_KEY = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Occultism.MODID, "spirit_job_factories"));
-    public static DeferredRegister<SpiritJobFactory> JOBS = DeferredRegister.create(JOBS_KEY, Occultism.MODID);
 
-    public static final Registry<SpiritJobFactory> REGISTRY = JOBS.makeRegistry((builder) -> {
-    });
+    public static final Registry<SpiritJobFactory> REGISTRY = new RegistryBuilder<SpiritJobFactory>(JOBS_KEY).sync(true).create();
+
+    public static DeferredRegister<SpiritJobFactory> JOBS = DeferredRegister.create(REGISTRY, Occultism.MODID);
 
     public static final DeferredHolder<SpiritJobFactory, SpiritJobFactory> LUMBERJACK = JOBS.register("lumberjack",
             () -> new SpiritJobFactory(LumberjackJob::new, SpiritJobClient.create("lumberjack")));

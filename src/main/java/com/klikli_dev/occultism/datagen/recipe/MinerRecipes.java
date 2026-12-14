@@ -7,7 +7,7 @@ import com.klikli_dev.occultism.registry.OccultismItems;
 import com.klikli_dev.occultism.registry.OccultismTags;
 import com.klikli_dev.occultism.registry.OccultismTags.Items.Miners;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger.TriggerInstance;
-import net.minecraft.core.HolderGetter.Provider;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;

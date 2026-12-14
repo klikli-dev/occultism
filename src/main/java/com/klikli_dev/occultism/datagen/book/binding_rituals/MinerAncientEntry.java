@@ -37,7 +37,7 @@ public class MinerAncientEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.MINER_ANCIENT_ELDRITCH))
+                .withItem(Ingredient.of(OccultismItems.MINER_ANCIENT_ELDRITCH.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         By compressing {0} you get an extremely powerful miner, but something starts watching you.

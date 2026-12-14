@@ -4,7 +4,7 @@ import com.klikli_dev.occultism.Occultism;
 import com.klikli_dev.occultism.registry.OccultismEntities;
 import com.klikli_dev.occultism.registry.OccultismTags;
 import com.klikli_dev.occultism.registry.OccultismTags.Entities;
-import net.minecraft.core.HolderGetter.Provider;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.data.PackOutput;
@@ -376,7 +376,7 @@ public class OccultismEntityTypeTagProvider extends EntityTypeTagsProvider {
                 .add(this.key(OccultismEntities.DRIKWING_FAMILIAR_TYPE.get()))
                 .add(this.key(OccultismEntities.SHUB_NIGGURATH_FAMILIAR_TYPE.get()))
                 .add(this.key(OccultismEntities.POSSESSED_BEE_TYPE.get()));
-        this.tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)
+        this.tag(EntityTypeTags.IMMUNE_TO_FREEZING)
                 .add(this.key(OccultismEntities.WILD_STRAY_TYPE.get()));
         this.tag(EntityTypeTags.FROG_FOOD)
                 .add(this.key(OccultismEntities.WILD_SLIME_TYPE.get()));

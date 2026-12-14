@@ -27,11 +27,11 @@ import com.klikli_dev.occultism.common.container.satchel.AbstractSatchelContaine
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public class RitualSatchelScreen extends AbstractSatchelScreen<AbstractSatchelContainer> {
+public class RitualSatchelScreen<T extends AbstractSatchelContainer> extends AbstractSatchelScreen<T> {
     private static final int GUI_WIDTH = 182;
     private static final int GUI_HEIGHT = 194;
 
-    public RitualSatchelScreen(AbstractSatchelContainer screenContainer, Inventory inv, Component titleIn) {
+    public RitualSatchelScreen(T screenContainer, Inventory inv, Component titleIn) {
         super(screenContainer, inv, titleIn, GUI_WIDTH, GUI_HEIGHT);
     }
 

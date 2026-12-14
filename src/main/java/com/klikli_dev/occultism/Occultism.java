@@ -41,6 +41,7 @@ import com.klikli_dev.occultism.config.OccultismStartupConfig;
 import com.klikli_dev.occultism.crafting.recipe.OccultismRecipeManager;
 import com.klikli_dev.occultism.crafting.recipe.OccultismRecipeManagerClient;
 import com.klikli_dev.occultism.gametest.GameTestRegistry;
+import com.klikli_dev.occultism.handlers.ClientRegistryEventHandler;
 import com.klikli_dev.occultism.handlers.ClientSetupEventHandler;
 import com.klikli_dev.occultism.handlers.ColorEventHandler;
 import com.klikli_dev.occultism.integration.modonomicon.OccultismModonomiconPageTypeRegistry;
@@ -138,10 +139,13 @@ public class Occultism {
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener(OccultismRecipeManagerClient::onRecipesReceived);
             NeoForge.EVENT_BUS.addListener(OccultismRecipeManagerClient::onClientLogout);
-            modEventBus.addListener(ClientSetupEventHandler::onRegisterMenuScreens);
+            ClientSetupEventHandler.ENTITY_RENDERERS.register(modEventBus);
+            ClientSetupEventHandler.BLOCK_ENTITY_RENDERERS.register(modEventBus);
+            ClientSetupEventHandler.MENU_SCREENS.register(modEventBus);
+            ClientSetupEventHandler.CONDITIONAL_ITEM_MODEL_PROPERTIES.register(modEventBus);
+            ClientSetupEventHandler.RANGE_SELECT_ITEM_MODEL_PROPERTIES.register(modEventBus);
+            ClientRegistryEventHandler.PARTICLE_PROVIDERS.register(modEventBus);
             modEventBus.addListener(ClientSetupEventHandler::onRegisterRenderPipelines);
-            modEventBus.addListener(ClientSetupEventHandler::onRegisterConditionalItemModelProperties);
-            modEventBus.addListener(ClientSetupEventHandler::onRegisterRangeSelectItemModelProperties);
             modEventBus.addListener(ColorEventHandler::onRegisterBlockColorHandlers);
             ClientSetupEventHandler.registerConfigScreen(modContainer);
         }

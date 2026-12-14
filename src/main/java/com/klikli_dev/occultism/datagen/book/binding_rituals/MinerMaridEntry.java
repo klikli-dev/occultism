@@ -39,7 +39,7 @@ public class MinerMaridEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.MINER_MARID_MASTER))
+                .withItem(Ingredient.of(OccultismItems.MINER_MARID_MASTER.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The {0} miner is the most powerful miner spirit, it has the fasted mining speed and best magic lamp

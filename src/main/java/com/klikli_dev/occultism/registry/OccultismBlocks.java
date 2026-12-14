@@ -52,6 +52,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import java.util.Optional;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
@@ -337,7 +338,7 @@ public class OccultismBlocks {
                             .strength(0.0f).randomTicks().noCollision()
                             .overrideDescription("block.minecraft.oak_sapling"), true, LootTableType.OTHERWORLD_BLOCK);
     public static final DeferredBlock<LeavesBlock> OTHERWORLD_LEAVES =
-            register("otherworld_leaves", (p) -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), p),
+            register("otherworld_leaves", (p) -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.CHERRY_LEAVES, Optional.empty(), p),
                     () -> Block.Properties.of()
                             .mapColor(MapColor.PLANT).sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)
                             .strength(0.2F).randomTicks().noOcclusion().ignitedByLava().isValidSpawn(Blocks::ocelotOrParrot)
@@ -399,16 +400,16 @@ public class OccultismBlocks {
             (p) -> new FenceGateBlock(WoodType.OAK, p),
             () -> Properties.ofFullCopy(OccultismBlocks.OTHERPLANKS.get()));
     public static final DeferredBlock<DoorBlock> OTHERPLANKS_DOOR = register("otherplanks_door",
-            (p) -> new DoorBlock(BlockSetType.OAK, p),
+            (p) -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
             () -> Properties.ofFullCopy(OccultismBlocks.OTHERPLANKS.get()), true, LootTableType.CUSTOM);
     public static final DeferredBlock<TrapDoorBlock> OTHERPLANKS_TRAPDOOR = register("otherplanks_trapdoor",
-            (p) -> new TrapDoorBlock(BlockSetType.OAK, p),
+            (p) -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
             () -> Properties.ofFullCopy(OccultismBlocks.OTHERPLANKS.get()));
     public static final DeferredBlock<PressurePlateBlock> OTHERPLANKS_PRESSURE_PLATE = register("otherplanks_pressure_plate",
-            (p) -> new PressurePlateBlock(BlockSetType.OAK, p),
+            (p) -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
             () -> Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE));
     public static final DeferredBlock<ButtonBlock> OTHERPLANKS_BUTTON = register("otherplanks_button",
-            (p) -> new ButtonBlock(BlockSetType.OAK, 30, p),
+            (p) -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p),
             () -> Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
     public static final DeferredBlock<Block> OTHERPLANKS_SIGN = register("otherplanks_sign",
             (p) -> new OtherStandingSignBlock(OtherWoodType.OTHERPLANKS, p),

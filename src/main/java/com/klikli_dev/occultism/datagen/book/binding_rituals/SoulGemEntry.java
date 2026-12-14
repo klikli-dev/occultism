@@ -38,7 +38,7 @@ public class SoulGemEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.SOUL_GEM_ITEM))
+                .withItem(Ingredient.of(OccultismItems.SOUL_GEM_ITEM.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Soul gems are diamonds set in precious metals, which are then infused with a {0}.

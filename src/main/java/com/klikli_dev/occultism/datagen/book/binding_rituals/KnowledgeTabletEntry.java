@@ -24,7 +24,7 @@ public class KnowledgeTabletEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.KNOWLEDGE_TABLET))
+                .withItem(Ingredient.of(OccultismItems.KNOWLEDGE_TABLET.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Knowledge Tablet is an item infused by a {0}. The spirit can hold a enormous
