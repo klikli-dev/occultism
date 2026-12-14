@@ -5,5 +5,5 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 public class OtherWoodType {
-    public static final WoodType OTHERPLANKS = WoodType.register(new WoodType(Occultism.MODID + ":otherplanks", BlockSetType.OAK));
+    public static final WoodType OTHERPLANKS = new WoodType(Occultism.MODID + ":otherplanks", BlockSetType.DEFAULT_WOOD);
 }

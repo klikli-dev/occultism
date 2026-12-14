@@ -23,7 +23,7 @@ public class EnderSatchelEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.ENDER_SATCHEL))
+                .withItem(Ingredient.of(OccultismItems.ENDER_SATCHEL.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         A {0} is bound to the ender satchel, tasked with **slightly** warping the space.

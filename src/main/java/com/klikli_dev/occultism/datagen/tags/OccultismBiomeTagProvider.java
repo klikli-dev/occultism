@@ -11,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class OccultismBiomeTagProvider extends BiomeTagsProvider {
     public OccultismBiomeTagProvider(PackOutput p_255800_, CompletableFuture<Provider> p_256205_) {
-        super(p_255800_, p_256205_, Occultism.MODID);
+        super(p_255800_, p_256205_);
     }
 
     @Override

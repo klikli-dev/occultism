@@ -1,7 +1,6 @@
 package com.klikli_dev.occultism.client.render;
 
 import com.klikli_dev.occultism.registry.OccultismItems;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.component.DataComponents;
@@ -9,10 +8,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import org.jetbrains.annotations.NotNull;
 
-public class TeleportTabletHUD  implements GuiLayer {
+public class TeleportTabletHUD  implements HudLayer {
     private static final TeleportTabletHUD instance = new TeleportTabletHUD();
 
     public static TeleportTabletHUD get() {
@@ -20,7 +19,7 @@ public class TeleportTabletHUD  implements GuiLayer {
     }
 
     @Override
-    public void render(@NotNull GuiGraphicsExtractor pGuiGraphics, @NotNull DeltaTracker pDeltaTracker) {
+    public void render(@NotNull GuiGraphicsExtractor pGuiGraphics) {
         var mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null)

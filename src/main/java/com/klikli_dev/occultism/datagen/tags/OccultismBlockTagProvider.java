@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class OccultismBlockTagProvider extends BlockTagsProvider {
     public OccultismBlockTagProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
-        super(output, lookupProvider, Occultism.MODID);
+        super(output, lookupProvider);
     }
 
 
@@ -244,7 +244,7 @@ public class OccultismBlockTagProvider extends BlockTagsProvider {
                 .add(this.key(OccultismBlocks.ELDRITCH_CHALICE.get()))
                 .add(this.key(OccultismBlocks.SPIRIT_ATTUNED_CRYSTAL.get()))
                 .addTag(BlockTags.CANDLES)
-                .addTag(Tags.Blocks.GLASS_PANES)
+                .addTag(Tags.BlockItems.GLASS_PANES.block())
                 .addTag(OccultismTags.Blocks.ENCHANTING_TABLES)
                 .add(this.key(Blocks.BEACON))
                 .add(this.key(Blocks.LODESTONE))
@@ -409,15 +409,15 @@ public class OccultismBlockTagProvider extends BlockTagsProvider {
     private void addForgeTags(Provider provider) {
         this.tag(OccultismTags.Blocks.IESNIUM_ORE)
                 .add(this.key(OccultismBlocks.IESNIUM_ORE.get()));
-        this.tag(Tags.Blocks.ORES).addTag(OccultismTags.Blocks.IESNIUM_ORE);
-        this.tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(this.key(OccultismBlocks.IESNIUM_ORE.get()));
+        this.tag(Tags.BlockItems.ORES.block()).addTag(OccultismTags.Blocks.IESNIUM_ORE);
+        this.tag(Tags.BlockItems.ORES_IN_GROUND_NETHERRACK.block()).add(this.key(OccultismBlocks.IESNIUM_ORE.get()));
 
 
         this.tag(OccultismTags.Blocks.SILVER_ORE)
                 .add(this.key(OccultismBlocks.SILVER_ORE.get())).add(this.key(OccultismBlocks.SILVER_ORE_DEEPSLATE.get()));
-        this.tag(Tags.Blocks.ORES).addTag(OccultismTags.Blocks.SILVER_ORE);
-        this.tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(this.key(OccultismBlocks.SILVER_ORE_DEEPSLATE.get()));
-        this.tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(this.key(OccultismBlocks.SILVER_ORE.get()));
+        this.tag(Tags.BlockItems.ORES.block()).addTag(OccultismTags.Blocks.SILVER_ORE);
+        this.tag(Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.block()).add(this.key(OccultismBlocks.SILVER_ORE_DEEPSLATE.get()));
+        this.tag(Tags.BlockItems.ORES_IN_GROUND_STONE.block()).add(this.key(OccultismBlocks.SILVER_ORE.get()));
 
 
         this.addStorageBlock(OccultismTags.Blocks.STORAGE_BLOCKS_IESNIUM, this.key(OccultismBlocks.IESNIUM_BLOCK.get()));
@@ -429,15 +429,15 @@ public class OccultismBlockTagProvider extends BlockTagsProvider {
         this.tag(OccultismTags.Blocks.ENCHANTING_TABLES).add(this.key(Blocks.ENCHANTING_TABLE));
         this.tag(OccultismTags.Blocks.IRON_BARS).add(this.key(Blocks.IRON_BARS));
 
-        this.tag(Tags.Blocks.BARS).add(this.key(OccultismBlocks.SILVER_BARS_BLOCK.get()));
-        this.tag(Tags.Blocks.CHAINS).add(this.key(OccultismBlocks.SILVER_CHAIN_BLOCK.get()));
-        this.tag(Tags.Blocks.FENCE_GATES_WOODEN).add(this.key(OccultismBlocks.OTHERPLANKS_FENCE_GATE.get()));
+        this.tag(Tags.BlockItems.BARS.block()).add(this.key(OccultismBlocks.SILVER_BARS_BLOCK.get()));
+        this.tag(Tags.BlockItems.CHAINS.block()).add(this.key(OccultismBlocks.SILVER_CHAIN_BLOCK.get()));
+        this.tag(Tags.BlockItems.FENCE_GATES_WOODEN.block()).add(this.key(OccultismBlocks.OTHERPLANKS_FENCE_GATE.get()));
     }
 
     private void addStorageBlock(TagKey<Block> tag, ResourceKey<Block> block) {
         this.tag(tag)
                 .add(block);
-        this.tag(Tags.Blocks.STORAGE_BLOCKS).addTag(tag);
+        this.tag(Tags.BlockItems.STORAGE_BLOCKS.block()).addTag(tag);
     }
 
 

@@ -22,7 +22,7 @@ public class IesniumButcherKnifeEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.IESNIUM_BUTCHER_KNIFE))
+                .withItem(Ingredient.of(OccultismItems.IESNIUM_BUTCHER_KNIFE.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         This knife is an {0} infusion that enhances the butcher knife with iesnium,

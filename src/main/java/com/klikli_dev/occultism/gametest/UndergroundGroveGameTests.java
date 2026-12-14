@@ -42,9 +42,9 @@ public class UndergroundGroveGameTests {
                 .getOrThrow(MultiNoiseBiomeSourceParameterLists.OVERWORLD);
 
         var generator = new NoiseBasedChunkGenerator(MultiNoiseBiomeSource.createFromPreset(parameters), settings);
-        var randomState = RandomState.create(registries.lookupOrThrow(Registries.NOISE), SEED, settings.value());
         var noiseSettings = settings.value().noiseSettings();
         var heightAccessor = LevelHeightAccessor.create(noiseSettings.minY(), noiseSettings.height());
+        var randomState = RandomState.createForGenerator(registries.lookupOrThrow(Registries.NOISE), SEED, generator, heightAccessor);
         return new Terrain(generator, randomState, heightAccessor);
     }
 
@@ -188,11 +188,11 @@ public class UndergroundGroveGameTests {
 
     private record Terrain(NoiseBasedChunkGenerator generator, RandomState randomState, LevelHeightAccessor heightAccessor) {
         int surface(int x, int z) {
-            return this.generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, this.heightAccessor, this.randomState);
+            return this.generator.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, this.heightAccessor, this.randomState);
         }
 
         int floor(int x, int z) {
-            return this.generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, this.heightAccessor, this.randomState);
+            return this.generator.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, this.heightAccessor, this.randomState);
         }
 
         boolean isBelowWater(BlockPos root) {

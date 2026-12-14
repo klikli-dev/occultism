@@ -122,13 +122,13 @@ public class SpiritGui<T extends SpiritContainer> extends AbstractContainerScree
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        this.renderFg(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.renderFg(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         SpiritEntity spiritEntity = this.spiritEntityWithAge();
         if (spiritEntity != null && this.resolvedLayout != null) {
             var ageBar = this.resolvedLayout.node("frame.main.age_bar");

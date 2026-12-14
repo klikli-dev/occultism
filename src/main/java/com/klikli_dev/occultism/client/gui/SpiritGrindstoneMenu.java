@@ -37,17 +37,17 @@ public class SpiritGrindstoneMenu extends AbstractContainerMenu {
         };
         this.xp = -1;
         this.access = access;
-        this.addSlot(new Slot(this.repairSlots, 0, 49, 19) {
+        this.addSlot(new Slot(this.repairSlots, 0, 49, 19, Slot.Section.INPUT) {
             public boolean mayPlace(@NotNull ItemStack p_39607_) {
                 return p_39607_.isDamageableItem() || EnchantmentHelper.hasAnyEnchantments(p_39607_) || p_39607_.has(DataComponents.REPAIRABLE);
             }
         });
-        this.addSlot(new Slot(this.repairSlots, 1, 49, 40) {
+        this.addSlot(new Slot(this.repairSlots, 1, 49, 40, Slot.Section.INPUT) {
             public boolean mayPlace(@NotNull ItemStack p_39616_) {
                 return p_39616_.isDamageableItem() || EnchantmentHelper.hasAnyEnchantments(p_39616_) || p_39616_.has(DataComponents.REPAIRABLE);
             }
         });
-        this.addSlot(new Slot(this.resultSlots, 2, 129, 34) {
+        this.addSlot(new Slot(this.resultSlots, 2, 129, 34, Slot.Section.RESULT) {
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return false;
             }
@@ -76,12 +76,12 @@ public class SpiritGrindstoneMenu extends AbstractContainerMenu {
         int k;
         for (k = 0; k < 3; ++k) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(playerInventory, j + k * 9 + 9, 8 + j * 18, 84 + k * 18));
+                this.addSlot(new Slot(playerInventory, j + k * 9 + 9, 8 + j * 18, 84 + k * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (k = 0; k < 9; ++k) {
-            this.addSlot(new Slot(playerInventory, k, 8 + k * 18, 142));
+            this.addSlot(new Slot(playerInventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
         }
 
     }

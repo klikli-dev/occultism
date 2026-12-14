@@ -56,7 +56,7 @@ public class DimensionalBattlefieldScreen extends AbstractDimensionalMachineScre
     }
 
     @Override
-    protected void renderDynamicContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void renderDynamicContents(GuiGraphicsExtractor guiGraphics) {
         int mobHealth = this.otherworldButcher.mobHealth;
         int progress = this.otherworldButcher.maxMobLife > 0 ?
                 (int) (34 * (1.0F - (float) mobHealth / this.otherworldButcher.maxMobLife)) : 0;

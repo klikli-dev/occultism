@@ -114,8 +114,8 @@ public class SoulGemItem extends Item {
 
                 if (itemStack.getItem().equals(OccultismItems.FRAGILE_SOUL_GEM_ITEM.get())) {
                     player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-                    level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1f,
-                            1 + 0.5f * player.getRandom().nextFloat());
+                    SoundEvents.GLASS.breakSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.PLAYERS, 1f,
+                            1 + 0.5f * player.getRandom().nextFloat()));
                 }
                 level.playSound(null, spawnPos, OccultismSounds.SPIRIT_FIRE.get(), SoundSource.NEUTRAL, 1, 1);
                 ((ServerLevel) level).sendParticles(ParticleTypes.CLOUD,

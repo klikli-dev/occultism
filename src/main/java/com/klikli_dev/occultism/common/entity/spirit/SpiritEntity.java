@@ -59,7 +59,9 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -75,7 +77,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 import java.util.Optional;
 
-public abstract class SpiritEntity extends TamableAnimal implements ISkinnedCreatureMixin, MenuProvider, IFilterConfigurable {
+public abstract class SpiritEntity extends TamableAnimal implements ISkinnedCreatureMixin, MenuProvider, IMenuProviderExtension, IFilterConfigurable {
     public static final EntityDataAccessor<Integer> SKIN = SynchedEntityData
             .defineId(SpiritEntity.class, EntityDataSerializers.INT);
     /**
@@ -382,6 +384,11 @@ public abstract class SpiritEntity extends TamableAnimal implements ISkinnedCrea
         this.brain = this.makeBrain(Packed.EMPTY);
     }
 
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeInt(this.getId());
+    }
+
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory playerInventory, Player player) {
@@ -680,7 +687,7 @@ public abstract class SpiritEntity extends TamableAnimal implements ISkinnedCrea
                 menuProvider = (MenuProvider) currentJob;
 
             if (playerEntity instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(menuProvider, (buf) -> buf.writeInt(this.getId()));
+                serverPlayer.openMenu(menuProvider);
             }
         }
     }

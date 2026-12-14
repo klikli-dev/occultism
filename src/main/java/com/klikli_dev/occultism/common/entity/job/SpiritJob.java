@@ -27,7 +27,7 @@ import com.klikli_dev.occultism.common.entity.ai.BrainUtil;
 import com.klikli_dev.occultism.common.entity.spirit.SpiritEntity;
 import com.klikli_dev.occultism.registry.OccultismMemoryTypes;
 import com.klikli_dev.occultism.registry.OccultismSpiritJobs;
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderGetter.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityDimensions;
@@ -37,17 +37,25 @@ import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.entity.ai.sensing.SensorType;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
 
 import java.util.List;
 
-public abstract class SpiritJob {
+public abstract class SpiritJob implements IMenuProviderExtension {
     public SpiritEntity entity;
     public Identifier factoryId;
 
     public SpiritJob(SpiritEntity entity) {
         this.entity = entity;
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeInt(this.entity.getId());
     }
 
     public static SpiritJob from(SpiritEntity entity, CompoundTag nbt) {

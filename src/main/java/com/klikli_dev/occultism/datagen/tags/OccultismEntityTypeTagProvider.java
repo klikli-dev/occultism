@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class OccultismEntityTypeTagProvider extends EntityTypeTagsProvider {
     public OccultismEntityTypeTagProvider(PackOutput p_256095_, CompletableFuture<Provider> p_256572_) {
-        super(p_256095_, p_256572_, Occultism.MODID);
+        super(p_256095_, p_256572_);
     }
 
     @Override
@@ -376,7 +376,7 @@ public class OccultismEntityTypeTagProvider extends EntityTypeTagsProvider {
                 .add(this.key(OccultismEntities.DRIKWING_FAMILIAR_TYPE.get()))
                 .add(this.key(OccultismEntities.SHUB_NIGGURATH_FAMILIAR_TYPE.get()))
                 .add(this.key(OccultismEntities.POSSESSED_BEE_TYPE.get()));
-        this.tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)
+        this.tag(EntityTypeTags.IMMUNE_TO_FREEZING)
                 .add(this.key(OccultismEntities.WILD_STRAY_TYPE.get()));
         this.tag(EntityTypeTags.FROG_FOOD)
                 .add(this.key(OccultismEntities.WILD_SLIME_TYPE.get()));

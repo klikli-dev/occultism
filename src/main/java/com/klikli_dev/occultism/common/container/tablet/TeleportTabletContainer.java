@@ -33,13 +33,13 @@ public class TeleportTabletContainer extends AbstractTabletContainer {
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 9; j++)
                 this.addSlot(new Slot(this.playerInventory, j + i * 9 + hotbarSlots, PLAYER_INVENTORY_LEFT + j * 18,
-                        PLAYER_INVENTORY_TOP + i * 18));
+                        PLAYER_INVENTORY_TOP + i * 18, Slot.Section.INVENTORY));
     }
 
     @Override
     protected void setupPlayerHotbar() {
         for (int i = 0; i < 9; i++) {
-            this.addSlot(new Slot(this.playerInventory, i, HOTBAR_LEFT + i * 18, HOTBAR_TOP));
+            this.addSlot(new Slot(this.playerInventory, i, HOTBAR_LEFT + i * 18, HOTBAR_TOP, Slot.Section.HOTBAR));
         }
     }
 

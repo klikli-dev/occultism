@@ -36,7 +36,7 @@ public class FamiliarGloveEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.FAMILIAR_GLOVE))
+                .withItem(Ingredient.of(OccultismItems.FAMILIAR_GLOVE.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The {0} is an upgraded version of the {1}, capable of holding up to 6 familiars at once instead of just one.

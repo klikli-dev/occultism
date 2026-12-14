@@ -60,7 +60,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.fluids.FluidType;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
@@ -234,8 +233,8 @@ public class CthulhuFamiliarEntity extends FamiliarEntity {
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false;
+    public boolean canBreatheUnderwater() {
+        return true;
     }
 
     @Override

@@ -12,6 +12,7 @@ import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger.TriggerInstance;
 import net.minecraft.advancements.predicates.ItemPredicate.Builder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -64,15 +65,15 @@ public abstract class SpiritJobRecipes extends RecipeProvider {
                         "occultism:trader_otherworld_saplings", registries)
                 .unlockedBy("has_otherworld_sapling_natural", hasItem(OccultismBlocks.OTHERWORLD_SAPLING_NATURAL.get()))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "spirit_trade/otherworld_sapling")));
-        SpiritTradeRecipeBuilder.spiritTradeRecipe(ingredientOf(Tags.Items.STONES, registries),
+        SpiritTradeRecipeBuilder.spiritTradeRecipe(ingredientOf(Tags.BlockItems.STONES.item(), registries),
                         new ItemStackTemplate(OccultismBlocks.OTHERSTONE.get().asItem(), 2), 1,
                         "occultism:trader_otherstone", registries)
-                .unlockedBy("has_stone", hasTag(Tags.Items.STONES, registries))
+                .unlockedBy("has_stone", hasTag(Tags.BlockItems.STONES.item(), registries))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "spirit_trade/stone_to_otherstone")));
-        SpiritTradeRecipeBuilder.spiritTradeRecipe(ingredientOf(Tags.Items.STONES, registries),
+        SpiritTradeRecipeBuilder.spiritTradeRecipe(ingredientOf(Tags.BlockItems.STONES.item(), registries),
                         new ItemStackTemplate(OccultismBlocks.OTHERROCK.get().asItem(), 2), 1,
                         "occultism:trader_otherrock", registries)
-                .unlockedBy("has_stone", hasTag(Tags.Items.STONES, registries))
+                .unlockedBy("has_stone", hasTag(Tags.BlockItems.STONES.item(), registries))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "spirit_trade/stone_to_otherrock")));
 
         SpiritTradeRecipeBuilder.spiritTradeRecipe(Tags.Items.GEMS, OccultismTags.Items.SPIRIT_ATTUNED_GEM, 8,
@@ -188,11 +189,11 @@ public abstract class SpiritJobRecipes extends RecipeProvider {
                 .setResultAmount(1)
                 .setIgnoreCrushingMultiplier(true)
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crushing/othercobblerock")));
-        CrushingRecipeBuilder.crushingRecipe(Tags.Items.OBSIDIANS, OccultismTags.Items.OBSIDIAN_DUST, 200, registries)
+        CrushingRecipeBuilder.crushingRecipe(Tags.BlockItems.OBSIDIANS.item(), OccultismTags.Items.OBSIDIAN_DUST, 200, registries)
                 .allowEmpty()
                 .setResultAmount(1)
                 .setIgnoreCrushingMultiplier(true)
-                .unlockedBy("has_obsidian", hasTag(Tags.Items.OBSIDIANS, registries))
+                .unlockedBy("has_obsidian", hasTag(Tags.BlockItems.OBSIDIANS.item(), registries))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crushing/obsidian_dust")));
         CrystallizeRecipeBuilder.crystallizeRecipe(OccultismTags.Items.OBSIDIAN_DUST, Items.OBSIDIAN, 200, registries)
                 .allowEmpty()
@@ -201,11 +202,11 @@ public abstract class SpiritJobRecipes extends RecipeProvider {
                 .setIgnoreCrystallizeMultiplier(true)
                 .unlockedBy("has_obsidian_dust", hasTag(OccultismTags.Items.OBSIDIAN_DUST, registries))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crystallize/obsidian")));
-        CrushingRecipeBuilder.crushingRecipe(Tags.Items.END_STONES, OccultismTags.Items.END_STONE_DUST, 200, registries)
+        CrushingRecipeBuilder.crushingRecipe(Tags.BlockItems.END_STONES.item(), OccultismTags.Items.END_STONE_DUST, 200, registries)
                 .allowEmpty()
                 .setResultAmount(1)
                 .setIgnoreCrushingMultiplier(true)
-                .unlockedBy("has_end_stone", hasTag(Tags.Items.END_STONES, registries))
+                .unlockedBy("has_end_stone", hasTag(Tags.BlockItems.END_STONES.item(), registries))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crushing/end_stone_dust")));
         CrystallizeRecipeBuilder.crystallizeRecipe(OccultismTags.Items.END_STONE_DUST, Items.END_STONE, 200, registries)
                 .allowEmpty()
@@ -318,8 +319,8 @@ public abstract class SpiritJobRecipes extends RecipeProvider {
         fullMetalRecipe("silver", OccultismItems.SILVER_INGOT.get(), pRecipeOutput, registries);
         fullMetalRecipe("iesnium", OccultismItems.IESNIUM_INGOT.get(), pRecipeOutput, registries);
         tripleCrushSmeltBlastRecipe("netherite", Items.NETHERITE_INGOT, pRecipeOutput, registries);
-        CrushingRecipeBuilder.crushingRecipe(Tags.Items.ORES_NETHERITE_SCRAP, OccultismTags.Items.NETHERITE_SCRAP_DUST, 200, registries)
-                .unlockedBy("has_ancient_debris", hasTag(Tags.Items.ORES_NETHERITE_SCRAP, registries))
+        CrushingRecipeBuilder.crushingRecipe(Tags.BlockItems.ORES_NETHERITE_SCRAP.item(), OccultismTags.Items.NETHERITE_SCRAP_DUST, 200, registries)
+                .unlockedBy("has_ancient_debris", hasTag(Tags.BlockItems.ORES_NETHERITE_SCRAP.item(), registries))
                 .setResultAmount(2)
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crushing/netherite_scrap_dust_from_ore")));
         CrushingRecipeBuilder.crushingRecipe(Items.NETHERITE_SCRAP, OccultismTags.Items.NETHERITE_SCRAP_DUST, 200, registries)

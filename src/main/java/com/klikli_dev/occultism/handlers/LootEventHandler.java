@@ -84,7 +84,7 @@ public class LootEventHandler {
 
         ItemEntity entity = event.getItemEntity();
         ItemStack stack = entity.getItem();
-        if (!(stack.is(Tags.Items.COBBLESTONES) || stack.is(Tags.Items.STONES)))
+        if (!(stack.is(Tags.BlockItems.COBBLESTONES.item()) || stack.is(Tags.BlockItems.STONES.item())))
             return;
 
         var pickup = event.canPickup();

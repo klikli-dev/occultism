@@ -38,8 +38,11 @@ import com.klikli_dev.occultism.common.item.tool.*;
 import com.klikli_dev.occultism.common.item.tool.BrushItem;
 import com.klikli_dev.occultism.common.item.tool.ritual_satchel.MultiBlockRitualSatchelItem;
 import com.klikli_dev.occultism.common.item.tool.ritual_satchel.SingleBlockRitualSatchelItem;
+import com.klikli_dev.occultism.common.misc.FireballDispenseBehavior;
+import com.klikli_dev.occultism.common.misc.NaturePasteDispenseBehavior;
 import com.klikli_dev.occultism.util.TextUtil;
 import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -418,12 +421,14 @@ public class OccultismItems {
             Item::new, Properties::new);
     public static final DeferredItem<Item> NATURE_PASTE = ITEMS.registerItem("nature_paste",
             NaturePasteItem::new, () -> new Properties().durability(64)
+                    .dispensed(NaturePasteDispenseBehavior.KEY)
                     .food(OccultismFoods.NATURE_PASTE.get(), OccultismFoods.NATURE_PASTE_CONSUMABLE));
     public static final DeferredItem<Item> GRAY_PASTE = ITEMS.registerItem("gray_paste",
             DamageInCraftingItem::new, () -> new Properties().durability(64)
                     .food(OccultismFoods.GRAY_PASTE.get(), OccultismFoods.GRAY_PASTE_CONSUMABLE));
     public static final DeferredItem<Item> FLAMING_PASTE = ITEMS.registerItem("flaming_paste",
             FlamingPasteItem::new, () -> new Properties().durability(256).rarity(Rarity.UNCOMMON).fireResistant()
+                    .dispensed(FireballDispenseBehavior.KEY)
                     .food(OccultismFoods.FLAMING_PASTE.get(), OccultismFoods.FLAMING_PASTE_CONSUMABLE)
                     .component(DataComponents.COOKING_FUEL,
                             new CookingFuel(new ResolvableInt.Constant(200), new ResolvableFloat.Constant(1.0f))));
@@ -484,115 +489,115 @@ public class OccultismItems {
             properties -> new HangingSignItem(OccultismBlocks.OTHERPLANKS_HANGING_SIGN.get(), OccultismBlocks.OTHERPLANKS_WALL_HANGING_SIGN.get(), properties.stacksTo(16).useBlockDescriptionPrefix()));
     //Spawn Eggs
     public static final DeferredItem<Item> SPAWN_EGG_FOLIOT = ITEMS.registerItem("spawn_egg/foliot",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.FOLIOT_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.FOLIOT_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_DJINNI = ITEMS.registerItem("spawn_egg/djinni",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.DJINNI_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.DJINNI_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_AFRIT = ITEMS.registerItem("spawn_egg/afrit",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.AFRIT_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.AFRIT_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_AFRIT_UNBOUND = ITEMS.registerItem("spawn_egg/afrit_unbound",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.AFRIT_UNBOUND_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.AFRIT_UNBOUND_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_MARID = ITEMS.registerItem("spawn_egg/marid",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.MARID_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.MARID_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_MARID_UNBOUND = ITEMS.registerItem("spawn_egg/marid_unbound",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.MARID_UNBOUND_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.MARID_UNBOUND_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WONDERING_TRADER = ITEMS.registerItem("spawn_egg/wondering_trader",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WONDERING_TRADER_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WONDERING_TRADER_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_ENDERMITE = ITEMS.registerItem("spawn_egg/possessed_endermite",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_ENDERMITE_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_ENDERMITE_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_SKELETON = ITEMS.registerItem("spawn_egg/possessed_skeleton",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_SKELETON_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_SKELETON_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_ENDERMAN = ITEMS.registerItem("spawn_egg/possessed_enderman",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_ENDERMAN_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_ENDERMAN_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_GHAST = ITEMS.registerItem("spawn_egg/possessed_ghast",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_GHAST_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_GHAST_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_PHANTOM = ITEMS.registerItem("spawn_egg/possessed_phantom",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_PHANTOM_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_PHANTOM_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_WEAK_SHULKER = ITEMS.registerItem("spawn_egg/possessed_weak_shulker",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_WEAK_SHULKER_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_WEAK_SHULKER_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_SHULKER = ITEMS.registerItem("spawn_egg/possessed_shulker",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_SHULKER_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_SHULKER_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_ELDER_GUARDIAN = ITEMS.registerItem("spawn_egg/possessed_elder_guardian",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_ELDER_GUARDIAN_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_ELDER_GUARDIAN_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_WITCH = ITEMS.registerItem("spawn_egg/possessed_witch",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_WITCH_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_WITCH_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_BLAZE = ITEMS.registerItem("spawn_egg/possessed_blaze",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_BLAZE_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_BLAZE_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_ZOMBIFIED_PIGLIN = ITEMS.registerItem("spawn_egg/possessed_zombified_piglin",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_ZOMBIFIED_PIGLIN_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_ZOMBIFIED_PIGLIN_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_BEE = ITEMS.registerItem("spawn_egg/possessed_bee",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_BEE_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_BEE_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_GUARDIAN = ITEMS.registerItem("spawn_egg/possessed_guardian",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_GUARDIAN_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_GUARDIAN_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_GOAT_OF_MERCY = ITEMS.registerItem("spawn_egg/possessed_goat",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.GOAT_OF_MERCY_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.GOAT_OF_MERCY_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_HUNT_SKELETON = ITEMS.registerItem("spawn_egg/wild_hunt_skeleton",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WILD_HUNT_SKELETON_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WILD_HUNT_SKELETON_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_HUNT_WITHER_SKELETON = ITEMS.registerItem("spawn_egg/wild_hunt_wither_skeleton",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WILD_HUNT_WITHER_SKELETON_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WILD_HUNT_WITHER_SKELETON_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_WARDEN = ITEMS.registerItem("spawn_egg/possessed_warden",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_WARDEN_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_WARDEN_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_POSSESSED_HOGLIN = ITEMS.registerItem("spawn_egg/possessed_hoglin",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_HOGLIN_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_HOGLIN_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_HORDE_HUSK = ITEMS.registerItem("spawn_egg/wild_horde_husk",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WILD_HORDE_HUSK_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WILD_HORDE_HUSK_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_HORDE_PARCHED = ITEMS.registerItem("spawn_egg/wild_horde_parched",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WILD_HORDE_PARCHED_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WILD_HORDE_PARCHED_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_HORDE_DROWNED = ITEMS.registerItem("spawn_egg/wild_horde_drowned",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WILD_HORDE_DROWNED_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WILD_HORDE_DROWNED_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_HORDE_CREEPER = ITEMS.registerItem("spawn_egg/wild_horde_creeper",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WILD_HORDE_CREEPER_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WILD_HORDE_CREEPER_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_HORDE_SILVERFISH = ITEMS.registerItem("spawn_egg/wild_horde_silverfish",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WILD_HORDE_SILVERFISH_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WILD_HORDE_SILVERFISH_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_WEAK_BREEZE = ITEMS.registerItem("spawn_egg/wild_weak_breeze",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_WEAK_BREEZE_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_WEAK_BREEZE_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_BREEZE = ITEMS.registerItem("spawn_egg/wild_breeze",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_BREEZE_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_BREEZE_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_STRONG_BREEZE = ITEMS.registerItem("spawn_egg/wild_strong_breeze",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_STRONG_BREEZE_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_STRONG_BREEZE_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WILD_EVOKER = ITEMS.registerItem("spawn_egg/wild_evoker",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.POSSESSED_EVOKER_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.POSSESSED_EVOKER_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_DRIKWING_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_drikwing",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.DRIKWING_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.DRIKWING_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_WINGNIS_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_wingnis",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.WINGNIS_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.WINGNIS_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_GREEDY_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_greedy",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.GREEDY_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.GREEDY_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_BAT_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_bat",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.BAT_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.BAT_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_DEER_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_deer",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.DEER_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.DEER_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_CTHULHU_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_cthulhu",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.CTHULHU_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.CTHULHU_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_DEVIL_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_devil",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.DEVIL_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.DEVIL_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_DRAGON_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_dragon",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.DRAGON_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.DRAGON_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_BLACKSMITH_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_blacksmith",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.BLACKSMITH_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.BLACKSMITH_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_GUARDIAN_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_guardian",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.GUARDIAN_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.GUARDIAN_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_HEADLESS_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_headless",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.HEADLESS_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.HEADLESS_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_CHIMERA_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_chimera",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.CHIMERA_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.CHIMERA_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_GOAT_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_goat",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.GOAT_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.GOAT_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_SHUB_NIGGURATH_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_shub_niggurath",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.SHUB_NIGGURATH_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.SHUB_NIGGURATH_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_BEHOLDER_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_beholder",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.BEHOLDER_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.BEHOLDER_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_FAIRY_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_fairy",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.FAIRY_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.FAIRY_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_MUMMY_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_mummy",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.MUMMY_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.MUMMY_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_BEAVER_FAMILIAR = ITEMS.registerItem("spawn_egg/familiar_beaver",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.BEAVER_FAMILIAR_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.BEAVER_FAMILIAR_TYPE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_DEMONIC_WIFE = ITEMS.registerItem("spawn_egg/demonic_wife",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.DEMONIC_WIFE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.DEMONIC_WIFE.get()));
     public static final DeferredItem<Item> SPAWN_EGG_DEMONIC_HUSBAND = ITEMS.registerItem("spawn_egg/demonic_husband",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.DEMONIC_HUSBAND.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.DEMONIC_HUSBAND.get()));
     public static final DeferredItem<Item> SPAWN_EGG_IESNIUM_GOLEM = ITEMS.registerItem("spawn_egg/iesnium_golem",
-            SpawnEggItem::new, () -> new Properties().spawnEgg(OccultismEntities.IESNIUM_GOLEM_TYPE.get()));
+            SpawnEggItem::new, () -> new Properties().spawns(OccultismEntities.IESNIUM_GOLEM_TYPE.get()));
     //Ritual Dummy Items
     //SUMMON
     //Crusher
@@ -870,10 +875,14 @@ public class OccultismItems {
             "jei_dummy/require_item_use", DummyTooltipItem::new, Properties::new);
 
     public static final DeferredItem<BoatItem> OTHERPLANKS_BOAT = ITEMS.registerItem("otherplanks_boat",
-            properties -> new BoatItem(OccultismEntities.OTHERPLANKS_BOAT_TYPE.get(), properties.stacksTo(1))
+            properties -> new BoatItem(properties.stacksTo(1)
+                    .spawns(OccultismEntities.OTHERPLANKS_BOAT_TYPE.get())
+                    .dispensed(DispenseBehaviorIds.BOAT))
     );
     public static final DeferredItem<BoatItem> OTHERPLANKS_BOAT_CHEST = ITEMS.registerItem("otherplanks_chest_boat",
-            properties -> new BoatItem(OccultismEntities.OTHERPLANKS_BOAT_CHEST_TYPE.get(), properties.stacksTo(1))
+            properties -> new BoatItem(properties.stacksTo(1)
+                    .spawns(OccultismEntities.OTHERPLANKS_BOAT_CHEST_TYPE.get())
+                    .dispensed(DispenseBehaviorIds.BOAT))
     );
 
     //EQUIPMENT

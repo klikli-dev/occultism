@@ -43,6 +43,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -97,6 +99,11 @@ public class ChimeraFamiliarEntity extends ResizableFamiliarEntity implements It
     public ChimeraFamiliarEntity(EntityType<? extends ChimeraFamiliarEntity> type, Level level) {
         super(type, level);
         this.goatNoseTimer = this.getRandom().nextInt(100);
+    }
+
+    @Override
+    public Holder<SoundEvent> getSaddleEquipSound() {
+        return Saddleable.DEFAULT_EQUIP_SOUND;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -42,7 +42,7 @@ import javax.annotation.Nullable;
 
 public class OtherworldSaplingNaturalBlock extends SaplingBlock implements IOtherworldBlock {
 
-    public static final TreeGrower TREE_GROWER = new TreeGrower("otherworld_natural", WeightedList.of(ConfiguredFeatures.TREE_OTHERWORLD_NATURAL), WeightedList.of(), WeightedList.of(), ConfiguredFeatures.TREE_OTHERWORLD_NATURAL);
+    public static final TreeGrower TREE_GROWER = new TreeGrower(WeightedList.of(ConfiguredFeatures.TREE_OTHERWORLD_NATURAL), WeightedList.of(), WeightedList.of(), ConfiguredFeatures.TREE_OTHERWORLD_NATURAL);
 
 
     public OtherworldSaplingNaturalBlock(Properties properties) {

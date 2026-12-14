@@ -44,7 +44,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -57,7 +59,7 @@ import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
-public class StableWormholeBlockEntity extends NetworkedBlockEntity implements IStorageControllerProxy, MenuProvider, IStorageAccessor {
+public class StableWormholeBlockEntity extends NetworkedBlockEntity implements IStorageControllerProxy, MenuProvider, IMenuProviderExtension, IStorageAccessor {
 
     protected GlobalBlockPos linkedStorageControllerPosition;
     protected Map<Integer, ItemStack> matrix = new HashMap<>();
@@ -224,6 +226,11 @@ public class StableWormholeBlockEntity extends NetworkedBlockEntity implements I
 //        pTag.remove("sortDirection");
 //        pTag.remove("sortType");
 //        pTag.remove("linkedMachines");
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(this.getBlockPos());
     }
 
     @Nullable

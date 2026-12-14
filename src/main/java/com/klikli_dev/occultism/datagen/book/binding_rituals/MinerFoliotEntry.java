@@ -64,7 +64,7 @@ public class MinerFoliotEntry extends EntryProvider {
         );
 
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.MINER_FOLIOT_UNSPECIALIZED))
+                .withItem(Ingredient.of(OccultismItems.MINER_FOLIOT_UNSPECIALIZED.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The {0} miner harvests only resources considered more basic and less precious.

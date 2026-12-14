@@ -39,7 +39,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -51,7 +53,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import javax.annotation.Nullable;
 import java.util.function.Consumer;
 
-public class StorageRemoteItem extends Item implements MenuProvider {
+public class StorageRemoteItem extends Item implements MenuProvider, IMenuProviderExtension {
+    private int pendingSelectedSlot;
 
     public StorageRemoteItem(Properties properties) {
         super(properties);
@@ -111,7 +114,8 @@ public class StorageRemoteItem extends Item implements MenuProvider {
 
         //then access it and if it fits, open UI
         if (storageControllerWorld.getBlockEntity(storageControllerPos.getPos()) instanceof IStorageController && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(this, buffer -> buffer.writeVarInt(player.getInventory().getSelectedSlot()));
+            this.pendingSelectedSlot = player.getInventory().getSelectedSlot();
+            serverPlayer.openMenu(this);
             return InteractionResult.SUCCESS;
         }
         return super.use(level, player, hand);
@@ -131,6 +135,15 @@ public class StorageRemoteItem extends Item implements MenuProvider {
         } else {
             pTooltipAdder.accept(Component.translatable(this.getDescriptionId() + ".tooltip.unlinked"));
         }
+    }
+
+    public void setPendingSelectedSlot(int pendingSelectedSlot) {
+        this.pendingSelectedSlot = pendingSelectedSlot;
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeVarInt(this.pendingSelectedSlot);
     }
 
     @Nullable

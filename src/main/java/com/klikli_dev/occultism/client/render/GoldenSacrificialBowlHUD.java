@@ -5,7 +5,6 @@ import com.klikli_dev.occultism.client.misc.ClientPentacleManager;
 import com.klikli_dev.occultism.common.blockentity.GoldenSacrificialBowlBlockEntity;
 import com.klikli_dev.occultism.integration.jade.JadeIntegration;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -13,10 +12,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import org.jetbrains.annotations.NotNull;
 
-public class GoldenSacrificialBowlHUD implements GuiLayer {
+public class GoldenSacrificialBowlHUD implements HudLayer {
     private static final GoldenSacrificialBowlHUD instance = new GoldenSacrificialBowlHUD();
 
     public static GoldenSacrificialBowlHUD get() {
@@ -24,7 +23,7 @@ public class GoldenSacrificialBowlHUD implements GuiLayer {
     }
 
     @Override
-    public void render(@NotNull GuiGraphicsExtractor pGuiGraphics, @NotNull DeltaTracker pDeltaTracker) {
+    public void render(@NotNull GuiGraphicsExtractor pGuiGraphics) {
         var mc = Minecraft.getInstance();
 
         if (!(mc.hitResult instanceof BlockHitResult blockHitResult)) {

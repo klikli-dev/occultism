@@ -37,7 +37,7 @@ public class StabilizerTier1Entry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER1))
+                .withItem(Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER1.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         This simple storage stabilizer is inhabited by a {0} that supports the dimensional matrix

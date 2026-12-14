@@ -19,9 +19,7 @@
  * OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
  * OTHER DEALINGS IN THE SOFTWARE.
  */
-
 package com.klikli_dev.occultism.registry;
-
 import com.klikli_dev.occultism.Occultism;
 import com.klikli_dev.occultism.common.entity.familiar.*;
 import com.klikli_dev.occultism.common.entity.possessed.*;
@@ -41,15 +39,12 @@ import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.Lazy;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
-
 public class OccultismEntities {
-
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE,
             Occultism.MODID);
-
     public static final Lazy<EntityType<FoliotEntity>> FOLIOT_TYPE =
             Lazy.of(() -> Builder.of(FoliotEntity::new, MobCategory.CREATURE)
                     .sized(0.5f, 1.4f)
@@ -77,19 +72,16 @@ public class OccultismEntities {
                     .sized(1.0f, 2.4f)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "marid"))));
-
     public static final Lazy<EntityType<MaridUnboundEntity>> MARID_UNBOUND_TYPE =
             Lazy.of(() -> Builder.of(MaridUnboundEntity::new, MobCategory.CREATURE)
                     .sized(1.0f, 2.4f)
                     .clientTrackingRange(16)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "marid_unbound"))));
-
     public static final Lazy<EntityType<WonderingTraderEntity>> WONDERING_TRADER_TYPE =
             Lazy.of(() -> Builder.of(WonderingTraderEntity::new, MobCategory.CREATURE)
                     .sized(0.6f, 1.9f)
                     .clientTrackingRange(16)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "wondering_trader"))));
-
     public static final Lazy<EntityType<PossessedEndermiteEntity>> POSSESSED_ENDERMITE_TYPE =
             Lazy.of(() -> Builder.of(PossessedEndermiteEntity::new, MobCategory.MONSTER)
                     .sized(0.4F, 0.3F)
@@ -165,13 +157,11 @@ public class OccultismEntities {
                     .fireImmune()
                     .clientTrackingRange(32)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "possessed_zombified_piglin"))));
-
     public static final Lazy<EntityType<PossessedGuardianEntity>> POSSESSED_GUARDIAN_TYPE =
             Lazy.of(() -> Builder.of(PossessedGuardianEntity::new, MobCategory.MONSTER)
                     .sized(0.85F, 0.85F)
                     .clientTrackingRange(64)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "possessed_guardian"))));
-
     public static final Lazy<EntityType<PossessedBeeEntity>> POSSESSED_BEE_TYPE =
             Lazy.of(() -> Builder.of(PossessedBeeEntity::new, MobCategory.MONSTER)
                     .sized(0.7F, 0.6F)
@@ -181,7 +171,6 @@ public class OccultismEntities {
             Lazy.of(() -> Builder.of(GoatOfMercyEntity::new, MobCategory.CREATURE)
                     .sized(0.9F, 1.3F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "mercy_goat"))));
-
     public static final Lazy<EntityType<WildHuntSkeletonEntity>> WILD_HUNT_SKELETON_TYPE =
             Lazy.of(() -> Builder.of(WildHuntSkeletonEntity::new, MobCategory.MONSTER)
                     .sized(0.6F, 2.9F)
@@ -299,13 +288,11 @@ public class OccultismEntities {
                     .sized(0.6F, 1.0F)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "deer_familiar"))));
-
     public static final Lazy<EntityType<CthulhuFamiliarEntity>> CTHULHU_FAMILIAR_TYPE =
             Lazy.of(() -> Builder.of(CthulhuFamiliarEntity::new, MobCategory.CREATURE)
                     .sized(0.6F, 1.0F)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "cthulhu_familiar"))));
-
     public static final Lazy<EntityType<DevilFamiliarEntity>> DEVIL_FAMILIAR_TYPE =
             Lazy.of(() -> Builder.of(DevilFamiliarEntity::new, MobCategory.CREATURE)
                     .sized(0.8F, 1.8F)
@@ -329,13 +316,11 @@ public class OccultismEntities {
                     .clientTrackingRange(8)
                     .fireImmune()
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "guardian_familiar"))));
-
     public static final Lazy<EntityType<HeadlessFamiliarEntity>> HEADLESS_FAMILIAR_TYPE =
             Lazy.of(() -> Builder.of(HeadlessFamiliarEntity::new, MobCategory.CREATURE)
                     .sized(0.7F, 1.1F)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "headless_familiar"))));
-
     public static final Lazy<EntityType<ChimeraFamiliarEntity>> CHIMERA_FAMILIAR_TYPE =
             Lazy.of(() -> Builder.of(ChimeraFamiliarEntity::new, MobCategory.CREATURE)
                     .sized(0.85F, 1.05F)
@@ -356,26 +341,22 @@ public class OccultismEntities {
                     .sized(0.6F, 1.8F)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "beholder_familiar"))));
-
     public static final Lazy<EntityType<FairyFamiliarEntity>> FAIRY_FAMILIAR_TYPE =
             Lazy.of(() -> Builder.of(FairyFamiliarEntity::new, MobCategory.CREATURE)
                     .sized(0.6F, 1F)
                     .clientTrackingRange(8)
                     .fireImmune()
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "fairy_familiar"))));
-
     public static final Lazy<EntityType<MummyFamiliarEntity>> MUMMY_FAMILIAR_TYPE =
             Lazy.of(() -> Builder.of(MummyFamiliarEntity::new, MobCategory.CREATURE)
                     .sized(0.6F, 1.2F)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "mummy_familiar"))));
-
     public static final Lazy<EntityType<BeaverFamiliarEntity>> BEAVER_FAMILIAR_TYPE =
             Lazy.of(() -> Builder.of(BeaverFamiliarEntity::new, MobCategory.CREATURE)
                     .sized(0.7F, 0.6F)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "beaver_familiar"))));
-
     public static final Lazy<EntityType<DrikwingEntity>> DRIKWING_FAMILIAR_TYPE =
             Lazy.of(() -> Builder.of(DrikwingEntity::new, MobCategory.CREATURE)
                     .sized(0.5F, 0.9F)
@@ -387,7 +368,6 @@ public class OccultismEntities {
                     .sized(0.5F, 0.9F)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "wingnis_familiar"))));
-
     public static final Lazy<EntityType<ThrownSwordEntity>> THROWN_SWORD_TYPE =
             Lazy.of(() -> Builder.of(ThrownSwordEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F)
@@ -398,13 +378,11 @@ public class OccultismEntities {
                     .sized(0.6F, 0.6F)
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "shub_niggurath_spawn"))));
-
     public static final Lazy<EntityType<IesniumGolemEntity>> IESNIUM_GOLEM_TYPE =
             Lazy.of(() -> Builder.of(IesniumGolemEntity::new, MobCategory.MISC)
                     .sized(1.4F, 2.7F)
                     .clientTrackingRange(24)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "iesnium_golem"))));
-
     public static final Lazy<EntityType<Boat>> OTHERPLANKS_BOAT_TYPE =
             Lazy.of(() -> Builder.of((EntityType<Boat> entityType, Level level) -> new Boat(entityType, level, () -> OccultismItems.OTHERPLANKS_BOAT.get()), MobCategory.MISC)
                     .noLootTable()
@@ -419,141 +397,138 @@ public class OccultismEntities {
                     .eyeHeight(0.5625F)
                     .clientTrackingRange(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "otherplanks_chest_boat"))));
-
-    public static final Supplier<EntityType<FoliotEntity>> FOLIOT =
+    public static final DeferredHolder<EntityType<?>, EntityType<FoliotEntity>> FOLIOT =
             ENTITIES.register("foliot", FOLIOT_TYPE::get);
-    public static final Supplier<EntityType<DjinniEntity>> DJINNI =
+    public static final DeferredHolder<EntityType<?>, EntityType<DjinniEntity>> DJINNI =
             ENTITIES.register("djinni", DJINNI_TYPE::get);
-    public static final Supplier<EntityType<AfritEntity>> AFRIT =
+    public static final DeferredHolder<EntityType<?>, EntityType<AfritEntity>> AFRIT =
             ENTITIES.register("afrit", AFRIT_TYPE::get);
-    public static final Supplier<EntityType<AfritUnboundEntity>> AFRIT_UNBOUND =
+    public static final DeferredHolder<EntityType<?>, EntityType<AfritUnboundEntity>> AFRIT_UNBOUND =
             ENTITIES.register("afrit_unbound", AFRIT_UNBOUND_TYPE::get);
-    public static final Supplier<EntityType<MaridEntity>> MARID =
+    public static final DeferredHolder<EntityType<?>, EntityType<MaridEntity>> MARID =
             ENTITIES.register("marid", MARID_TYPE::get);
-    public static final Supplier<EntityType<MaridUnboundEntity>> MARID_UNBOUND =
+    public static final DeferredHolder<EntityType<?>, EntityType<MaridUnboundEntity>> MARID_UNBOUND =
             ENTITIES.register("marid_unbound", MARID_UNBOUND_TYPE::get);
-    public static final Supplier<EntityType<WonderingTraderEntity>> WONDERING_TRADER =
+    public static final DeferredHolder<EntityType<?>, EntityType<WonderingTraderEntity>> WONDERING_TRADER =
             ENTITIES.register("wondering_trader", WONDERING_TRADER_TYPE::get);
-
-    public static final Supplier<EntityType<PossessedEndermiteEntity>> POSSESSED_ENDERMITE =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedEndermiteEntity>> POSSESSED_ENDERMITE =
             ENTITIES.register("possessed_endermite", POSSESSED_ENDERMITE_TYPE::get);
-    public static final Supplier<EntityType<PossessedSkeletonEntity>> POSSESSED_SKELETON =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedSkeletonEntity>> POSSESSED_SKELETON =
             ENTITIES.register("possessed_skeleton", POSSESSED_SKELETON_TYPE::get);
-    public static final Supplier<EntityType<PossessedEndermanEntity>> POSSESSED_ENDERMAN =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedEndermanEntity>> POSSESSED_ENDERMAN =
             ENTITIES.register("possessed_enderman", POSSESSED_ENDERMAN_TYPE::get);
-    public static final Supplier<EntityType<PossessedGhastEntity>> POSSESSED_GHAST =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedGhastEntity>> POSSESSED_GHAST =
             ENTITIES.register("possessed_ghast", POSSESSED_GHAST_TYPE::get);
-    public static final Supplier<EntityType<PossessedPhantomEntity>> POSSESSED_PHANTOM =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedPhantomEntity>> POSSESSED_PHANTOM =
             ENTITIES.register("possessed_phantom", POSSESSED_PHANTOM_TYPE::get);
-    public static final Supplier<EntityType<PossessedWeakShulkerEntity>> POSSESSED_WEAK_SHULKER =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedWeakShulkerEntity>> POSSESSED_WEAK_SHULKER =
             ENTITIES.register("possessed_weak_shulker", POSSESSED_WEAK_SHULKER_TYPE::get);
-    public static final Supplier<EntityType<PossessedShulkerEntity>> POSSESSED_SHULKER =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedShulkerEntity>> POSSESSED_SHULKER =
             ENTITIES.register("possessed_shulker", POSSESSED_SHULKER_TYPE::get);
-    public static final Supplier<EntityType<PossessedElderGuardianEntity>> POSSESSED_ELDER_GUARDIAN =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedElderGuardianEntity>> POSSESSED_ELDER_GUARDIAN =
             ENTITIES.register("possessed_elder_guardian", POSSESSED_ELDER_GUARDIAN_TYPE::get);
-    public static final Supplier<EntityType<WildHuntSkeletonEntity>> WILD_HUNT_SKELETON =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildHuntSkeletonEntity>> WILD_HUNT_SKELETON =
             ENTITIES.register("wild_hunt_skeleton", WILD_HUNT_SKELETON_TYPE::get);
-    public static final Supplier<EntityType<PossessedWardenEntity>> POSSESSED_WARDEN =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedWardenEntity>> POSSESSED_WARDEN =
             ENTITIES.register("possessed_warden", POSSESSED_WARDEN_TYPE::get);
-    public static final Supplier<EntityType<PossessedHoglinEntity>> POSSESSED_HOGLIN =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedHoglinEntity>> POSSESSED_HOGLIN =
             ENTITIES.register("possessed_hoglin", POSSESSED_HOGLIN_TYPE::get);
-    public static final Supplier<EntityType<PossessedWitchEntity>> POSSESSED_WITCH =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedWitchEntity>> POSSESSED_WITCH =
             ENTITIES.register("possessed_witch", POSSESSED_WITCH_TYPE::get);
-    public static final Supplier<EntityType<PossessedBlazeEntity>> POSSESSED_BLAZE =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedBlazeEntity>> POSSESSED_BLAZE =
             ENTITIES.register("possessed_blaze", POSSESSED_BLAZE_TYPE::get);
-    public static final Supplier<EntityType<PossessedZombifiedPiglinEntity>> POSSESSED_ZOMBIFIED_PIGLIN =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedZombifiedPiglinEntity>> POSSESSED_ZOMBIFIED_PIGLIN =
             ENTITIES.register("possessed_zombified_piglin", POSSESSED_ZOMBIFIED_PIGLIN_TYPE::get);
-    public static final Supplier<EntityType<PossessedGuardianEntity>> POSSESSED_GUARDIAN =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedGuardianEntity>> POSSESSED_GUARDIAN =
             ENTITIES.register("possessed_guardian", POSSESSED_GUARDIAN_TYPE::get);
-    public static final Supplier<EntityType<PossessedBeeEntity>> POSSESSED_BEE =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedBeeEntity>> POSSESSED_BEE =
             ENTITIES.register("possessed_bee", POSSESSED_BEE_TYPE::get);
-    public static final Supplier<EntityType<GoatOfMercyEntity>> GOAT_OF_MERCY =
+    public static final DeferredHolder<EntityType<?>, EntityType<GoatOfMercyEntity>> GOAT_OF_MERCY =
             ENTITIES.register("mercy_goat", GOAT_OF_MERCY_TYPE::get);
-    public static final Supplier<EntityType<WildHuntWitherSkeletonEntity>> WILD_HUNT_WITHER_SKELETON =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildHuntWitherSkeletonEntity>> WILD_HUNT_WITHER_SKELETON =
             ENTITIES.register("wild_hunt_wither_skeleton", WILD_HUNT_WITHER_SKELETON_TYPE::get);
-    public static final Supplier<EntityType<WildHordeHuskEntity>> WILD_HORDE_HUSK =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildHordeHuskEntity>> WILD_HORDE_HUSK =
             ENTITIES.register("wild_horde_husk", WILD_HORDE_HUSK_TYPE::get);
-    public static final Supplier<EntityType<WildHordeParchedEntity>> WILD_HORDE_PARCHED =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildHordeParchedEntity>> WILD_HORDE_PARCHED =
             ENTITIES.register("wild_horde_parched", WILD_HORDE_PARCHED_TYPE::get);
-    public static final Supplier<EntityType<WildHordeDrownedEntity>> WILD_HORDE_DROWNED =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildHordeDrownedEntity>> WILD_HORDE_DROWNED =
             ENTITIES.register("wild_horde_drowned", WILD_HORDE_DROWNED_TYPE::get);
-    public static final Supplier<EntityType<WildHordeCreeperEntity>> WILD_HORDE_CREEPER =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildHordeCreeperEntity>> WILD_HORDE_CREEPER =
             ENTITIES.register("wild_horde_creeper", WILD_HORDE_CREEPER_TYPE::get);
-    public static final Supplier<EntityType<WildHordeSilverfishEntity>> WILD_HORDE_SILVERFISH =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildHordeSilverfishEntity>> WILD_HORDE_SILVERFISH =
             ENTITIES.register("wild_horde_silverfish", WILD_HORDE_SILVERFISH_TYPE::get);
-    public static final Supplier<EntityType<PossessedWeakBreezeEntity>> POSSESSED_WEAK_BREEZE =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedWeakBreezeEntity>> POSSESSED_WEAK_BREEZE =
             ENTITIES.register("possessed_weak_breeze", POSSESSED_WEAK_BREEZE_TYPE::get);
-    public static final Supplier<EntityType<PossessedBreezeEntity>> POSSESSED_BREEZE =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedBreezeEntity>> POSSESSED_BREEZE =
             ENTITIES.register("possessed_breeze", POSSESSED_BREEZE_TYPE::get);
-    public static final Supplier<EntityType<PossessedStrongBreezeEntity>> POSSESSED_STRONG_BREEZE =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedStrongBreezeEntity>> POSSESSED_STRONG_BREEZE =
             ENTITIES.register("possessed_strong_breeze", POSSESSED_STRONG_BREEZE_TYPE::get);
-    public static final Supplier<EntityType<WildZombieEntity>> WILD_ZOMBIE =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildZombieEntity>> WILD_ZOMBIE =
             ENTITIES.register("wild_zombie", WILD_ZOMBIE_TYPE::get);
-    public static final Supplier<EntityType<WildSkeletonEntity>> WILD_SKELETON =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildSkeletonEntity>> WILD_SKELETON =
             ENTITIES.register("wild_skeleton", WILD_SKELETON_TYPE::get);
-    public static final Supplier<EntityType<WildSilverfishEntity>> WILD_SILVERFISH =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildSilverfishEntity>> WILD_SILVERFISH =
             ENTITIES.register("wild_silverfish", WILD_SILVERFISH_TYPE::get);
-    public static final Supplier<EntityType<WildSpiderEntity>> WILD_SPIDER =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildSpiderEntity>> WILD_SPIDER =
             ENTITIES.register("wild_spider", WILD_SPIDER_TYPE::get);
-    public static final Supplier<EntityType<WildBoggedEntity>> WILD_BOGGED =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildBoggedEntity>> WILD_BOGGED =
             ENTITIES.register("wild_bogged", WILD_BOGGED_TYPE::get);
-    public static final Supplier<EntityType<WildSlimeEntity>> WILD_SLIME =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildSlimeEntity>> WILD_SLIME =
             ENTITIES.register("wild_slime", WILD_SLIME_TYPE::get);
-    public static final Supplier<EntityType<WildHuskEntity>> WILD_HUSK =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildHuskEntity>> WILD_HUSK =
             ENTITIES.register("wild_husk", WILD_HUSK_TYPE::get);
-    public static final Supplier<EntityType<WildStrayEntity>> WILD_STRAY =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildStrayEntity>> WILD_STRAY =
             ENTITIES.register("wild_stray", WILD_STRAY_TYPE::get);
-    public static final Supplier<EntityType<WildCaveSpiderEntity>> WILD_CAVE_SPIDER =
+    public static final DeferredHolder<EntityType<?>, EntityType<WildCaveSpiderEntity>> WILD_CAVE_SPIDER =
             ENTITIES.register("wild_cave_spider", WILD_CAVE_SPIDER_TYPE::get);
-    public static final Supplier<EntityType<PossessedEvokerEntity>> POSSESSED_EVOKER =
+    public static final DeferredHolder<EntityType<?>, EntityType<PossessedEvokerEntity>> POSSESSED_EVOKER =
             ENTITIES.register("possessed_evoker", POSSESSED_EVOKER_TYPE::get);
-    public static final Supplier<EntityType<GreedyFamiliarEntity>> GREEDY_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<GreedyFamiliarEntity>> GREEDY_FAMILIAR =
             ENTITIES.register("greedy_familiar", GREEDY_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<BatFamiliarEntity>> BAT_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<BatFamiliarEntity>> BAT_FAMILIAR =
             ENTITIES.register("bat_familiar", BAT_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<DeerFamiliarEntity>> DEER_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<DeerFamiliarEntity>> DEER_FAMILIAR =
             ENTITIES.register("deer_familiar", DEER_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<CthulhuFamiliarEntity>> CTHULHU_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<CthulhuFamiliarEntity>> CTHULHU_FAMILIAR =
             ENTITIES.register("cthulhu_familiar", CTHULHU_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<DevilFamiliarEntity>> DEVIL_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<DevilFamiliarEntity>> DEVIL_FAMILIAR =
             ENTITIES.register("devil_familiar", DEVIL_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<DragonFamiliarEntity>> DRAGON_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<DragonFamiliarEntity>> DRAGON_FAMILIAR =
             ENTITIES.register("dragon_familiar", DRAGON_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<BlacksmithFamiliarEntity>> BLACKSMITH_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<BlacksmithFamiliarEntity>> BLACKSMITH_FAMILIAR =
             ENTITIES.register("blacksmith_familiar", BLACKSMITH_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<GuardianFamiliarEntity>> GUARDIAN_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<GuardianFamiliarEntity>> GUARDIAN_FAMILIAR =
             ENTITIES.register("guardian_familiar", GUARDIAN_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<HeadlessFamiliarEntity>> HEADLESS_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<HeadlessFamiliarEntity>> HEADLESS_FAMILIAR =
             ENTITIES.register("headless_familiar", HEADLESS_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<ChimeraFamiliarEntity>> CHIMERA_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<ChimeraFamiliarEntity>> CHIMERA_FAMILIAR =
             ENTITIES.register("chimera_familiar", CHIMERA_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<GoatFamiliarEntity>> GOAT_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<GoatFamiliarEntity>> GOAT_FAMILIAR =
             ENTITIES.register("goat_familiar", GOAT_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<ShubNiggurathFamiliarEntity>> SHUB_NIGGURATH_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<ShubNiggurathFamiliarEntity>> SHUB_NIGGURATH_FAMILIAR =
             ENTITIES.register("shub_niggurath_familiar", SHUB_NIGGURATH_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<BeholderFamiliarEntity>> BEHOLDER_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<BeholderFamiliarEntity>> BEHOLDER_FAMILIAR =
             ENTITIES.register("beholder_familiar", BEHOLDER_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<FairyFamiliarEntity>> FAIRY_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<FairyFamiliarEntity>> FAIRY_FAMILIAR =
             ENTITIES.register("fairy_familiar", FAIRY_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<MummyFamiliarEntity>> MUMMY_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<MummyFamiliarEntity>> MUMMY_FAMILIAR =
             ENTITIES.register("mummy_familiar", MUMMY_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<BeaverFamiliarEntity>> BEAVER_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<BeaverFamiliarEntity>> BEAVER_FAMILIAR =
             ENTITIES.register("beaver_familiar", BEAVER_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<DrikwingEntity>> DRIKWING_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<DrikwingEntity>> DRIKWING_FAMILIAR =
             ENTITIES.register("drikwing", DRIKWING_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<WingnisEntity>> WINGNIS_FAMILIAR =
+    public static final DeferredHolder<EntityType<?>, EntityType<WingnisEntity>> WINGNIS_FAMILIAR =
             ENTITIES.register("wingnis", WINGNIS_FAMILIAR_TYPE::get);
-    public static final Supplier<EntityType<ThrownSwordEntity>> THROWN_SWORD =
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrownSwordEntity>> THROWN_SWORD =
             ENTITIES.register("thrown_sword", THROWN_SWORD_TYPE::get);
-    public static final Supplier<EntityType<ShubNiggurathSpawnEntity>> SHUB_NIGGURATH_SPAWN =
+    public static final DeferredHolder<EntityType<?>, EntityType<ShubNiggurathSpawnEntity>> SHUB_NIGGURATH_SPAWN =
             ENTITIES.register("shub_niggurath_spawn", SHUB_NIGGURATH_SPAWN_TYPE::get);
-    public static final Supplier<EntityType<IesniumGolemEntity>> IESNIUM_GOLEM =
+    public static final DeferredHolder<EntityType<?>, EntityType<IesniumGolemEntity>> IESNIUM_GOLEM =
             ENTITIES.register("iesnium_golem", IESNIUM_GOLEM_TYPE::get);
-    public static final Supplier<EntityType<Boat>> OTHERPLANKS_BOAT =
+    public static final DeferredHolder<EntityType<?>, EntityType<Boat>> OTHERPLANKS_BOAT =
             ENTITIES.register("otherplanks_boat", OTHERPLANKS_BOAT_TYPE::get);
-    public static final Supplier<EntityType<ChestBoat>> OTHERPLANKS_BOAT_CHEST =
+    public static final DeferredHolder<EntityType<?>, EntityType<ChestBoat>> OTHERPLANKS_BOAT_CHEST =
             ENTITIES.register("otherplanks_chest_boat", OTHERPLANKS_BOAT_CHEST_TYPE::get);
-
-    public static final Supplier<EntityType<DemonicWife>> DEMONIC_WIFE = ENTITIES.register(DemonicWife.ID.getPath(), DemonicWife.ENTITY_TYPE::get);
-    public static final Supplier<EntityType<DemonicHusband>> DEMONIC_HUSBAND = ENTITIES.register(DemonicHusband.ID.getPath(), DemonicHusband.ENTITY_TYPE::get);
+    public static final DeferredHolder<EntityType<?>, EntityType<DemonicWife>> DEMONIC_WIFE = ENTITIES.register(DemonicWife.ID.getPath(), DemonicWife.ENTITY_TYPE::get);
+    public static final DeferredHolder<EntityType<?>, EntityType<DemonicHusband>> DEMONIC_HUSBAND = ENTITIES.register(DemonicHusband.ID.getPath(), DemonicHusband.ENTITY_TYPE::get);
 }

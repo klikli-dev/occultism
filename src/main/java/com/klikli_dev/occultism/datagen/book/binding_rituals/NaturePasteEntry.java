@@ -24,7 +24,7 @@ public class NaturePasteEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.NATURE_PASTE))
+                .withItem(Ingredient.of(OccultismItems.NATURE_PASTE.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Nature Paste is an organic crafting paste created with the help of {0}. \\

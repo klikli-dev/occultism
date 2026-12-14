@@ -105,14 +105,14 @@ public class DimensionalMineshaftContainer extends AbstractContainerMenu {
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 9; j++)
                 this.addSlot(new Slot(player.getInventory(), j + i * 9 + 9, playerInventoryLeft + j * 18,
-                        playerInventoryTop + i * 18));
+                        playerInventoryTop + i * 18, Slot.Section.INVENTORY));
     }
 
     protected void setupPlayerHotbar(Player player) {
         int hotbarTop = 167;
         int hotbarLeft = 8;
         for (int i = 0; i < 9; i++)
-            this.addSlot(new Slot(player.getInventory(), i, hotbarLeft + i * 18, hotbarTop));
+            this.addSlot(new Slot(player.getInventory(), i, hotbarLeft + i * 18, hotbarTop, Slot.Section.HOTBAR));
     }
 
     protected void setupMinerInventory() {
@@ -133,7 +133,7 @@ public class DimensionalMineshaftContainer extends AbstractContainerMenu {
     public class InputSlot extends ResourceHandlerSlot {
 
         public InputSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition) {
-            super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+            super(itemHandler, itemHandler::set, index, xPosition, yPosition, Slot.Section.INPUT);
         }
 
         public boolean mayPlace(ItemStack stack) {
@@ -145,7 +145,7 @@ public class DimensionalMineshaftContainer extends AbstractContainerMenu {
     public class OutputSlot extends ResourceHandlerSlot {
 
         public OutputSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition) {
-            super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+            super(itemHandler, itemHandler::set, index, xPosition, yPosition, Slot.Section.RESULT);
         }
 
         public boolean mayPlace(ItemStack stack) {

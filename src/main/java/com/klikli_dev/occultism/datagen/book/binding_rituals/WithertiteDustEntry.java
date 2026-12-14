@@ -22,7 +22,7 @@ public class WithertiteDustEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.WITHERITE_DUST))
+                .withItem(Ingredient.of(OccultismItems.WITHERITE_DUST.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Withertite dust is a powerful ingredient for dark rituals.

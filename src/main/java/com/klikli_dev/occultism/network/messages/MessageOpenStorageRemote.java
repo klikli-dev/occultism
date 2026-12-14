@@ -27,6 +27,7 @@ import com.klikli_dev.occultism.api.common.blockentity.IStorageController;
 import com.klikli_dev.occultism.api.common.data.GlobalBlockPos;
 import com.klikli_dev.occultism.network.IMessage;
 import com.klikli_dev.occultism.registry.OccultismDataComponents;
+import com.klikli_dev.occultism.common.item.storage.StorageRemoteItem;
 import com.klikli_dev.occultism.registry.OccultismItems;
 import com.klikli_dev.occultism.integration.curios.CuriosIntegration.SelectedCurio;
 import com.klikli_dev.occultism.integration.curios.CuriosUtil;
@@ -63,7 +64,9 @@ public class MessageOpenStorageRemote implements IMessage {
             GlobalBlockPos storageControllerPos = selectedCurio.itemStack.get(OccultismDataComponents.LINKED_STORAGE_CONTROLLER);
             Level storageControllerWorld = minecraftServer.getLevel(storageControllerPos.getDimensionKey());
             if (storageControllerWorld.getBlockEntity(storageControllerPos.getPos()) instanceof IStorageController) {
-                player.openMenu(OccultismItems.STORAGE_REMOTE.get(), buffer -> buffer.writeVarInt(selectedCurio.selectedSlot));
+                var storageRemoteItem = (StorageRemoteItem) OccultismItems.STORAGE_REMOTE.get();
+                storageRemoteItem.setPendingSelectedSlot(selectedCurio.selectedSlot);
+                player.openMenu(storageRemoteItem);
             }
         }
     }

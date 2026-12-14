@@ -112,7 +112,7 @@ public class OccultismRecipeProvider extends RecipeProvider {
         spiritfireTransmute(Items.ANDESITE, OccultismBlocks.OTHERSTONE.asItem(), pRecipeOutput, registries);
         spiritfireTransmute(Items.DIORITE, OccultismBlocks.OTHERROCK.asItem(), pRecipeOutput, registries);
         spiritfireTransmute(Tags.Items.GEMS_DIAMOND, OccultismItems.SPIRIT_ATTUNED_GEM.asItem(), pRecipeOutput, registries);
-        spiritfireTransmute(Tags.Items.STORAGE_BLOCKS_DIAMOND, OccultismBlocks.SPIRIT_ATTUNED_BLOCK.asItem(), pRecipeOutput, registries);
+        spiritfireTransmute(Tags.BlockItems.STORAGE_BLOCKS_DIAMOND.item(), OccultismBlocks.SPIRIT_ATTUNED_BLOCK.asItem(), pRecipeOutput, registries);
         spiritfireTransmute(OccultismTags.Items.OTHERWORLD_LOGS, OccultismItems.OTHERWORLD_ASHES.asItem(), pRecipeOutput, registries);
         spiritfireTransmute(Tags.Items.FEATHERS, OccultismItems.AWAKENED_FEATHER.asItem(), pRecipeOutput, registries);
         spiritfireTransmute(Tags.Items.DYES_BLACK, OccultismItems.PURIFIED_INK.asItem(), pRecipeOutput, registries);
@@ -635,7 +635,7 @@ public class OccultismRecipeProvider extends RecipeProvider {
 
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, OccultismItems.BOOK_OF_CALLING_FOLIOT_TRANSPORT_ITEMS.get())
                 .requires(OccultismItems.BOOK_OF_BINDING_BOUND_FOLIOT.get())
-                .requires(Tags.Items.CHESTS)
+                .requires(Tags.BlockItems.CHESTS.item())
                 .unlockedBy("has_book_of_binding_bound_foliot", TriggerInstance.hasItems(OccultismItems.BOOK_OF_BINDING_BOUND_FOLIOT.get()))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crafting/book_of_calling_foliot_transport_items")));
 
@@ -893,7 +893,7 @@ public class OccultismRecipeProvider extends RecipeProvider {
                 .pattern("ggg")
                 .define('g', Tags.Items.INGOTS_GOLD)
                 .define('d', OccultismItems.PITAYA)
-                .unlockedBy("has_pitaya", this.has(OccultismItems.PITAYA))
+                .unlockedBy("has_pitaya", this.has(OccultismItems.PITAYA.get()))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crafting/golden_pitaya")));
 
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, OccultismItems.DICTIONARY_OF_SPIRITS.get())
@@ -927,7 +927,7 @@ public class OccultismRecipeProvider extends RecipeProvider {
                 .pattern("xyx")
                 .pattern(" g ")
                 .define('g', Tags.Items.INGOTS_GOLD)
-                .define('x', Tags.Items.GLASS_BLOCKS)
+                .define('x', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('y', OccultismItems.SPIRIT_ATTUNED_GEM.get())
                 .unlockedBy("has_spirit_attuned_gem", TriggerInstance.hasItems(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crafting/divination_rod")));
@@ -990,7 +990,7 @@ public class OccultismRecipeProvider extends RecipeProvider {
                 .pattern("ppp")
                 .pattern("pgp")
                 .pattern("ppp")
-                .define('p', Tags.Items.GLASS_PANES)
+                .define('p', Tags.BlockItems.GLASS_PANES.item())
                 .define('g', OccultismItems.SPIRIT_ATTUNED_GEM.get())
                 .unlockedBy("has_spirit_attuned_gem", TriggerInstance.hasItems(OccultismItems.SPIRIT_ATTUNED_GEM.get()))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crafting/lenses")));
@@ -1365,7 +1365,7 @@ public class OccultismRecipeProvider extends RecipeProvider {
                 .pattern("nen")
                 .define('n', OccultismTags.Items.IESNIUM_NUGGET)
                 .define('e', OccultismTags.Items.END_STONE_DUST)
-                .define('g', Tags.Items.GLASS_BLOCKS)
+                .define('g', Tags.BlockItems.GLASS_BLOCKS.item())
                 .unlockedBy("has_iesnium_nugget", TriggerInstance.hasItems(OccultismItems.IESNIUM_NUGGET.get()))
                 .save(pRecipeOutput, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Occultism.MODID, "crafting/otherglass")));
 

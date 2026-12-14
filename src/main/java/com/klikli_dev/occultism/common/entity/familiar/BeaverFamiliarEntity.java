@@ -50,7 +50,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.fluids.FluidType;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
@@ -117,8 +116,8 @@ public class BeaverFamiliarEntity extends FamiliarEntity {
     }
 
     @Override
-    public boolean canDrownInFluidType(FluidType type) {
-        return false;
+    public boolean canBreatheUnderwater() {
+        return true;
     }
 
     @Override

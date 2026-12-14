@@ -64,6 +64,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -229,7 +230,7 @@ public abstract class StorageControllerGuiBase<T extends StorageControllerContai
 
     @Override
     public void renderToolTip(GuiGraphicsExtractor guiGraphics, ItemStack stack, int x, int y) {
-        guiGraphics.setTooltipForNextFrame(this.font, this.getTooltipFromContainerItem(stack), stack.getTooltipImage(), x, y);
+        guiGraphics.setTooltipForNextFrame(this.font, Screen.getTooltipFromItem(this.minecraft, stack), stack.getTooltipImage(), x, y);
     }
 
     @Override
@@ -311,14 +312,13 @@ public abstract class StorageControllerGuiBase<T extends StorageControllerContai
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-//        this.renderBackground(guiGraphics, mouseX, mouseY, partialTicks); //called by super
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        super.extractRenderState(guiGraphics);
 
         // Poll order slot to detect autocrafting mode change (replaces removed Container.addListener)
         this.containerChanged(this.storageControllerContainer.getOrderSlot());
-
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
         if (!this.isGuiValid()) {
             this.minecraft.player.closeContainer();
             return;
@@ -339,18 +339,20 @@ public abstract class StorageControllerGuiBase<T extends StorageControllerContai
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int pMouseX, int pMouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         //prevent default labels being rendered
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY,
-                                float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTicks = guiGraphics.partialTicks();
         if (!this.isGuiValid()) {
             return;
         }
 
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
+        super.extractContents(guiGraphics);
 
         switch (this.state.mode()) {
             case INVENTORY:
@@ -1079,7 +1081,8 @@ public abstract class StorageControllerGuiBase<T extends StorageControllerContai
         List<LayoutSlotView> layoutSlots = new ArrayList<>(PLAYER_SLOT_COUNT);
         for (int slotIndex = 0; slotIndex < PLAYER_SLOT_COUNT; slotIndex++) {
             Slot slot = this.menu.getSlot(slotIndex + 11);
-            Slot renderedSlot = new Slot(slot.container, slot.getSlotIndex(), slot.x, slot.y + playerInventoryHostOffsetY);
+            Slot renderedSlot = new Slot(slot.container, slot.getSlotIndex(), slot.x, slot.y + playerInventoryHostOffsetY,
+                    slotIndex < 27 ? Slot.Section.INVENTORY : Slot.Section.HOTBAR);
             if (slotIndex < 27) {
                 layoutSlots.add(new LayoutSlotView(renderedSlot, BuiltinLayoutSlotRoles.PLAYER_MAIN,
                         OccultismGuiParts.STORAGE_CONTROLLER_PLAYER_SLOT, "main.slot_" + slotIndex));

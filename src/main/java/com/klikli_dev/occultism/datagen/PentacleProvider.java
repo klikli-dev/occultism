@@ -31,8 +31,8 @@ import com.klikli_dev.occultism.registry.OccultismBlocks;
 import com.klikli_dev.occultism.registry.OccultismTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -56,10 +56,10 @@ public class PentacleProvider implements DataProvider {
     private static final Logger LOGGER = LogManager.getLogger();
 
     private final Map<String, JsonElement> toSerialize = new HashMap<>();
-    private final DataGenerator generator;
+    private final PackOutput packOutput;
 
-    public PentacleProvider(DataGenerator generator) {
-        this.generator = generator;
+    public PentacleProvider(PackOutput packOutput) {
+        this.packOutput = packOutput;
     }
 
     private void start() {
@@ -460,7 +460,7 @@ public class PentacleProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> futures = new ArrayList<>();
 
-        Path folder = this.generator.getPackOutput().getOutputFolder();
+        Path folder = this.packOutput.getOutputFolder();
 
         this.start();
 
@@ -619,7 +619,7 @@ public class PentacleProvider implements DataProvider {
             return this.block('e', () -> Blocks.LODESTONE)
                     .block('f', () -> Blocks.END_ROD)
                     .block('g', () -> Blocks.AMETHYST_CLUSTER)
-                    .tag('h', Tags.Blocks.GLASS_PANES)
+                    .tag('h', Tags.BlockItems.GLASS_PANES.block())
                     .block('i', () -> Blocks.BEACON)
                     .tag('j', BlockTags.LIGHTNING_RODS)
                     .tag('k', OccultismTags.Blocks.ENCHANTING_TABLES)

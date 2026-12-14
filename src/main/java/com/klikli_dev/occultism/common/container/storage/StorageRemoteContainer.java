@@ -100,7 +100,7 @@ public class StorageRemoteContainer extends StorageControllerContainerBase {
     }
 
     protected Slot createLockedSlot(int slotIndex, int x, int y) {
-        return new Slot(this.playerInventory, slotIndex, x, y) {
+        return new Slot(this.playerInventory, slotIndex, x, y, slotIndex < 9 ? Slot.Section.HOTBAR : Slot.Section.INVENTORY) {
 
             @Override
             public boolean mayPlace(ItemStack stack) {

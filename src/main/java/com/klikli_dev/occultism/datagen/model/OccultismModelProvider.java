@@ -39,7 +39,7 @@ public class OccultismModelProvider extends ModelProvider {
     private final OccultismItemModelSubProvider itemModels = new OccultismItemModelSubProvider();
 
     public OccultismModelProvider(PackOutput packOutput) {
-        super(packOutput, Occultism.MODID);
+        super(packOutput);
     }
 
     @Override

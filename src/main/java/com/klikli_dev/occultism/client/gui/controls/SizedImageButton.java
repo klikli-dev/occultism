@@ -23,8 +23,8 @@
 package com.klikli_dev.occultism.client.gui.controls;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -76,14 +76,14 @@ public class SizedImageButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         if (this.visible) {
             int i = this.xTexStart;
             int j = this.yTexStart;
-            if (this.isHoveredOrFocused()) {
+            if (this.isHighlighted()) {
                 i += this.xDiffOffset;
             }
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.resourceLocation, this.getX(), this.getY(), (float) i, (float) j, this.width, this.height, this.textureWidth, this.textureHeight, this.textureMapWidth, this.textureMapHeight);
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.resourceLocation, this.getX(), this.getY(), (float) i, (float) j, this.width, this.height, this.textureWidth, this.textureHeight, this.textureMapWidth, this.textureMapHeight);
         }
     }
 }

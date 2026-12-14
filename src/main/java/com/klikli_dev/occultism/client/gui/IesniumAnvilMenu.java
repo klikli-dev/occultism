@@ -230,7 +230,7 @@ public class IesniumAnvilMenu extends AnvilMenu {
             if (namingCost == price)
                 tax = 0;
 
-            int finalPrice = price <= 0 ? 0 : (int) Mth.clamp(tax + (long) price - namingCost, 0L, 2147483647L);
+            int finalPrice = price <= 0 ? 0 : (int) Math.clamp(tax + (long) price - namingCost, 0L, 2147483647L);
             this.setCost(finalPrice);
             if (price <= 0) {
                 result = ItemStack.EMPTY;

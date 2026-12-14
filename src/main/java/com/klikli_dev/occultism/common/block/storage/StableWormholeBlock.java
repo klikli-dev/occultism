@@ -78,7 +78,7 @@ public class StableWormholeBlock extends OtherstoneFrameBlock implements EntityB
             if (blockEntity instanceof StableWormholeBlockEntity wormhole && StorageControllerContainerBase.canOpen(pPlayer, pPos)
                     && pPlayer instanceof ServerPlayer serverPlayer) {
                 if (wormhole.getLinkedStorageController() != null) {
-                    serverPlayer.openMenu(wormhole, pPos);
+                    serverPlayer.openMenu(wormhole);
                     StorageControllerContainerBase.reserve(pPlayer, pPos);
                 } else if (pLevel.getBlockState(pPos).getValue(LINKED) && !wormhole.controllerLoaded()) {
                     serverPlayer.sendSystemMessage(Component.translatable(OccultismItems.STABLE_WORMHOLE.get().getDescriptionId() + ".message.not_loaded"));

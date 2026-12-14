@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import java.util.Optional;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 
@@ -45,7 +45,7 @@ public class OtherworldLeavesNaturalBlock extends UntintedParticleLeavesBlock im
     public static final int COLOR = 0x760ea2;
 
     public OtherworldLeavesNaturalBlock(Properties properties) {
-        super(0.01F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(0.01F, ParticleTypes.CHERRY_LEAVES, Optional.empty(), properties);
         this.registerDefaultState(this.defaultBlockState().setValue(UNCOVERED, false));
     }
 

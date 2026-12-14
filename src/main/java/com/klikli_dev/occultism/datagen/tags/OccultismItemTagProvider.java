@@ -36,7 +36,7 @@ public class OccultismItemTagProvider extends TagsProvider<Item> {
 
     public OccultismItemTagProvider(PackOutput p_275343_, CompletableFuture<Provider> p_275729_, CompletableFuture<TagLookup<Block>> p_275322_) {
         //noinspection deprecation
-        super(p_275343_, Registries.ITEM, p_275729_, Occultism.MODID);
+        super(p_275343_, Registries.ITEM, p_275729_);
         this.blockTags = p_275322_;
     }
 
@@ -340,7 +340,7 @@ public class OccultismItemTagProvider extends TagsProvider<Item> {
         this.tag(ItemTags.BOATS).add(this.key(OccultismItems.OTHERPLANKS_BOAT.asItem())).add(this.key(OccultismItems.OTHERPLANKS_BOAT_CHEST.asItem()));
         this.tag(ItemTags.CHEST_BOATS).add(this.key(OccultismItems.OTHERPLANKS_BOAT_CHEST.asItem()));
         /* OTHERSTONE CAN'T HAVE STONE TAG BECAUSE SPIRIT TRADER WILL DUPE
-         *this.tag(Tags.Items.STONES)
+         *this.tag(Tags.BlockItems.STONES.item())
          *        .add(this.key(OccultismBlocks.OTHERSTONE.asItem()))
          *        .add(this.key(OccultismBlocks.OTHERSTONE_NATURAL.asItem()));
          */
@@ -442,9 +442,9 @@ public class OccultismItemTagProvider extends TagsProvider<Item> {
         this.copy(BlockTags.STAIRS, BlockItemTags.STAIRS.item());
         this.copy(BlockTags.SLABS, BlockItemTags.SLABS.item());
         this.copy(BlockTags.BARS, BlockItemTags.BARS.item());
-        this.copy(Tags.Blocks.BARS, Tags.Items.BARS);
+        this.copy(Tags.BlockItems.BARS.block(), Tags.BlockItems.BARS.item());
         this.copy(BlockTags.CHAINS, BlockItemTags.CHAINS.item());
-        this.copy(Tags.Blocks.CHAINS, Tags.Items.CHAINS);
+        this.copy(Tags.BlockItems.CHAINS.block(), Tags.BlockItems.CHAINS.item());
         this.copy(BlockTags.DOORS, BlockItemTags.DOORS.item());
         this.copy(BlockTags.TRAPDOORS, BlockItemTags.TRAPDOORS.item());
 
@@ -458,11 +458,11 @@ public class OccultismItemTagProvider extends TagsProvider<Item> {
         this.copy(Blocks.IESNIUM_ORE, OccultismTags.Items.IESNIUM_ORE);
         this.copy(Blocks.SILVER_ORE, OccultismTags.Items.SILVER_ORE);
         //noinspection unchecked
-        this.tag(Tags.Items.ORES).addTag(OccultismTags.Items.IESNIUM_ORE).addTag(OccultismTags.Items.SILVER_ORE);
+        this.tag(Tags.BlockItems.ORES.item()).addTag(OccultismTags.Items.IESNIUM_ORE).addTag(OccultismTags.Items.SILVER_ORE);
 
-        this.copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE);
-        this.copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);
-        this.copy(Tags.Blocks.ORES_IN_GROUND_NETHERRACK, Tags.Items.ORES_IN_GROUND_NETHERRACK);
+        this.copy(Tags.BlockItems.ORES_IN_GROUND_STONE.block(), Tags.BlockItems.ORES_IN_GROUND_STONE.item());
+        this.copy(Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.block(), Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.item());
+        this.copy(Tags.BlockItems.ORES_IN_GROUND_NETHERRACK.block(), Tags.BlockItems.ORES_IN_GROUND_NETHERRACK.item());
 
         // Raw Materials
         this.tag(OccultismTags.Items.RAW_SILVER).add(this.key(OccultismItems.RAW_SILVER.get()));
@@ -554,7 +554,7 @@ public class OccultismItemTagProvider extends TagsProvider<Item> {
         this.copy(Blocks.STORAGE_BLOCKS_RAW_SILVER, OccultismTags.Items.STORAGE_BLOCK_RAW_SILVER);
         this.copy(Blocks.STORAGE_BLOCKS_SPIRIT_ATTUNED, OccultismTags.Items.STORAGE_BLOCK_SPIRIT_ATTUNED);
         //noinspection unchecked
-        this.tag(Tags.Items.STORAGE_BLOCKS).addTag(OccultismTags.Items.STORAGE_BLOCK_IESNIUM).addTag(OccultismTags.Items.STORAGE_BLOCK_SILVER).addTag(OccultismTags.Items.STORAGE_BLOCK_RAW_IESNIUM).addTag(OccultismTags.Items.STORAGE_BLOCK_RAW_SILVER).addTag(OccultismTags.Items.STORAGE_BLOCK_SPIRIT_ATTUNED);
+        this.tag(Tags.BlockItems.STORAGE_BLOCKS.item()).addTag(OccultismTags.Items.STORAGE_BLOCK_IESNIUM).addTag(OccultismTags.Items.STORAGE_BLOCK_SILVER).addTag(OccultismTags.Items.STORAGE_BLOCK_RAW_IESNIUM).addTag(OccultismTags.Items.STORAGE_BLOCK_RAW_SILVER).addTag(OccultismTags.Items.STORAGE_BLOCK_SPIRIT_ATTUNED);
         this.copy(Blocks.MUSHROOM_BLOCKS, OccultismTags.Items.MUSHROOM_BLOCKS);
         this.copy(Blocks.ENCHANTING_TABLES, OccultismTags.Items.ENCHANTING_TABLES);
         this.copy(Blocks.IRON_BARS, OccultismTags.Items.IRON_BARS);

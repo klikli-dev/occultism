@@ -150,7 +150,7 @@ public class WonderingTraderEntity extends WanderingTrader implements GeoEntity 
                 WanderingTrader wanderingTrader = this.replacedTrader;
                 for (TraderLlama llama : this.level().getEntitiesOfClass(TraderLlama.class,
                         wanderingTrader.getBoundingBox().inflate(8), Entity::isAlive)) {
-                    if (llama.getLeashHolder() != null && llama.getLeashHolder().is(wanderingTrader))
+                    if (llama.getLeashHolder() != null && llama.getLeashHolder() == wanderingTrader)
                         llama.remove(RemovalReason.DISCARDED);
                 }
                 wanderingTrader.discard();

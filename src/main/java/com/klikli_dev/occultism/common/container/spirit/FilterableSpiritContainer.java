@@ -46,7 +46,7 @@ public class FilterableSpiritContainer extends SpiritContainer {
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 9; j++)
                 this.addSlot(new Slot(player.getInventory(), j + i * 9 + 9, playerInventoryLeft + j * 18,
-                        playerInventoryTop + i * 18));
+                        playerInventoryTop + i * 18, Slot.Section.INVENTORY));
     }
 
     @Override
@@ -54,12 +54,12 @@ public class FilterableSpiritContainer extends SpiritContainer {
         int hotbarTop = 155;
         int hotbarLeft = 11;
         for (int i = 0; i < 9; i++)
-            this.addSlot(new Slot(player.getInventory(), i, hotbarLeft + i * 18, hotbarTop));
+            this.addSlot(new Slot(player.getInventory(), i, hotbarLeft + i * 18, hotbarTop, Slot.Section.HOTBAR));
     }
 
     @Override
     protected void setupEntityInventory() {
-        this.addSlot(new ResourceHandlerSlot(this.inventory, this.inventory::set, 0, 153, 27) {
+        this.addSlot(new ResourceHandlerSlot(this.inventory, this.inventory::set, 0, 153, 27, Slot.Section.CONTAINER) {
 
             @Override
             public boolean isActive() {
@@ -116,7 +116,7 @@ public class FilterableSpiritContainer extends SpiritContainer {
     public class FilterSlot extends ResourceHandlerSlot {
 
         public FilterSlot(ItemStacksResourceHandler handler, int inventoryIndex, int x, int y) {
-            super(handler, handler::set, inventoryIndex, x, y);
+            super(handler, handler::set, inventoryIndex, x, y, Slot.Section.CONTAINER);
         }
 
         @Override

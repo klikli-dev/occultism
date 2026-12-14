@@ -22,7 +22,7 @@ public class DragonystDustEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.DRAGONYST_DUST))
+                .withItem(Ingredient.of(OccultismItems.DRAGONYST_DUST.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Dragonyst dust is the rarest and most powerful dust, used for

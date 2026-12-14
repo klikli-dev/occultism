@@ -37,7 +37,7 @@ public class BlackMarkerParticle extends SingleQuadParticle {
     @Override
     public int getLightCoords(float partialTick) {
         float f = ((float) this.age + partialTick) / (float) this.lifetime;
-        f = Mth.clamp(f, 0.0F, 1.0F);
+        f = Math.clamp(f, 0.0F, 1.0F);
         int i = super.getLightCoords(partialTick);
         int j = i & 0xFF;
         int k = i >> 16 & 0xFF;

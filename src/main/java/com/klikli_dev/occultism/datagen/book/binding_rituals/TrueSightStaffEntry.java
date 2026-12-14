@@ -23,7 +23,7 @@ public class TrueSightStaffEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.TRUE_SIGHT_STAFF))
+                .withItem(Ingredient.of(OccultismItems.TRUE_SIGHT_STAFF.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                          The [](item://occultism:true_sight_staff) employs an {0} to assist the summoner in tasks of finding and interacting with the otherworld.

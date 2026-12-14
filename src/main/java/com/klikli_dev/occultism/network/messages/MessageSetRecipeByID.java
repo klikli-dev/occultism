@@ -122,7 +122,7 @@ public class MessageSetRecipeByID implements IMessage {
     }
 
     private NonNullList<Ingredient> getIngredientsForRecipe(Recipe<?> recipe) {
-        NonNullList<Ingredient> ingredientsMatrixGrid = NonNullList.withSize(9, Ingredient.of(OccultismItems.JEI_DUMMY_NONE));
+        NonNullList<Ingredient> ingredientsMatrixGrid = NonNullList.withSize(9, Ingredient.of(OccultismItems.JEI_DUMMY_NONE.get()));
         if (!(recipe instanceof CraftingRecipe craftingRecipe)) {
             return ingredientsMatrixGrid;
         }

@@ -30,7 +30,7 @@ public class FamiliarEffectSlider extends AbstractWidget {
             throw new IllegalArgumentException("values must be in ascending order");
 
         this.values = values.clone();
-        this.value = Mth.clamp(value, -1, values[2]);
+        this.value = Math.clamp(value, -1, values[2]);
         this.onValueChange = onValueChange;
         this.visible = false;
     }
@@ -40,7 +40,7 @@ public class FamiliarEffectSlider extends AbstractWidget {
     }
 
     public void setValue(int value) {
-        this.value = Mth.clamp(value, -1, values[2]);
+        this.value = Math.clamp(value, -1, values[2]);
     }
 
     public void setVisible(boolean visible) {
@@ -48,7 +48,7 @@ public class FamiliarEffectSlider extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (!visible)
             return;
 
@@ -114,7 +114,7 @@ public class FamiliarEffectSlider extends AbstractWidget {
         int right = getRight() - KNOB_WIDTH / 2;
 
         double normalized =
-                Mth.clamp(
+                Math.clamp(
                         (mouseX - left) / (double) (right - left),
                         0.0,
                         1.0
@@ -122,7 +122,7 @@ public class FamiliarEffectSlider extends AbstractWidget {
 
         int max = values[2];
 
-        return Mth.clamp(
+        return Math.clamp(
                 (int) Math.round(normalized * (max + 1)) - 1,
                 -1,
                 max
@@ -184,6 +184,6 @@ public class FamiliarEffectSlider extends AbstractWidget {
             throw new IllegalArgumentException("values must be in ascending order");
 
         this.values = values.clone();
-        this.value = Mth.clamp(this.value,-1, this.values[2]);
+        this.value = Math.clamp(this.value,-1, this.values[2]);
     }
 }

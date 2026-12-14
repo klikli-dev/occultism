@@ -22,7 +22,7 @@ public class UnbreakableEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight_scrap", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.BEDROCK_SCRAP))
+                .withItem(Ingredient.of(OccultismItems.BEDROCK_SCRAP.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         During eldritch mining, some {0} are found. Through an ancient ritual,
@@ -38,7 +38,7 @@ public class UnbreakableEntry extends EntryProvider {
         );
 
         this.page("spotlight_cluster", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.BEDROCK_GEM_CLUSTER))
+                .withItem(Ingredient.of(OccultismItems.BEDROCK_GEM_CLUSTER.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         By creating, seeing, and finally holding this item, you feel for the first time in

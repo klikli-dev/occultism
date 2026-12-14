@@ -42,7 +42,6 @@ import com.klikli_dev.occultism.datagen.worldgen.OccultismRegistries;
 import com.klikli_dev.occultism.datagen.worldgen.PlacedFeatures;
 import com.klikli_dev.occultism.registry.OccultismEnchantments;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.loot.LootTableProvider.SubProviderEntry;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -78,37 +77,33 @@ public class DataGenerators {
 
     @SubscribeEvent
     public static void gatherData(Client event) {
-        DataGenerator generator = event.getGenerator();
-
-
         //Fetch the lookup only after registering world and reloadable entries, otherwise
         //it resolves to the vanilla registries and datapack references (e.g. enchantments) fail validation.
-        var lookup = event.getReloadableLookupProvider();
+        var lookup = event.registries();
 
-        generator.addProvider(true, new PentacleProvider(generator));
+        event.addProvider(PentacleProvider::new);
 
-        OccultismBlockTagProvider forgeBlockProvider = new OccultismBlockTagProvider(generator.getPackOutput(), lookup);
-        generator.addProvider(true, forgeBlockProvider);
-        generator.addProvider(true, new OccultismEntityTypeTagProvider(generator.getPackOutput(), lookup));
-        generator.addProvider(true, new OccultismItemTagProvider(generator.getPackOutput(), lookup, forgeBlockProvider.contentsGetter()));
-        generator.addProvider(true, new OccultismBiomeTagProvider(generator.getPackOutput(), lookup));
-        generator.addProvider(true, new OccultismEnchantmentTagProvider(generator.getPackOutput(), lookup));
-        generator.addProvider(true, new OccultismModelProvider(generator.getPackOutput()));
-        generator.addProvider(true, new OccultismLootModifiers(generator.getPackOutput(), lookup));
-        generator.addProvider(true, new Runner(generator.getPackOutput(), lookup));
+        var forgeBlockProvider = event.addProvider(output -> new OccultismBlockTagProvider(output, lookup));
+        event.addProvider(output -> new OccultismEntityTypeTagProvider(output, lookup));
+        event.addProvider(output -> new OccultismItemTagProvider(output, lookup, forgeBlockProvider.contentsGetter()));
+        event.addProvider(output -> new OccultismBiomeTagProvider(output, lookup));
+        event.addProvider(output -> new OccultismEnchantmentTagProvider(output, lookup));
+        event.addProvider(OccultismModelProvider::new);
+        event.addProvider(output -> new OccultismLootModifiers(output, lookup));
+        event.addProvider(output -> new Runner(output, lookup));
 
         var langCache = new LanguageProviderCache("en_us");
         var researchCache = new ResearchCache();
 
-        generator.addProvider(true, NeoBookProvider.of(event, langCache, researchCache,
+        event.addProvider(NeoBookProvider.of(event, langCache, researchCache,
                 new OccultismBookProvider()
         ));
-        generator.addProvider(true, NeoResearchProvider.of(event, langCache, researchCache,
+        event.addProvider(NeoResearchProvider.of(event, langCache, researchCache,
                 new OccultismResearch(Occultism.MODID)
         ));
 
         //Important: Lang provider (in this case enus) needs to be added after the book provider to process the texts added by the book provider
-        generator.addProvider(true, new ENUSProvider(generator.getPackOutput(), langCache));
+        event.addProvider(output -> new ENUSProvider(output, langCache));
     }
 
 }

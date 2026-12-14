@@ -142,7 +142,7 @@ public class SphericalCaveSubFeature implements IMultiChunkSubFeature {
         BlockPos max = Math3DUtil.clamp(center.offset(j, k, l), bounds);
 
         BlockPos.betweenClosed(min, max).forEach(blockPos -> {
-            if (blockPos.distSqr(center) <= (double) (f * f * Mth.clamp(rand.nextFloat(), 0.75F, 1.0F))) {
+            if (blockPos.distSqr(center) <= (double) (f * f * Math.clamp(rand.nextFloat(), 0.75F, 1.0F))) {
                 BlockState currentState = reader.getBlockState(blockPos);
                 this.setBlockSafely(reader, blockPos, currentState, Blocks.CAVE_AIR.defaultBlockState(), 2);
             }

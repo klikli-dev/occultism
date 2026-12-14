@@ -245,7 +245,7 @@ public class DivinationRodItem extends Item {
         }
         //check server config to link to any block that have c:ores
         if (Occultism.SERVER_CONFIG.itemSettings.anyOreDivinationRod.getAsBoolean()) {
-            if (state.is(Tags.Blocks.ORES)) {
+            if (state.is(Tags.BlockItems.ORES.block())) {
                 return state.getBlock();
             }
         }

@@ -43,6 +43,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 import org.jetbrains.annotations.NotNull;
@@ -90,10 +94,11 @@ public class MessageSetRecipeByTemplate implements IMessage {
         for (int i = 0; i < recipeAmount; i++) {
             boolean anyExtracted = false;
             for (int slot = 0; slot < 9; slot++) {
-                var ingredient = ingredients.get(slot);
-                if (ingredient.isEmpty()) {
+                var ingredientOpt = ingredients.get(slot);
+                if (ingredientOpt.isEmpty()) {
                     continue;
                 }
+                var ingredient = ingredientOpt.get();
 
                 if (!this.canAcceptIngredient(craftMatrix, slot)) {
                     continue;
@@ -187,7 +192,7 @@ public class MessageSetRecipeByTemplate implements IMessage {
         return TYPE;
     }
 
-    private NonNullList<Ingredient> getDesiredIngredients(Player player) {
+    private List<Optional<Ingredient>> getDesiredIngredients(Player player) {
         // Try to retrieve the real recipe on the server-side
         if (this.recipeId != null) {
             // Access via ServerPlayer's level which has getServer()
@@ -202,15 +207,16 @@ public class MessageSetRecipeByTemplate implements IMessage {
             }
         }
 
-        // If the recipe is unavailable for any reason, use the templates provided by the client
-        var ingredients = NonNullList.withSize(9, Ingredient.of());
+        // If the recipe is unavailable for any reason, use the templates provided by the client.
+        // Empty template slots stay empty (Optional.empty) and are skipped before any extraction below.
+        var ingredients = new ArrayList<>(Collections.nCopies(9, Optional.<Ingredient>empty()));
         Preconditions.checkArgument(ingredients.size() == this.ingredientTemplates.size(),
                 "Got %d ingredient templates from client, expected %d",
                 this.ingredientTemplates.size(), ingredients.size());
         for (int i = 0; i < ingredients.size(); i++) {
             var template = this.ingredientTemplates.get(i);
             if (!template.isEmpty()) {
-                ingredients.set(i, Ingredient.of(template.getItem()));
+                ingredients.set(i, Optional.of(Ingredient.of(template.getItem())));
             }
         }
 

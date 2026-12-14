@@ -22,7 +22,7 @@ public class StabilizerTier5Entry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER5))
+                .withItem(Ingredient.of(OccultismBlocks.STORAGE_STABILIZER_TIER5.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         This extremely advanced stabilizer maybe is inhabited by a {0} that supports

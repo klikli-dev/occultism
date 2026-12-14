@@ -67,7 +67,7 @@ public class DamageInCraftingItem extends Item {
         var maxDamage = map.getOrDefault(DataComponents.MAX_DAMAGE, 0);
 
         if (RandomSource.create().nextFloat() <= 1.0F / (unbLvl + 1))
-            map.set(DataComponents.DAMAGE, Mth.clamp(map.getOrDefault(DataComponents.DAMAGE, 0), 0, maxDamage) + 1);
+            map.set(DataComponents.DAMAGE, Math.clamp(map.getOrDefault(DataComponents.DAMAGE, 0), 0, maxDamage) + 1);
 
 
         return map.getOrDefault(DataComponents.DAMAGE, 0).intValue() == maxDamage ? null : new ItemStackTemplate(instance.typeHolder().value(), instance.count(), map.asPatch());

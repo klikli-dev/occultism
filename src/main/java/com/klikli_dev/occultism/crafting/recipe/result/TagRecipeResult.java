@@ -13,6 +13,7 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -37,7 +38,7 @@ public class TagRecipeResult extends RecipeResult {
     ).apply(builder, TagRecipeResult::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, TagRecipeResult> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.fromCodec(TagKey.codec(Registries.ITEM)),
+            ByteBufCodecs.fromCodec(TagKey.codec(Registries.ITEM), NbtAccounter::unlimitedHeap),
             t -> t.tag,
             ByteBufCodecs.INT,
             t -> t.count,

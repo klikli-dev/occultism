@@ -115,14 +115,14 @@ public class DimensionalBattlefieldContainer extends AbstractContainerMenu {
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 9; j++)
                 this.addSlot(new Slot(player.getInventory(), j + i * 9 + 9, playerInventoryLeft + j * 18,
-                        playerInventoryTop + i * 18));
+                        playerInventoryTop + i * 18, Slot.Section.INVENTORY));
     }
 
     protected void setupPlayerHotbar(Player player) {
         int hotbarTop = 17 + 18 * 5 + 4 + 18 * 3 + 4 + 25;
         int hotbarLeft = 8;
         for (int i = 0; i < 9; i++)
-            this.addSlot(new Slot(player.getInventory(), i, hotbarLeft + i * 18, hotbarTop));
+            this.addSlot(new Slot(player.getInventory(), i, hotbarLeft + i * 18, hotbarTop, Slot.Section.HOTBAR));
     }
 
     protected void setupButcherInventory() {
@@ -146,7 +146,7 @@ public class DimensionalBattlefieldContainer extends AbstractContainerMenu {
         DimensionalBattlefieldBlockEntity arena;
 
         public InputWeaponSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, DimensionalBattlefieldBlockEntity arena) {
-            super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+            super(itemHandler, itemHandler::set, index, xPosition, yPosition, Slot.Section.INPUT);
             this.arena = arena;
         }
 
@@ -160,7 +160,7 @@ public class DimensionalBattlefieldContainer extends AbstractContainerMenu {
         DimensionalBattlefieldBlockEntity arena;
 
         public InputSoulSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, DimensionalBattlefieldBlockEntity arena) {
-            super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+            super(itemHandler, itemHandler::set, index, xPosition, yPosition, Slot.Section.INPUT);
             this.arena = arena;
         }
 
@@ -172,7 +172,7 @@ public class DimensionalBattlefieldContainer extends AbstractContainerMenu {
 
     public static class InputFuelSlot extends ResourceHandlerSlot {
         public InputFuelSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition) {
-            super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+            super(itemHandler, itemHandler::set, index, xPosition, yPosition, Slot.Section.INPUT);
         }
 
         public boolean mayPlace(ItemStack stack) {
@@ -182,7 +182,7 @@ public class DimensionalBattlefieldContainer extends AbstractContainerMenu {
 
     public static class OutputSlot extends ResourceHandlerSlot {
         public OutputSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition) {
-            super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+            super(itemHandler, itemHandler::set, index, xPosition, yPosition, Slot.Section.RESULT);
         }
 
         public boolean mayPlace(@NotNull ItemStack stack) {

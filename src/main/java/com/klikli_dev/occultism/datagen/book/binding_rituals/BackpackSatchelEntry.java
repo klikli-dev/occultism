@@ -37,7 +37,7 @@ public class BackpackSatchelEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.SATCHEL))
+                .withItem(Ingredient.of(OccultismItems.SATCHEL.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         A {0} is bound to the satchel, tasked with **slightly** warping reality. This allows to store more

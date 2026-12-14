@@ -51,6 +51,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import java.util.Optional;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
@@ -79,7 +81,7 @@ public class OccultismBlocks {
                     .noCollision()
                     .instabreak()
                     .lightLevel((state) -> 12)
-                    .sound(SoundType.WOOL)
+                    .sound(BlockSoundSets.WOOL)
                     .noLootTable()
             , false, LootTableType.EMPTY);
 
@@ -95,7 +97,7 @@ public class OccultismBlocks {
             }, () -> Block.Properties.of().noCollision().air().noLootTable().lightLevel(s -> 15).randomTicks(), false, LootTableType.EMPTY);
 
     public static final Supplier<Block.Properties> GLYPH_PROPERTIES = () -> Block.Properties.of()
-            .sound(SoundType.WOOL)
+            .sound(BlockSoundSets.WOOL)
             .pushReaction(PushReaction.POPPED)
             .replaceable()
             .noCollision()
@@ -160,7 +162,7 @@ public class OccultismBlocks {
 
     //Resources
     public static final DeferredBlock<Block> OTHERSTONE = register("otherstone", Block::new,
-            () -> Block.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE).strength(1.5f, 30).requiresCorrectToolForDrops(),
+            () -> Block.Properties.of().mapColor(MapColor.STONE).sound(BlockSoundSets.STONE).strength(1.5f, 30).requiresCorrectToolForDrops(),
             true, LootTableType.CUSTOM);
     public static final DeferredBlock<StairBlock> OTHERSTONE_STAIRS = register("otherstone_stairs",
             (p) -> new StairBlock(OccultismBlocks.OTHERSTONE.get().defaultBlockState(), p),
@@ -210,7 +212,7 @@ public class OccultismBlocks {
             WallBlock::new,
             () -> Properties.of().strength(1.5f).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> OTHERCOBBLESTONE = register("othercobblestone", Block::new,
-            () -> Block.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE).strength(1.5f, 30).requiresCorrectToolForDrops());
+            () -> Block.Properties.of().mapColor(MapColor.STONE).sound(BlockSoundSets.STONE).strength(1.5f, 30).requiresCorrectToolForDrops());
     public static final DeferredBlock<WallBlock> OTHERCOBBLESTONE_WALL = register("othercobblestone_wall",
             WallBlock::new,
             () -> Properties.of().strength(1.5f).requiresCorrectToolForDrops());
@@ -221,7 +223,7 @@ public class OccultismBlocks {
             WallBlock::new,
             () -> Properties.of().strength(1.5f).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> OTHERROCK = register("otherrock", Block::new,
-            () -> Block.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE).strength(1.5f, 30).requiresCorrectToolForDrops(), true, LootTableType.CUSTOM);
+            () -> Block.Properties.of().mapColor(MapColor.STONE).sound(BlockSoundSets.STONE).strength(1.5f, 30).requiresCorrectToolForDrops(), true, LootTableType.CUSTOM);
     public static final DeferredBlock<StairBlock> OTHERROCK_STAIRS = register("otherrock_stairs",
             (p) -> new StairBlock(OccultismBlocks.OTHERROCK.get().defaultBlockState(), p),
             () -> Properties.of().strength(1.5f).requiresCorrectToolForDrops());
@@ -283,19 +285,19 @@ public class OccultismBlocks {
     //Components
     public static final DeferredBlock<OtherstoneNaturalBlock> OTHERSTONE_NATURAL =
             register("otherstone_natural", OtherstoneNaturalBlock::new,
-                    () -> Block.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE).strength(1.5f, 30)
+                    () -> Block.Properties.of().mapColor(MapColor.STONE).sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .overrideDescription("block.minecraft.andesite"),
                     true, LootTableType.OTHERWORLD_BLOCK);
     public static final DeferredBlock<OtherrockNaturalBlock> OTHERROCK_NATURAL =
             register("otherrock_natural", OtherrockNaturalBlock::new,
-                    () -> Block.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE).strength(1.5f, 30)
+                    () -> Block.Properties.of().mapColor(MapColor.STONE).sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .overrideDescription("block.minecraft.diorite"),
                     true, LootTableType.OTHERWORLD_BLOCK);
     public static final DeferredBlock<OtherglassNaturalBlock> OTHERGLASS_NATURAL =
             register("otherglass_natural", OtherglassNaturalBlock::new,
                     () -> Block.Properties.of()
                             .instrument(NoteBlockInstrument.HAT)
-                            .sound(SoundType.GLASS)
+                            .sound(BlockSoundSets.GLASS)
                             .noOcclusion()
                             .noTerrainParticles()
                             .strength(5f, 50)
@@ -303,19 +305,19 @@ public class OccultismBlocks {
                     true, LootTableType.CUSTOM);
     //For otherglass natural
     public static final DeferredBlock<Block> OTHERGLASS = register("otherglass", Block::new,
-            () -> Block.Properties.of().mapColor(MapColor.SAND).noOcclusion().noTerrainParticles().sound(SoundType.GLASS).strength(2.5f, 50), false);
+            () -> Block.Properties.of().mapColor(MapColor.SAND).noOcclusion().noTerrainParticles().sound(BlockSoundSets.GLASS).strength(2.5f, 50), false);
     //Flower
     public static final DeferredBlock<FlowerBlock> OTHERFLOWER =
             register("otherflower", (p) -> new FlowerBlock(OccultismEffects.THIRD_EYE, 11, p),
                     () -> Block.Properties.of()
                             .mapColor(MapColor.PLANT)
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .strength(0.0f).noOcclusion().noCollision());
     public static final DeferredBlock<OtherflowerNaturalBlock> OTHERFLOWER_NATURAL =
             register("otherflower_natural", OtherflowerNaturalBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.PLANT)
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .strength(0.0f).noCollision().noOcclusion()
                             .overrideDescription("block.minecraft.poppy"), true, LootTableType.OTHERWORLD_BLOCK);
     public static final DeferredBlock<FlowerPotBlock> POTTED_OTHERFLOWER =
@@ -326,19 +328,19 @@ public class OccultismBlocks {
             register("otherworld_sapling", OtherworldSaplingBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.PLANT)
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .strength(0.0f).randomTicks().noCollision());
     public static final DeferredBlock<OtherworldSaplingNaturalBlock> OTHERWORLD_SAPLING_NATURAL =
             register("otherworld_sapling_natural", OtherworldSaplingNaturalBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.PLANT)
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .strength(0.0f).randomTicks().noCollision()
                             .overrideDescription("block.minecraft.oak_sapling"), true, LootTableType.OTHERWORLD_BLOCK);
     public static final DeferredBlock<LeavesBlock> OTHERWORLD_LEAVES =
-            register("otherworld_leaves", (p) -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), p),
+            register("otherworld_leaves", (p) -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.CHERRY_LEAVES, Optional.empty(), p),
                     () -> Block.Properties.of()
-                            .mapColor(MapColor.PLANT).sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)
+                            .mapColor(MapColor.PLANT).sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)
                             .strength(0.2F).randomTicks().noOcclusion().ignitedByLava().isValidSpawn(Blocks::ocelotOrParrot)
                             .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, extra) -> false)
                             .isRedstoneConductor((state, level, pos) -> false)
@@ -346,7 +348,7 @@ public class OccultismBlocks {
     public static final DeferredBlock<OtherworldLeavesNaturalBlock> OTHERWORLD_LEAVES_NATURAL =
             register("otherworld_leaves_natural", OtherworldLeavesNaturalBlock::new,
                     () -> Block.Properties.of()
-                            .mapColor(MapColor.PLANT).sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)
+                            .mapColor(MapColor.PLANT).sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)
                             .strength(0.2F).randomTicks().noOcclusion().ignitedByLava().isValidSpawn(Blocks::ocelotOrParrot)
                             .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, extra) -> false)
                             .isRedstoneConductor((state, level, pos) -> false)
@@ -365,26 +367,26 @@ public class OccultismBlocks {
             register("stripped_otherworld_log", RotatedPillarBlock::new,
                     () -> Block.Properties.of()
                             .mapColor((state) -> state.getValue(RotatedPillarBlock.AXIS) == Axis.Y ? MapColor.WOOD : MapColor.COLOR_PURPLE)
-                            .strength(2.0F).sound(SoundType.WOOD).strength(2.0f));
+                            .strength(2.0F).sound(BlockSoundSets.WOOD).strength(2.0f));
     public static final DeferredBlock<Block> OTHERWORLD_LOG =
             register("otherworld_log", (p) -> new OtherworldStrippableBlock(p, OccultismBlocks.STRIPPED_OTHERWORLD_LOG),
                     () -> Block.Properties.of()
                             .mapColor((state) -> state.getValue(RotatedPillarBlock.AXIS) == Axis.Y ? MapColor.WOOD : MapColor.COLOR_PURPLE)
-                            .strength(2.0F).sound(SoundType.WOOD).strength(2.0f));
+                            .strength(2.0F).sound(BlockSoundSets.WOOD).strength(2.0f));
     public static final DeferredBlock<Block> STRIPPED_OTHERWORLD_WOOD =
             register("stripped_otherworld_wood", RotatedPillarBlock::new,
                     () -> Block.Properties.of()
                             .mapColor((state) -> state.getValue(RotatedPillarBlock.AXIS) == Axis.Y ? MapColor.WOOD : MapColor.COLOR_PURPLE)
-                            .strength(2.0F).sound(SoundType.WOOD).strength(2.0f));
+                            .strength(2.0F).sound(BlockSoundSets.WOOD).strength(2.0f));
     public static final DeferredBlock<Block> OTHERWORLD_WOOD =
             register("otherworld_wood", (p) -> new OtherworldStrippableBlock(p, OccultismBlocks.STRIPPED_OTHERWORLD_WOOD),
                     () -> Block.Properties.of()
                             .mapColor((state) -> state.getValue(RotatedPillarBlock.AXIS) == Axis.Y ? MapColor.WOOD : MapColor.COLOR_PURPLE)
-                            .strength(2.0F).sound(SoundType.WOOD).strength(2.0f));
+                            .strength(2.0F).sound(BlockSoundSets.WOOD).strength(2.0f));
     public static final DeferredBlock<Block> OTHERPLANKS =
             register("otherplanks", Block::new,
                     () -> Block.Properties.of()
-                            .mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).strength(2.0f));
+                            .mapColor(MapColor.WOOD).strength(2.0F).sound(BlockSoundSets.WOOD).strength(2.0f));
     public static final DeferredBlock<StairBlock> OTHERPLANKS_STAIRS = register("otherplanks_stairs",
             (p) -> new StairBlock(OTHERPLANKS.get().defaultBlockState(), p),
             () -> Block.Properties.ofFullCopy(OTHERPLANKS.get()));
@@ -398,16 +400,16 @@ public class OccultismBlocks {
             (p) -> new FenceGateBlock(WoodType.OAK, p),
             () -> Properties.ofFullCopy(OccultismBlocks.OTHERPLANKS.get()));
     public static final DeferredBlock<DoorBlock> OTHERPLANKS_DOOR = register("otherplanks_door",
-            (p) -> new DoorBlock(BlockSetType.OAK, p),
+            (p) -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
             () -> Properties.ofFullCopy(OccultismBlocks.OTHERPLANKS.get()), true, LootTableType.CUSTOM);
     public static final DeferredBlock<TrapDoorBlock> OTHERPLANKS_TRAPDOOR = register("otherplanks_trapdoor",
-            (p) -> new TrapDoorBlock(BlockSetType.OAK, p),
+            (p) -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
             () -> Properties.ofFullCopy(OccultismBlocks.OTHERPLANKS.get()));
     public static final DeferredBlock<PressurePlateBlock> OTHERPLANKS_PRESSURE_PLATE = register("otherplanks_pressure_plate",
-            (p) -> new PressurePlateBlock(BlockSetType.OAK, p),
+            (p) -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
             () -> Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE));
     public static final DeferredBlock<ButtonBlock> OTHERPLANKS_BUTTON = register("otherplanks_button",
-            (p) -> new ButtonBlock(BlockSetType.OAK, 30, p),
+            (p) -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p),
             () -> Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
     public static final DeferredBlock<Block> OTHERPLANKS_SIGN = register("otherplanks_sign",
             (p) -> new OtherStandingSignBlock(OtherWoodType.OTHERPLANKS, p),
@@ -480,329 +482,329 @@ public class OccultismBlocks {
             () -> Block.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).noOcclusion());
     //Decorative and Ritual Blocks
     public static final DeferredBlock<Block> TALLOW_BLOCK = register("tallow_block", Block::new,
-            () -> Block.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.HONEY_BLOCK).speedFactor(0.8F).jumpFactor(0.8F).strength(0.2f, 3));
+            () -> Block.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.HONEY_BLOCK).speedFactor(0.8F).jumpFactor(0.8F).strength(0.2f, 3));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE = register("large_candle",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.SAND).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.SAND).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_WHITE = register("large_candle_white",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.WOOL).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.WOOL).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_LIGHT_GRAY = register("large_candle_light_gray",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_GRAY = register("large_candle_gray",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_GRAY).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_BLACK = register("large_candle_black",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_BLACK).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_BROWN = register("large_candle_brown",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_BROWN).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_BROWN).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_RED = register("large_candle_red",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_RED).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_RED).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_ORANGE = register("large_candle_orange",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_ORANGE).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_YELLOW = register("large_candle_yellow",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_YELLOW).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_YELLOW).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_LIME = register("large_candle_lime",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_LIGHT_GREEN).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_LIGHT_GREEN).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_GREEN = register("large_candle_green",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_GREEN).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_GREEN).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_CYAN = register("large_candle_cyan",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_CYAN).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_CYAN).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_LIGHT_BLUE = register("large_candle_light_blue",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_BLUE = register("large_candle_blue",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_BLUE).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_BLUE).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_PURPLE = register("large_candle_purple",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_PURPLE).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_MAGENTA = register("large_candle_magenta",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_MAGENTA).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_MAGENTA).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<LargeCandleBlock> LARGE_CANDLE_PINK = register("large_candle_pink",
             LargeCandleBlock::new,
             () -> Block.Properties.of()
-                    .mapColor(MapColor.COLOR_PINK).sound(SoundType.CANDLE).noCollision().strength(0.1f, 0)
+                    .mapColor(MapColor.COLOR_PINK).sound(BlockSoundSets.CANDLE).noCollision().strength(0.1f, 0)
                     .lightLevel(LargeCandleBlock.LIGHT_EMISSION));
     public static final DeferredBlock<SpiritAttunedCrystalBlock> SPIRIT_ATTUNED_CRYSTAL =
             register("spirit_attuned_crystal", SpiritAttunedCrystalBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).noOcclusion()
+                            .sound(BlockSoundSets.STONE).noOcclusion()
                             .strength(1.5f, 30).lightLevel((state) -> 8));
     //Machines
     public static final DeferredBlock<SacrificialBowlBlock> SACRIFICIAL_BOWL =
             register("sacrificial_bowl", SacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<SacrificialBowlBlock> COPPER_SACRIFICIAL_BOWL =
             register("copper_sacrificial_bowl", SacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<SacrificialBowlBlock> SILVER_SACRIFICIAL_BOWL =
             register("silver_sacrificial_bowl", SacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<GoldenSacrificialBowlBlock> GOLDEN_SACRIFICIAL_BOWL =
             register("golden_sacrificial_bowl", GoldenSacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<GoldenSacrificialBowlBlock> IESNIUM_SACRIFICIAL_BOWL =
             register("iesnium_sacrificial_bowl", GoldenSacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion(), Rarity.UNCOMMON);
     public static final DeferredBlock<SacrificialBowlBlock> DARK_SACRIFICIAL_BOWL =
             register("dark_sacrificial_bowl", SacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<SacrificialBowlBlock> DARK_COPPER_SACRIFICIAL_BOWL =
             register("dark_copper_sacrificial_bowl", SacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<SacrificialBowlBlock> DARK_SILVER_SACRIFICIAL_BOWL =
             register("dark_silver_sacrificial_bowl", SacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<GoldenSacrificialBowlBlock> DARK_GOLDEN_SACRIFICIAL_BOWL =
             register("dark_golden_sacrificial_bowl", GoldenSacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<GoldenSacrificialBowlBlock> DARK_IESNIUM_SACRIFICIAL_BOWL =
             register("dark_iesnium_sacrificial_bowl", GoldenSacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion(), Rarity.UNCOMMON);
     public static final DeferredBlock<GoldenSacrificialBowlBlock> CELESTIAL_CHALICE =
             register("celestial_chalice", GoldenSacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(5.1f, 77)
+                            .sound(BlockSoundSets.STONE).strength(5.1f, 77)
                             .noOcclusion(), Rarity.EPIC);
     public static final DeferredBlock<GoldenSacrificialBowlBlock> ELDRITCH_CHALICE =
             register("eldritch_chalice", GoldenSacrificialBowlBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(5.1f, 77)
+                            .sound(BlockSoundSets.STONE).strength(5.1f, 77)
                             .noOcclusion(), Rarity.EPIC);
     public static final DeferredBlock<StorageControllerBlock> STORAGE_CONTROLLER = register("storage_controller",
             StorageControllerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .strength(5f, 100).noOcclusion(), true, LootTableType.CUSTOM);
     public static final DeferredBlock<StorageControllerBlock> STORAGE_CONTROLLER_STABILIZED = register("storage_controller_stabilized",
             StorageControllerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .strength(5f, 100).noOcclusion(), true, Rarity.EPIC, LootTableType.CUSTOM);
     public static final DeferredBlock<StorageControllerBlock> STORAGE_CONTROLLER_DARK = register("storage_controller_dark",
             StorageControllerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .strength(5f, 100).noOcclusion(), true, LootTableType.CUSTOM);
     public static final DeferredBlock<StorageControllerBlock> STORAGE_CONTROLLER_STABILIZED_DARK = register("storage_controller_stabilized_dark",
             StorageControllerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .strength(5f, 100).noOcclusion(), true, Rarity.EPIC, LootTableType.CUSTOM);
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER0 = register(
             "storage_stabilizer_tier0", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion());
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER1 = register(
             "storage_stabilizer_tier1", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion());
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER2 = register(
             "storage_stabilizer_tier2", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion());
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER3 = register(
             "storage_stabilizer_tier3", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion(), Rarity.UNCOMMON);
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER4 = register(
             "storage_stabilizer_tier4", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion(), Rarity.RARE);
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER5 = register(
             "storage_stabilizer_tier5", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion(), Rarity.EPIC);
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER0_DARK = register(
             "storage_stabilizer_tier0_dark", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion());
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER1_DARK = register(
             "storage_stabilizer_tier1_dark", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion());
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER2_DARK = register(
             "storage_stabilizer_tier2_dark", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion());
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER3_DARK = register(
             "storage_stabilizer_tier3_dark", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion(), Rarity.UNCOMMON);
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER4_DARK = register(
             "storage_stabilizer_tier4_dark", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion(), Rarity.RARE);
     public static final DeferredBlock<StorageStabilizerBlock> STORAGE_STABILIZER_TIER5_DARK = register(
             "storage_stabilizer_tier5_dark", StorageStabilizerBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).strength(1.5f, 30)
+                    .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                     .noOcclusion(), Rarity.EPIC);
     public static final DeferredBlock<RitualCatcherBlock> RITUAL_CATCHER =
             register("ritual_catcher", RitualCatcherBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1f, 3)
+                            .sound(BlockSoundSets.STONE).strength(1f, 3)
                             .noOcclusion());
     public static final DeferredBlock<RitualCatcherBlock> RITUAL_CATCHER_DARK =
             register("ritual_catcher_dark", RitualCatcherBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1f, 3)
+                            .sound(BlockSoundSets.STONE).strength(1f, 3)
                             .noOcclusion());
     public static final DeferredBlock<StableWormholeBlock> STABLE_WORMHOLE = register("stable_wormhole",
             StableWormholeBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).noCollision()
+                    .sound(BlockSoundSets.STONE).noCollision()
                     .strength(2f, 2).noOcclusion(), false, LootTableType.CUSTOM);
     public static final DeferredBlock<StableWormholeBlock> STABLE_WORMHOLE_DARK = register("stable_wormhole_dark",
             StableWormholeBlock::new,
             () -> Block.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE).noCollision()
+                    .sound(BlockSoundSets.STONE).noCollision()
                     .strength(2f, 2).noOcclusion(), false, LootTableType.CUSTOM);
     public static final DeferredBlock<EntityWormholeBlock> ENTITY_WORMHOLE =
             register("entity_wormhole", EntityWormholeBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<EntityWormholeBlock> ENTITY_WORMHOLE_DARK =
             register("entity_wormhole_dark", EntityWormholeBlock::new,
                     () -> Block.Properties.of()
                             .mapColor(MapColor.STONE)
-                            .sound(SoundType.STONE).strength(1.5f, 30)
+                            .sound(BlockSoundSets.STONE).strength(1.5f, 30)
                             .noOcclusion());
     public static final DeferredBlock<Block> DIMENSIONAL_EXTRACTOR = register("dimensional_extractor",
             (p) -> new NonPathfindableBlock(p, true),
             () -> Block.Properties.ofFullCopy(OTHERSTONE.get()).noOcclusion());
     public static final DeferredBlock<DimensionalMineshaftBlock> DIMENSIONAL_MINESHAFT =
             register("dimensional_mineshaft", DimensionalMineshaftBlock::new,
-                    () -> Block.Properties.of().sound(SoundType.STONE)
+                    () -> Block.Properties.of().sound(BlockSoundSets.STONE)
                             .strength(1.5f, 30)
                             .noOcclusion()
             );
     public static final DeferredBlock<DimensionalBattlefieldBlock> DIMENSIONAL_BATTLEFIELD =
             register("dimensional_battlefield", DimensionalBattlefieldBlock::new,
-                    () -> Block.Properties.of().sound(SoundType.STONE)
+                    () -> Block.Properties.of().sound(BlockSoundSets.STONE)
                             .strength(1.5f, 30)
                             .noOcclusion()
             );
     public static final DeferredBlock<SpiritGrindstoneBlock> SPIRIT_GRINDSTONE =
             register("spirit_grindstone", SpiritGrindstoneBlock::new,
                     () -> Properties.of()
-                            .sound(SoundType.GLASS)
+                            .sound(BlockSoundSets.GLASS)
                             .strength(5, 1200)
                             .pushReaction(PushReaction.IMMOVEABLE)
             );
     public static final DeferredBlock<IesniumAnvilBlock> IESNIUM_ANVIL =
             register("iesnium_anvil", IesniumAnvilBlock::new,
                     () -> Properties.of()
-                            .sound(SoundType.ANVIL)
+                            .sound(BlockSoundSets.ANVIL)
                             .strength(5, 1200)
                             .pushReaction(PushReaction.IMMOVEABLE)
                     , Rarity.RARE);
@@ -812,7 +814,7 @@ public class OccultismBlocks {
             (p) -> new ReplantableCropsBlock(p, () -> OccultismItems.DATURA_SEEDS.asItem(), () -> OccultismItems.DATURA.asItem()),
             () -> Block.Properties.of()
                     .mapColor(MapColor.PLANT)
-                    .sound(SoundType.CROP).noCollision().randomTicks()
+                    .sound(BlockSoundSets.CROP).noCollision().randomTicks()
                     //registry object is wrapped in lambda to account for load order and circular dependencies
                     .strength(0, 0), false, LootTableType.REPLANTABLE_CROP);
 
@@ -827,7 +829,7 @@ public class OccultismBlocks {
             LanternBlock::new,
             () -> Properties.of()
                     .mapColor(MapColor.METAL)
-                    .requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.LANTERN)
+                    .requiresCorrectToolForDrops().strength(3.5F).sound(BlockSoundSets.LANTERN)
                     .lightLevel((state) -> 10).noOcclusion());
 
     //See Occultism#commonSetup for extending the campfire block entity type to accept our spirit campfire
@@ -835,20 +837,20 @@ public class OccultismBlocks {
             (p) -> new CampfireBlock(false, 0, p),
             () -> Properties.of()
                     .mapColor(MapColor.PODZOL)
-                    .strength(2.0F).sound(SoundType.WOOD).lightLevel(
+                    .strength(2.0F).sound(BlockSoundSets.WOOD).lightLevel(
                             litBlockEmission(10)).noOcclusion());
 
     public static final DeferredBlock<Block> SPIRIT_TORCH = register("spirit_torch",
             (p) -> new SpiritTorchBlock(
                     OccultismParticles.SPIRIT_FIRE_FLAME, p),
             () -> Properties.of()
-                    .noCollision().instabreak().lightLevel((state) -> 10).sound(SoundType.WOOD), false);
+                    .noCollision().instabreak().lightLevel((state) -> 10).sound(BlockSoundSets.WOOD), false);
 
     public static final DeferredBlock<Block> SPIRIT_WALL_TORCH = register("spirit_wall_torch",
             (p) -> new SpiritWallTorchBlock(
                     OccultismParticles.SPIRIT_FIRE_FLAME, p),
             () -> Properties.of()
-                    .noCollision().instabreak().lightLevel((state) -> 10).sound(SoundType.WOOD), false);
+                    .noCollision().instabreak().lightLevel((state) -> 10).sound(BlockSoundSets.WOOD), false);
 
     public static <I extends Block> DeferredBlock<I> register(final String name, final Function<Properties, ? extends I> func, Supplier<Properties> properties) {
         return register(name, func, properties, true);

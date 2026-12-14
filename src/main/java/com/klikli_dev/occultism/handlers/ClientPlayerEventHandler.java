@@ -43,6 +43,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
@@ -107,7 +108,7 @@ public class ClientPlayerEventHandler {
         if (minecraft.player != null & minecraft.gui.screen() == null && ClientSetupEventHandler.KEY_BACKPACK.consumeClick()
                 && (!CuriosUtil.getBackpack(minecraft.player).isEmpty() || CuriosUtil.getFirstBackpackSlot(minecraft.player) >= 0)) {
             Networking.sendToServer(new MessageOpenSatchel());
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 0.75F, 1.0F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ARMOR_EQUIP_LEATHER, 0.75F, 1.0F));
         }
     }
 
@@ -116,7 +117,7 @@ public class ClientPlayerEventHandler {
         if (minecraft.player != null & minecraft.gui.screen() == null && ClientSetupEventHandler.KEY_ENDER_BAG.consumeClick()
                 && (!CuriosUtil.getEnderSatchel(minecraft.player).isEmpty() || CuriosUtil.getFirstEnderSatchelSlot(minecraft.player) >= 0)) {
             Networking.sendToServer(new MessageOpenEnderSatchel());
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ENDER_CHEST_OPEN, 0.75F, 1.0F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.ENDER_CHEST_OPEN), 0.75F, 1.0F));
         }
     }
 
@@ -125,7 +126,7 @@ public class ClientPlayerEventHandler {
         if (minecraft.player != null & minecraft.gui.screen() == null && ClientSetupEventHandler.KEY_STORAGE_REMOTE.consumeClick()
                 && (!CuriosUtil.getStorageRemoteCurio(minecraft.player).isEmpty() || CuriosUtil.getFirstStorageRemoteSlot(minecraft.player) >= 0)) {
             Networking.sendToServer(new MessageOpenStorageRemote());
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ARMOR_EQUIP_DIAMOND.value(), 0.75F, 1.0F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ARMOR_EQUIP_DIAMOND, 0.75F, 1.0F));
         }
     }
 
@@ -163,7 +164,7 @@ public class ClientPlayerEventHandler {
                 && screen.getTitle().getString().contains(Component.translatable("block.minecraft.ender_chest").getString())) {
 
             minecraft.player.closeContainer();
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ENDER_CHEST_CLOSE, 0.75F, 1.0F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.ENDER_CHEST_CLOSE), 0.75F, 1.0F));
             event.setCanceled(true);
         }
 

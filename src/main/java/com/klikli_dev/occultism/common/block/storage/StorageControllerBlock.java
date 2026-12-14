@@ -74,7 +74,7 @@ public class StorageControllerBlock extends Block implements EntityBlock {
                     StorageControllerContainerBase.canOpen(pPlayer, pPos) &&
                     pPlayer instanceof ServerPlayer serverPlayer
             ) {
-                serverPlayer.openMenu(provider, pPos);
+                serverPlayer.openMenu(provider);
                 StorageControllerContainerBase.reserve(pPlayer, pPos);
             }
         }

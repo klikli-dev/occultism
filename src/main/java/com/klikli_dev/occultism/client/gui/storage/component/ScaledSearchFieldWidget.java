@@ -29,13 +29,13 @@ public class ScaledSearchFieldWidget extends EditBox {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.pose().pushMatrix();
         guiGraphics.pose().translate(this.getX(), this.getY());
         guiGraphics.pose().scale(this.renderScale, this.renderScale);
         guiGraphics.pose().translate(-this.getX(), -this.getY());
         guiGraphics.pose().translate(0.0F, TEXT_OFFSET_Y);
-        super.extractWidgetRenderState(guiGraphics, this.scaleMouseX(mouseX), this.scaleMouseY(mouseY), partialTick);
+        super.extractWidgetRenderState(guiGraphics);
         guiGraphics.pose().popMatrix();
     }
 

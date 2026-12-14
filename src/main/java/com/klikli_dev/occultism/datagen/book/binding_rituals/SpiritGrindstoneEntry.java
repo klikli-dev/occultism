@@ -22,7 +22,7 @@ public class SpiritGrindstoneEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismBlocks.SPIRIT_GRINDSTONE))
+                .withItem(Ingredient.of(OccultismBlocks.SPIRIT_GRINDSTONE.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The [](item://occultism:spirit_grindstone) is a {0} infusion.

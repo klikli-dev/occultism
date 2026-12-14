@@ -37,7 +37,7 @@ public class MinerDjinniEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.MINER_DJINNI_ORES))
+                .withItem(Ingredient.of(OccultismItems.MINER_DJINNI_ORES.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         The {0} miner harvests most general ores. It is able to mine faster and more efficiently.

@@ -31,7 +31,7 @@ import net.neoforged.neoforge.common.Tags;
 
 public class RitualSatchelSlot extends Slot {
     public RitualSatchelSlot(Container inventoryIn, int index, int xPosition, int yPosition) {
-        super(inventoryIn, index, xPosition, yPosition);
+        super(inventoryIn, index, xPosition, yPosition, Slot.Section.CONTAINER);
     }
 
     @Override

@@ -33,7 +33,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
+import com.klikli_dev.occultism.common.misc.DataMenuProvider;
 import net.minecraft.world.item.ItemStack;
 
 public class MessageOpenSatchel implements IMessage {
@@ -67,13 +67,13 @@ public class MessageOpenSatchel implements IMessage {
             ItemStack finalBackpackStack = backpackStack;
             int finalSelectedSlot = selectedSlot;
             player.openMenu(
-                    new SimpleMenuProvider((id, playerInventory, unused) -> {
+                    new DataMenuProvider((id, playerInventory, unused) -> {
                         return new StorageSatchelContainer(id, playerInventory,
                                 ((SatchelItem) finalBackpackStack.getItem()).getInventory(player, finalBackpackStack),
                                 finalSelectedSlot);
-                    }, backpackStack.getHoverName()), buffer -> {
+                    }, backpackStack.getHoverName(), buffer -> {
                         buffer.writeVarInt(finalSelectedSlot);
-                    });
+                    }));
         }
     }
 

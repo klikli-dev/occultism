@@ -52,7 +52,9 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -72,7 +74,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
 
-public class GreedyFamiliarEntity extends FamiliarEntity implements IFilterConfigurable, MenuProvider {
+public class GreedyFamiliarEntity extends FamiliarEntity implements IFilterConfigurable, MenuProvider, IMenuProviderExtension {
 
     private static final EntityDataAccessor<Optional<BlockPos>> TARGET_BLOCK = SynchedEntityData
             .defineId(GreedyFamiliarEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
@@ -307,13 +309,18 @@ public class GreedyFamiliarEntity extends FamiliarEntity implements IFilterConfi
 
     public void openScreen(Player playerEntity) {
         if (!this.level().isClientSide() && playerEntity instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(this, buf -> buf.writeInt(this.getId()));
+            serverPlayer.openMenu(this);
         }
     }
 
     @Override
     public Component getDisplayName() {
         return super.getDisplayName();
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeInt(this.getId());
     }
 
     @Override

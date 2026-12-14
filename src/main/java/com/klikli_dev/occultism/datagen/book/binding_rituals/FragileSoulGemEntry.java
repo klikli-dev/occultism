@@ -24,7 +24,7 @@ public class FragileSoulGemEntry extends EntryProvider {
     @Override
     protected void generatePages() {
         this.page("spotlight", () -> BookSpotlightPageModel.create()
-                .withItem(Ingredient.of(OccultismItems.FRAGILE_SOUL_GEM_ITEM))
+                .withItem(Ingredient.of(OccultismItems.FRAGILE_SOUL_GEM_ITEM.get()))
                 .withText(this.context().pageText()));
         this.pageText("""
                         Fragile Soul gems are eggs infused by a {0}. The spirit creates a small dimension

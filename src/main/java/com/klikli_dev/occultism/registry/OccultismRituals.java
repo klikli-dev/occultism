@@ -29,15 +29,15 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegistryBuilder;
 
 public class OccultismRituals {
 
     public static final ResourceKey<Registry<RitualFactory>> RITUAL_FACTORIES_KEY = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Occultism.MODID, "ritual_factories"));
 
-    public static final DeferredRegister<RitualFactory> RITUAL_FACTORIES = DeferredRegister.create(RITUAL_FACTORIES_KEY, Occultism.MODID);
+    public static final Registry<RitualFactory> REGISTRY = new RegistryBuilder<RitualFactory>(RITUAL_FACTORIES_KEY).sync(true).create();
 
-    public static final Registry<RitualFactory> REGISTRY = RITUAL_FACTORIES.makeRegistry((builder) -> {
-    });
+    public static final DeferredRegister<RitualFactory> RITUAL_FACTORIES = DeferredRegister.create(REGISTRY, Occultism.MODID);
 
     //Summoning
     public static final DeferredHolder<RitualFactory, RitualFactory> SUMMON =
