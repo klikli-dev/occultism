@@ -192,7 +192,7 @@ public class FlamingPasteItem extends DamageInCraftingItem implements Projectile
 
     protected boolean canBlockContainFluid(@Nullable Player player, Level worldIn, BlockPos posIn, BlockState blockstate) {
         return blockstate.getBlock() instanceof LiquidBlockContainer
-                && ((LiquidBlockContainer)blockstate.getBlock()).canPlaceLiquid(player, worldIn, posIn, blockstate, this.lava);
+                && ((LiquidBlockContainer)blockstate.getBlock()).canPlaceLiquid(player, worldIn, posIn, blockstate, this.lava.defaultFluidState());
     }
 
     public boolean placeLava(@Nullable LivingEntity user, Level level, BlockPos pos, @Nullable BlockHitResult hitResult, @Nullable ItemStack containerItem) {
@@ -204,16 +204,16 @@ public class FlamingPasteItem extends DamageInCraftingItem implements Projectile
             boolean mayReplace = blockState.canBeReplaced(this.lava);
             boolean placeLiquid = mayReplace
                     || block instanceof LiquidBlockContainer container
-                    && container.canPlaceLiquid(user, level, pos, blockState, this.lava);
+                    && container.canPlaceLiquid(user, level, pos, blockState, this.lava.defaultFluidState());
             var containedFluidStack = containerItem != null ? net.neoforged.neoforge.transfer.fluid.FluidUtil.getFirstStackContained(containerItem) : net.neoforged.neoforge.fluids.FluidStack.EMPTY;
             boolean canPlaceFluidInsideBlock = blockState.isAir() || placeLiquid && (user != null || hitResult == null);
             if (!canPlaceFluidInsideBlock) {
                 return hitResult != null && this.placeLava(user, level, hitResult.getBlockPos().relative(hitResult.getDirection()), null, containerItem);
-            } else if (!containedFluidStack.isEmpty() && this.lava.getFluidType().isVaporizedOnPlacement(level, pos, containedFluidStack)) {
-                this.lava.getFluidType().onVaporize(user, level, pos, containedFluidStack);
+            } else if (!containedFluidStack.isEmpty() && this.lava.isVaporizedOnPlacement(level, pos, containedFluidStack)) {
+                this.lava.onVaporize(user, level, pos, containedFluidStack);
                 return true;
-            } else if (block instanceof LiquidBlockContainer container && container.canPlaceLiquid(user, level, pos, blockState, this.lava)) {
-                container.placeLiquid(level, pos, blockState, flowingFluid.getSource(false));
+            } else if (block instanceof LiquidBlockContainer container && container.canPlaceLiquid(user, level, pos, blockState, this.lava.defaultFluidState())) {
+                container.placeLiquid(level, pos, blockState, flowingFluid.getSource());
                 return true;
             } else {
                 if (!level.isClientSide() && mayReplace && !blockState.liquid()) {
@@ -254,15 +254,5 @@ public class FlamingPasteItem extends DamageInCraftingItem implements Projectile
 
     @Override
     public void shoot(Projectile projectile, double xd, double yd, double zd, float pow, float uncertainty) {
-    }
-
-    @Override
-    public ProjectileItem.DispenseConfig createDispenseConfig() {
-        return ProjectileItem.DispenseConfig.builder()
-                .positionFunction((source, direction) -> DispenserBlock.getDispensePosition(source, 1.0, Vec3.ZERO))
-                .uncertainty(0.5F)
-                .power(1.0F)
-                .overrideDispenseEvent(1018)
-                .build();
     }
 }

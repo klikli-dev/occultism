@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.grower.TreeGrower;
 
 public class OtherworldSaplingBlock extends SaplingBlock {
 
-    public static final TreeGrower TREE_GROWER = new TreeGrower("otherworld", WeightedList.of(ConfiguredFeatures.TREE_OTHERWORLD), WeightedList.of(), WeightedList.of(), ConfiguredFeatures.TREE_OTHERWORLD);
+    public static final TreeGrower TREE_GROWER = new TreeGrower(WeightedList.of(ConfiguredFeatures.TREE_OTHERWORLD), WeightedList.of(), WeightedList.of(), ConfiguredFeatures.TREE_OTHERWORLD);
 
     public OtherworldSaplingBlock(Properties properties) {
         super(TREE_GROWER, properties);

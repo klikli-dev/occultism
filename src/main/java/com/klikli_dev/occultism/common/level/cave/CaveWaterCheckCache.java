@@ -53,8 +53,8 @@ public final class CaveWaterCheckCache {
             for (int dz = -outerRadius; dz <= outerRadius; dz += outerRadius) {
                 int x = rootPosition.getX() + dx;
                 int z = rootPosition.getZ() + dz;
-                int surface = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState);
-                int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heightAccessor, randomState);
+                int surface = generator.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState);
+                int floor = generator.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heightAccessor, randomState);
                 if (surface > floor && floor <= requiredFloorY) {
                     return true;
                 }

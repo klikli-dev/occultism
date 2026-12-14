@@ -58,7 +58,7 @@ public class FellTreeBehaviour<E extends SpiritEntity> extends ExtendedBehaviour
             entity.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
             int i = (int) ((float) this.breakingTime / 160.0F * 10.0F);
             if (this.breakingTime % 20 == 0) {
-                entity.playSound(SoundEvents.WOOD_HIT, 1, 1);
+                SoundEvents.WOOD.hitSound().ifPresent(sound -> entity.playSound(sound, 1, 1));
                 entity.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1, 0.5F);
             }
             if (i != this.previousBreakProgress) {
@@ -67,7 +67,7 @@ public class FellTreeBehaviour<E extends SpiritEntity> extends ExtendedBehaviour
                 this.breakProgressPos = treePos;
             }
             if (this.breakingTime == 160) {
-                entity.playSound(SoundEvents.WOOD_BREAK, 1, 1);
+                SoundEvents.WOOD.breakSound().ifPresent(sound -> entity.playSound(sound, 1, 1));
                 List<BlockPos> stump = new ArrayList<>(List.of());
                 this.addAllStump(treePos, entity.level(), stump);
                 this.fellTree(entity, treePos);

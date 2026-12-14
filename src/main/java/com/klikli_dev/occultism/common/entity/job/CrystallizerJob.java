@@ -125,8 +125,8 @@ public class CrystallizerJob extends FilterableProcessingSpiritJob {
 
             if (this.currentRecipe.isPresent()) {
                 //play crystallize sound
-                level.playSound(null, this.entity.blockPosition(), SoundEvents.AMETHYST_CLUSTER_STEP,
-                        SoundSource.NEUTRAL, 1f, 1 + 0.5f * random.nextFloat());
+                SoundEvents.AMETHYST_CLUSTER.stepSound().ifPresent(sound -> level.playSound(null, this.entity.blockPosition(), sound,
+                        SoundSource.NEUTRAL, 1f, 1 + 0.5f * random.nextFloat()));
             } else {
                 //if no recipe is found, drop hand held item as we can't process it
                 this.entity.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -155,9 +155,9 @@ public class CrystallizerJob extends FilterableProcessingSpiritJob {
 
                 //every two seconds, play another crystallize sound
                 if (level.getGameTime() % 40 == 0) {
-                    level.playSound(null, this.entity.blockPosition(), SoundEvents.AMETHYST_CLUSTER_STEP,
+                    SoundEvents.AMETHYST_CLUSTER.stepSound().ifPresent(sound -> level.playSound(null, this.entity.blockPosition(), sound,
                             SoundSource.NEUTRAL, 1f,
-                            1 + 0.5f * random.nextFloat());
+                            1 + 0.5f * random.nextFloat()));
                 }
 
                 if (this.crystallizeTimer >= this.currentRecipe.get().value().getCrystallizeTime() * this.crystallizeTimeMultiplier.get()) {

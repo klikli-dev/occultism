@@ -113,7 +113,7 @@ public class BatFamiliarEntity extends FamiliarEntity {
     }
 
     @Override
-    protected void checkFallDamage(double pY, boolean pOnGround, BlockState pState, BlockPos pPos) {
+    protected void checkFallDamage(boolean pOnGround, BlockState pState, BlockPos pPos) {
     }
 
     @Override
