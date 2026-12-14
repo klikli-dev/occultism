@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.1.2-1.268.1] - 2026-12-14
+### :bug: Bug Fixes
+- [`f8db12a`](https://github.com/klikli-dev/occultism/commit/f8db12a437e0b976e4d2b5e4bf69e62ee5ed42a9) - unbreakable ritual no longer removes max damage component *(PR [#1760](https://github.com/klikli-dev/occultism/pull/1760) by [@klikli-dev](https://github.com/klikli-dev))*
+- [`945e539`](https://github.com/klikli-dev/occultism/commit/945e5393a4ef791ebad5e0febc1ceec8635ef4cf) - prevent crash in debug world when glyph color cycle overflows *(PR [#1759](https://github.com/klikli-dev/occultism/pull/1759) by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.1.2-1.268.0] - 2026-12-07
 ### :sparkles: New Features
 - [`3e50260`](https://github.com/klikli-dev/occultism/commit/3e502604ecd2933c05b4f67a703a42633a6f66fe) - allow elytra to be repaired with the repair armor ritual *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -3055,3 +3061,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.1.2-1.267.0]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.266.3...release/v26.1.2-1.267.0
 [release/v26.1.2-1.267.1]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.267.0...release/v26.1.2-1.267.1
 [release/v26.1.2-1.268.0]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.267.1...release/v26.1.2-1.268.0
+[release/v26.1.2-1.268.1]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.268.0...release/v26.1.2-1.268.1
