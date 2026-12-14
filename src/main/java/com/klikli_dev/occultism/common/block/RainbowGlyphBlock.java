@@ -124,7 +124,10 @@ public class RainbowGlyphBlock extends ChalkGlyphBlock {
                 if (state.getValue(CYCLE)) {
                     level.setBlockAndUpdate(pos, state.setValue(CYCLE, false));
                 } else {
-                    level.setBlockAndUpdate(pos, state.setValue(CYCLE, true));
+                    ColorBlockState color = state.getValue(COLOR);
+                    if (!ColorBlockState.isColored(color))
+                        color = ColorBlockState.firstColor();
+                    level.setBlockAndUpdate(pos, state.setValue(CYCLE, true).setValue(COLOR, color));
                 }
                 return InteractionResult.SUCCESS;
             } else if (stack.is(Items.DYES)) {
