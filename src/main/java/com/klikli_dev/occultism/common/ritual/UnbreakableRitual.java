@@ -84,10 +84,8 @@ public class UnbreakableRitual extends Ritual {
         result.setDamageValue(0);
 
         result.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
-        if (result.has(DataComponents.MAX_DAMAGE))
-            result.remove(DataComponents.MAX_DAMAGE);
-        if (result.has(DataComponents.DAMAGE))
-            result.remove(DataComponents.DAMAGE);
+        // Keep MAX_DAMAGE (and DAMAGE=0 above): vanilla UNBREAKABLE alone blocks damage
+        // and hides the durability bar/tooltip, and other mods rely on max_damage being present.
         if (result.isEnchanted()) {
             EnchantmentHelper.updateEnchantments(result, p_330066_ -> p_330066_.removeIf(p_344368_ -> p_344368_.is(Enchantments.UNBREAKING)));
             EnchantmentHelper.updateEnchantments(result, p_330066_ -> p_330066_.removeIf(p_344368_ -> p_344368_.is(Enchantments.MENDING)));
