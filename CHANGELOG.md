@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-1.272.1] - 2026-12-14
+### :sparkles: New Features
+- [`bedcaeb`](https://github.com/klikli-dev/occultism/commit/bedcaebb13f3e78c399e5cebc3d9940c8b7fe480) - update to Minecraft 26.4 *(PR [#1763](https://github.com/klikli-dev/occultism/pull/1763) by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.3-1.272.1] - 2026-12-14
 ### :bug: Bug Fixes
 - [`810a721`](https://github.com/klikli-dev/occultism/commit/810a72152d6aa5794a29bfc498f16dc00cdc4b57) - prevent crash in debug world when glyph color cycle overflows *(PR [#1759](https://github.com/klikli-dev/occultism/pull/1759) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -3175,3 +3180,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-1.271.1]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.271.0...release/v26.3-1.271.1
 [release/v26.3-1.272.0]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.271.1...release/v26.3-1.272.0
 [release/v26.3-1.272.1]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.272.0...release/v26.3-1.272.1
+[release/v26.4-1.272.1]: https://github.com/klikli-dev/occultism/compare/release/v26.4-0.0.0...release/v26.4-1.272.1
