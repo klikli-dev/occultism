@@ -45,7 +45,7 @@ public class DimensionalMineshaftScreen extends AbstractDimensionalMachineScreen
     }
 
     @Override
-    protected void renderDynamicContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void renderDynamicContents(GuiGraphicsExtractor guiGraphics) {
         int miningTime = this.otherworldMiner.miningTime;
         int progress = this.otherworldMiner.maxMiningTime > 0
                 ? (int) (18 * (1.0F - (float) miningTime / this.otherworldMiner.maxMiningTime))

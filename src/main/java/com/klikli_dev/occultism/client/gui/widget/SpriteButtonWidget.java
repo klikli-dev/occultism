@@ -176,11 +176,11 @@ public class SpriteButtonWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         if (this.backgroundRenderer != null) {
             this.backgroundRenderer.accept(this, guiGraphics);
         } else {
-            this.currentSprite(mouseX, mouseY).extractRenderState(guiGraphics, this.getX(), this.getY(), this.getWidth(),
+            this.currentSprite(guiGraphics.mouseX(), guiGraphics.mouseY()).extractRenderState(guiGraphics, this.getX(), this.getY(), this.getWidth(),
                     this.getHeight());
         }
         this.foregroundRenderer.accept(this, guiGraphics);

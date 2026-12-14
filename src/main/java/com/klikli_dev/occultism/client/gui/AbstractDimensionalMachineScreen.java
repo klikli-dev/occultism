@@ -67,19 +67,18 @@ abstract class AbstractDimensionalMachineScreen<T extends AbstractContainerMenu>
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
-        this.renderDynamicContents(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        super.extractContents(guiGraphics);
+        this.renderDynamicContents(guiGraphics);
     }
 
     @Override
@@ -175,8 +174,7 @@ abstract class AbstractDimensionalMachineScreen<T extends AbstractContainerMenu>
 
     protected abstract String topBarTranslationKey();
 
-    protected abstract void renderDynamicContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY,
-                                                  float partialTicks);
+    protected abstract void renderDynamicContents(GuiGraphicsExtractor guiGraphics);
 
     protected void renderSpriteAtNode(GuiGraphicsExtractor guiGraphics, String nodePath, GuiSprite sprite) {
         this.renderSpriteAtNode(guiGraphics, nodePath, sprite, sprite.width(), sprite.height());

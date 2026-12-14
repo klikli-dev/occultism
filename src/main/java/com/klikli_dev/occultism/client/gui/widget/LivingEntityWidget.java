@@ -51,7 +51,7 @@ public class LivingEntityWidget extends AbstractWidget implements GuiSyncable {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         LivingEntity entity = this.entitySupplier.get();
         if (entity == null) {
             return;
@@ -63,7 +63,7 @@ public class LivingEntityWidget extends AbstractWidget implements GuiSyncable {
         float previewMouseX = centerX - this.previewMouseOffsetX;
         float previewMouseY = centerY - this.previewMouseOffsetY;
         this.extractEntity(guiGraphics, this.getX(), this.getY(), this.getX() + this.getWidth(), this.getY() + this.getHeight(), size,
-                previewMouseX, previewMouseY, partialTick, entity);
+                previewMouseX, previewMouseY, guiGraphics.partialTicks(), entity);
     }
 
     @Override

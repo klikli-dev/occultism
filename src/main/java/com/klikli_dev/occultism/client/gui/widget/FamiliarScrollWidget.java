@@ -36,7 +36,9 @@ public class FamiliarScrollWidget extends AbstractScrollArea {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int entryHeight = 18;
         int entryWidth = 18;
         int padding = 1;
@@ -93,7 +95,7 @@ public class FamiliarScrollWidget extends AbstractScrollArea {
 
         graphics.disableScissor();
 
-        extractScrollbar(graphics, mouseX, mouseY);
+        extractScrollbar(graphics);
     }
 
     @Override
