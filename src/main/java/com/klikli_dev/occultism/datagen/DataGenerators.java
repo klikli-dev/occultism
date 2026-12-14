@@ -95,10 +95,10 @@ public class DataGenerators {
         var langCache = new LanguageProviderCache("en_us");
         var researchCache = new ResearchCache();
 
-        event.addProvider(output -> NeoBookProvider.of(event, langCache, researchCache,
+        event.addProvider(NeoBookProvider.of(event, langCache, researchCache,
                 new OccultismBookProvider()
         ));
-        event.addProvider(output -> NeoResearchProvider.of(event, langCache, researchCache,
+        event.addProvider(NeoResearchProvider.of(event, langCache, researchCache,
                 new OccultismResearch(Occultism.MODID)
         ));
 
