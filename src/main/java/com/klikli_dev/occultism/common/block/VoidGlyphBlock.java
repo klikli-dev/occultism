@@ -139,7 +139,10 @@ public class VoidGlyphBlock extends ChalkGlyphBlock {
 
     public void animateTick(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource rand) {
         if (state.getValue(CYCLE)) {
-            level.setBlockAndUpdate(pos, state.setValue(COLOR, state.getValue(COLOR).nextColorless()));
+            ColorBlockState color = state.getValue(COLOR);
+            if (ColorBlockState.isColorless(color)) {
+                level.setBlockAndUpdate(pos, state.setValue(COLOR, color.nextColorless()));
+            }
         }
     }
 

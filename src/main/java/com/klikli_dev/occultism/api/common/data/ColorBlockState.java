@@ -66,11 +66,11 @@ public enum ColorBlockState implements StringRepresentable {
     }
 
     public ColorBlockState nextColored() {
-        return this.ordinal() == lastColor().ordinal() ? firstColor() : values()[this.ordinal() + 1];
+        return this.ordinal() >= lastColor().ordinal() ? firstColor() : values()[this.ordinal() + 1];
     }
 
     public ColorBlockState nextColorless() {
-        return this.ordinal() == lastColorless().ordinal() ? firstColorless() : values()[this.ordinal() + 1];
+        return this.ordinal() >= lastColorless().ordinal() ? firstColorless() : values()[this.ordinal() + 1];
     }
 
     public static ColorBlockState fromDye(ItemStack dyeStack) {
