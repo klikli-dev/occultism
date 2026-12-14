@@ -52,7 +52,7 @@ public abstract class ResizableFamiliarEntity extends FamiliarEntity {
     }
 
     public void setSize(byte size) {
-        int i = Mth.clamp(size, 0, MAX_SIZE);
+        int i = Math.clamp(size, 0, MAX_SIZE);
         this.entityData.set(SIZE, (byte) i);
         this.getAttribute(Attributes.SCALE).removeModifier(FAMILIAR_SCALE);
         this.getAttribute(Attributes.SCALE).addTransientModifier(
