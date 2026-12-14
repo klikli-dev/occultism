@@ -32,8 +32,6 @@ import com.klikli_dev.occultism.common.entity.spirit.*;
 import com.klikli_dev.occultism.common.entity.spirit.demonicpartner.husband.DemonicHusband;
 import com.klikli_dev.occultism.common.entity.spirit.demonicpartner.wife.DemonicWife;
 import com.klikli_dev.occultism.common.entity.spirit.wonderingtrader.WonderingTraderEntity;
-import com.klikli_dev.occultism.common.misc.FireballDispenseBehavior;
-import com.klikli_dev.occultism.common.misc.NaturePasteDispenseBehavior;
 import com.klikli_dev.occultism.config.OccultismClientConfig;
 import com.klikli_dev.occultism.config.OccultismCommonConfig;
 import com.klikli_dev.occultism.config.OccultismServerConfig;
@@ -48,9 +46,6 @@ import com.klikli_dev.occultism.integration.modonomicon.OccultismModonomiconPage
 import com.klikli_dev.occultism.network.Networking;
 import com.klikli_dev.occultism.registry.*;
 import com.mojang.logging.LogUtils;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -83,10 +78,7 @@ public class Occultism {
 
     public Occultism(IEventBus modEventBus, ModContainer modContainer) {
         INSTANCE = this;
-        Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE,
-                Identifier.fromNamespaceAndPath(MODID, "fireball"), FireballDispenseBehavior.MAP_CODEC);
-        Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE,
-                Identifier.fromNamespaceAndPath(MODID, "nature_paste"), NaturePasteDispenseBehavior.MAP_CODEC);
+        OccultismDispenseBehaviors.TYPES.register(modEventBus);
         modContainer.registerConfig(Type.SYNCED, SERVER_CONFIG.spec);
         modContainer.registerConfig(Type.CLIENT, CLIENT_CONFIG.spec);
         modContainer.registerConfig(Type.STARTUP, STARTUP_CONFIG.spec);
