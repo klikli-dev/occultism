@@ -27,10 +27,9 @@ import com.klikli_dev.occultism.api.common.data.OtherworldBlockTier;
 import com.klikli_dev.occultism.common.block.otherworld.IOtherworldBlock;
 import com.klikli_dev.occultism.registry.OccultismEffects;
 import com.klikli_dev.occultism.integration.curios.CuriosUtil;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -72,7 +71,7 @@ public class ThirdEyeEffectRenderer implements GuiLayer {
     }
 
     @Override
-    public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphicsExtractor guiGraphics) {
         var minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.gui.hud.isHidden()) {
             return;
@@ -84,7 +83,7 @@ public class ThirdEyeEffectRenderer implements GuiLayer {
     }
 
     public void renderOverlay(GuiGraphicsExtractor guiGraphics) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, THIRD_EYE_TEXTURE, 0, 0, 0.0f, 0.0f,
+        guiGraphics.blit(GuiPipeline.TEXTURED, THIRD_EYE_TEXTURE, 0, 0, 0.0f, 0.0f,
                 guiGraphics.guiWidth(), guiGraphics.guiHeight(), 256, 256);
     }
 

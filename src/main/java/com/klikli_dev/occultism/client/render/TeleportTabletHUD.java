@@ -1,7 +1,6 @@
 package com.klikli_dev.occultism.client.render;
 
 import com.klikli_dev.occultism.registry.OccultismItems;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.component.DataComponents;
@@ -20,7 +19,7 @@ public class TeleportTabletHUD  implements GuiLayer {
     }
 
     @Override
-    public void render(@NotNull GuiGraphicsExtractor pGuiGraphics, @NotNull DeltaTracker pDeltaTracker) {
+    public void render(@NotNull GuiGraphicsExtractor pGuiGraphics) {
         var mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null)

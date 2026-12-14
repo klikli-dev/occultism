@@ -27,7 +27,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
+import com.klikli_dev.occultism.common.misc.DataMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -65,11 +65,11 @@ public abstract class RitualSatchelItem extends Item {
         int selectedSlot = player.getInventory().getSelectedSlot();
 
         player.openMenu(
-                new SimpleMenuProvider((id, playerInventory, unused) -> {
+                new DataMenuProvider((id, playerInventory, unused) -> {
                     return this.containerFactory().apply(id, playerInventory, this.getInventory(player, stack), selectedSlot);
-                }, stack.getHoverName()), buffer -> {
+                }, stack.getHoverName(), buffer -> {
                     buffer.writeVarInt(selectedSlot);
-                });
+                }));
     }
 
     public Container getInventory(ServerPlayer player, ItemStack stack) {

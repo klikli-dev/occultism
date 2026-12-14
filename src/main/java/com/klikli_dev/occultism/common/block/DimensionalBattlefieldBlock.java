@@ -97,7 +97,7 @@ public class DimensionalBattlefieldBlock extends Block implements EntityBlock {
     protected InteractionResult useItemOn(ItemStack pStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult) {
         if (!pLevel.isClientSide())
             if (pLevel.getBlockEntity(pPos) instanceof MenuProvider menu && pPlayer instanceof ServerPlayer serverPlayer)
-                serverPlayer.openMenu(menu, pPos);
+                serverPlayer.openMenu(menu);
         return InteractionResult.SUCCESS;
     }
 

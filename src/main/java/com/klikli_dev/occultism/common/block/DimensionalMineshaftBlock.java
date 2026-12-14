@@ -98,7 +98,7 @@ public class DimensionalMineshaftBlock extends Block implements EntityBlock {
         if (!pLevel.isClientSide()) {
             BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
             if (blockEntity instanceof MenuProvider menu && pPlayer instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(menu, pPos);
+                serverPlayer.openMenu(menu);
             }
         }
         return InteractionResult.SUCCESS;

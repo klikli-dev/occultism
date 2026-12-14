@@ -39,7 +39,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
+import com.klikli_dev.occultism.common.misc.DataMenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -74,12 +74,12 @@ public class TeleportTabletItem extends Item {
                 int selectedSlot = hand == InteractionHand.MAIN_HAND ? player.getInventory().getSelectedSlot() : -1;
 
                 serverPlayer.openMenu(
-                        new SimpleMenuProvider((id, playerInventory, unused) -> {
+                        new DataMenuProvider((id, playerInventory, unused) -> {
                             return new TeleportTabletContainer(id, playerInventory,
                                     this.getInventory(serverPlayer, stack), selectedSlot);
-                        }, stack.getHoverName()), buffer -> {
+                        }, stack.getHoverName(), buffer -> {
                             buffer.writeVarInt(selectedSlot);
-                        });
+                        }));
             } else { //Teleport logic
                 ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
                 if (contents == null || contents.getSlots() == 0)
