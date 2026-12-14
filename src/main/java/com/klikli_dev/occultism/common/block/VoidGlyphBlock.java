@@ -124,7 +124,10 @@ public class VoidGlyphBlock extends ChalkGlyphBlock {
                 if (state.getValue(CYCLE)) {
                     level.setBlockAndUpdate(pos, state.setValue(CYCLE, false));
                 } else {
-                    level.setBlockAndUpdate(pos, state.setValue(CYCLE, true));
+                    ColorBlockState color = state.getValue(COLOR);
+                    if (!ColorBlockState.isColorless(color))
+                        color = ColorBlockState.firstColorless();
+                    level.setBlockAndUpdate(pos, state.setValue(CYCLE, true).setValue(COLOR, color));
                 }
                 return InteractionResult.SUCCESS;
             } else if (stack.is(Items.DYES)) {
@@ -139,7 +142,10 @@ public class VoidGlyphBlock extends ChalkGlyphBlock {
 
     public void animateTick(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource rand) {
         if (state.getValue(CYCLE)) {
-            level.setBlockAndUpdate(pos, state.setValue(COLOR, state.getValue(COLOR).nextColorless()));
+            ColorBlockState color = state.getValue(COLOR);
+            if (ColorBlockState.isColorless(color)) {
+                level.setBlockAndUpdate(pos, state.setValue(COLOR, color.nextColorless()));
+            }
         }
     }
 
