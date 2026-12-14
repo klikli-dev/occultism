@@ -226,7 +226,7 @@ public class NaturePasteItem extends DamageInCraftingItem {
         Player player = context.getPlayer();
         ItemStack item = player.getItemInHand(context.getHand());
 
-        if (blockState.is(Tags.Blocks.ORES) && !blockState.is(OccultismTags.Blocks.BLOCKED_PASTE)
+        if (blockState.is(Tags.BlockItems.ORES.block()) && !blockState.is(OccultismTags.Blocks.BLOCKED_PASTE)
                 && player.getItemInHand(InteractionHand.OFF_HAND).getItem() == OccultismItems.GRAY_PASTE.asItem()) {
             level.destroyBlock(blockpos, true);
             level.setBlock(blockpos, blockState, 4);

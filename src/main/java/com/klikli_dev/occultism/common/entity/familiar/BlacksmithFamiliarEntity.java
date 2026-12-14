@@ -49,7 +49,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.Tags.Items;
 import org.jspecify.annotations.NonNull;
 
@@ -105,7 +107,7 @@ public class BlacksmithFamiliarEntity extends FamiliarEntity {
     protected InteractionResult mobInteract(Player playerIn, InteractionHand hand) {
         ItemStack stack = playerIn.getItemInHand(hand);
         if (playerIn == this.getFamiliarOwner() && this.ironCount < getMaxIron()
-                && (stack.is(Items.INGOTS_IRON) || stack.is(Items.STORAGE_BLOCKS_IRON))) {
+                && (stack.is(Items.INGOTS_IRON) || stack.is(Tags.BlockItems.STORAGE_BLOCKS_IRON.item()))) {
             if (!this.level().isClientSide()) {
                 stack.shrink(1);
                 this.changeIronCount(stack.is(Items.INGOTS_IRON) ? 1 : 9);

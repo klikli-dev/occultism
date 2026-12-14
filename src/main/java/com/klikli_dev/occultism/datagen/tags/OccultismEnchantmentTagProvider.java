@@ -11,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class OccultismEnchantmentTagProvider extends EnchantmentTagsProvider {
     public OccultismEnchantmentTagProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
-        super(output, lookupProvider, Occultism.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

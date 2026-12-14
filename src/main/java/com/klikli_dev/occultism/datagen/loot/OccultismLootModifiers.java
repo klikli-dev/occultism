@@ -28,7 +28,7 @@ import java.util.concurrent.CompletableFuture;
 public class OccultismLootModifiers extends GlobalLootModifierProvider {
 
     public OccultismLootModifiers(PackOutput output, CompletableFuture<Provider> registries) {
-        super(output, registries, Occultism.MODID);
+        super(output, registries);
     }
 
     private EntityEquipmentPredicate mainHand(Builder itemPredicate) {

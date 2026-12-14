@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class OccultismEntityTypeTagProvider extends EntityTypeTagsProvider {
     public OccultismEntityTypeTagProvider(PackOutput p_256095_, CompletableFuture<Provider> p_256572_) {
-        super(p_256095_, p_256572_, Occultism.MODID);
+        super(p_256095_, p_256572_);
     }
 
     @Override
