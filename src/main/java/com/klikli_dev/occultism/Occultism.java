@@ -32,8 +32,8 @@ import com.klikli_dev.occultism.common.entity.spirit.*;
 import com.klikli_dev.occultism.common.entity.spirit.demonicpartner.husband.DemonicHusband;
 import com.klikli_dev.occultism.common.entity.spirit.demonicpartner.wife.DemonicWife;
 import com.klikli_dev.occultism.common.entity.spirit.wonderingtrader.WonderingTraderEntity;
-import com.klikli_dev.occultism.common.item.tool.NaturePasteItem;
 import com.klikli_dev.occultism.common.misc.FireballDispenseBehavior;
+import com.klikli_dev.occultism.common.misc.NaturePasteDispenseBehavior;
 import com.klikli_dev.occultism.config.OccultismClientConfig;
 import com.klikli_dev.occultism.config.OccultismCommonConfig;
 import com.klikli_dev.occultism.config.OccultismServerConfig;
@@ -47,14 +47,9 @@ import com.klikli_dev.occultism.integration.modonomicon.OccultismModonomiconPage
 import com.klikli_dev.occultism.network.Networking;
 import com.klikli_dev.occultism.registry.*;
 import com.mojang.logging.LogUtils;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -68,7 +63,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 
@@ -88,6 +82,10 @@ public class Occultism {
 
     public Occultism(IEventBus modEventBus, ModContainer modContainer) {
         INSTANCE = this;
+        Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE,
+                Identifier.fromNamespaceAndPath(MODID, "fireball"), FireballDispenseBehavior.MAP_CODEC);
+        Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE,
+                Identifier.fromNamespaceAndPath(MODID, "nature_paste"), NaturePasteDispenseBehavior.MAP_CODEC);
         modContainer.registerConfig(Type.SYNCED, SERVER_CONFIG.spec);
         modContainer.registerConfig(Type.CLIENT, CLIENT_CONFIG.spec);
         modContainer.registerConfig(Type.STARTUP, STARTUP_CONFIG.spec);
@@ -152,39 +150,6 @@ public class Occultism {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         OccultismModonomiconPageTypeRegistry.bootstrap();
-
-        event.enqueueWork(() -> {
-            DispenserBlock.registerBehavior(
-                    OccultismItems.OTHERPLANKS_BOAT.get(),
-                    new BoatDispenseItemBehavior(OccultismEntities.OTHERPLANKS_BOAT.get())
-            );
-            DispenserBlock.registerBehavior(
-                    OccultismItems.OTHERPLANKS_BOAT_CHEST.get(),
-                    new BoatDispenseItemBehavior(OccultismEntities.OTHERPLANKS_BOAT_CHEST.get())
-            );
-            DispenserBlock.registerBehavior(OccultismItems.NATURE_PASTE, new OptionalDispenseItemBehavior() {
-                @Override
-                protected @NonNull ItemStack execute(@NonNull BlockSource source, @NonNull ItemStack dispensed) {
-                    this.setSuccess(true);
-                    ServerLevel level = source.level();
-                    BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-                    if (!NaturePasteItem.growCustom(dispensed, level, target)
-                            && !NaturePasteItem.applyBonemeal(dispensed, level, target, null)
-                            && !NaturePasteItem.growWaterPlant(dispensed, level, target, null)) {
-                        this.setSuccess(false);
-                    } else if (!level.isClientSide()) {
-                        dispensed.hurtAndBreak(1, level, (LivingEntity) null, (item) -> {});
-                        level.levelEvent(1505, target, 15);
-                    }
-
-                    return dispensed;
-                }
-            });
-            DispenserBlock.registerBehavior(
-                    OccultismItems.FLAMING_PASTE.get(),
-                    new FireballDispenseBehavior(OccultismItems.FLAMING_PASTE.get())
-            );
-        });
 
         //Register entity attributes on single thread
 
