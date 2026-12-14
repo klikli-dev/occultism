@@ -30,7 +30,7 @@ import com.klikli_dev.occultism.network.messages.MessageSyncFamiliarSettings;
 import com.klikli_dev.occultism.registry.OccultismDataStorage;
 import com.klikli_dev.occultism.registry.OccultismEntities;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderGetter.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;

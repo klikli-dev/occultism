@@ -10,7 +10,7 @@ import com.klikli_dev.occultism.util.ItemNBTUtil;
 import com.klikli_dev.occultism.util.TextUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -230,7 +230,7 @@ public interface FamiliarCurio {
             return this.familiars;
         }
 
-        private void addFamiliar(Level level, IFamiliar familiar, HolderLookup.Provider provider) {
+        private void addFamiliar(Level level, IFamiliar familiar, HolderGetter.Provider provider) {
             this.getFamiliars(level);
             this.familiars.add(familiar);
             var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
@@ -244,7 +244,7 @@ public interface FamiliarCurio {
             );
         }
 
-        private void clearFamiliar(Level level, IFamiliar familiar, HolderLookup.Provider provider) {
+        private void clearFamiliar(Level level, IFamiliar familiar, HolderGetter.Provider provider) {
             this.getFamiliars(level);
             int index = this.familiars.indexOf(familiar);
             if (index < 0)
@@ -260,7 +260,7 @@ public interface FamiliarCurio {
             );
         }
 
-        public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+        public CompoundTag serializeNBT(HolderGetter.Provider provider) {
             CompoundTag compound = new CompoundTag();
             ListTag list = new ListTag();
 
@@ -280,7 +280,7 @@ public interface FamiliarCurio {
             return compound;
         }
 
-        public void deserializeNBT(HolderLookup.Provider provider, CompoundTag compound) {
+        public void deserializeNBT(HolderGetter.Provider provider, CompoundTag compound) {
             this.cachedNbt.clear();
             this.familiars.clear();
             ListTag list = compound.getListOrEmpty("familiars");

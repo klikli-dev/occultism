@@ -47,7 +47,7 @@ public abstract class SpiritJobRecipes extends RecipeProvider {
         return Ingredient.of(registries.lookup(Registries.ITEM).getOrThrow(tag));
     }
 
-    // Helper method to create has() criterion for tags (requires HolderLookup.Provider)
+    // Helper method to create has() criterion for tags (requires HolderGetter.Provider)
     protected static Criterion<TriggerInstance> hasTag(TagKey<Item> tag, RecipeOutput registries) {
         HolderGetter<Item> items = registries.lookup(Registries.ITEM);
         return TriggerInstance.hasItems(Builder.item().of(items, tag).build());

@@ -38,7 +38,7 @@ public class WeightedTagRecipeResult extends WeightedRecipeResult {
     ).apply(builder, WeightedTagRecipeResult::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, WeightedTagRecipeResult> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.fromCodec(TagKey.codec(Registries.ITEM)),
+            ByteBufCodecs.fromCodec(TagKey.codec(Registries.ITEM), NbtAccounter::unlimitedHeap),
             t -> t.tag,
             ByteBufCodecs.INT,
             t -> t.count,

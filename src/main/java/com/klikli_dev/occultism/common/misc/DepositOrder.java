@@ -22,7 +22,7 @@
 
 package com.klikli_dev.occultism.common.misc;
 
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderGetter.Provider;
 import net.minecraft.nbt.CompoundTag;
 
 public class DepositOrder {
