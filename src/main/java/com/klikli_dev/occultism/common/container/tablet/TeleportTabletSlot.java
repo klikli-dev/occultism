@@ -29,7 +29,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class TeleportTabletSlot extends Slot {
     public TeleportTabletSlot(Container inventoryIn, int index, int xPosition, int yPosition) {
-        super(inventoryIn, index, xPosition, yPosition);
+        super(inventoryIn, index, xPosition, yPosition, Slot.Section.CONTAINER);
     }
 
     @Override

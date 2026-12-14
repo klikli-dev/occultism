@@ -99,19 +99,19 @@ public class SpiritContainer extends AbstractContainerMenu {
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 9; j++)
                 this.addSlot(new Slot(player.getInventory(), j + i * 9 + 9, playerInventoryLeft + j * 18,
-                        playerInventoryTop + i * 18));
+                        playerInventoryTop + i * 18, Slot.Section.INVENTORY));
     }
 
     protected void setupPlayerHotbar(Player player) {
         int hotbarTop = 155 + this.inventoryOffsetY();
         int hotbarLeft = 11;
         for (int i = 0; i < 9; i++)
-            this.addSlot(new Slot(player.getInventory(), i, hotbarLeft + i * 18, hotbarTop));
+            this.addSlot(new Slot(player.getInventory(), i, hotbarLeft + i * 18, hotbarTop, Slot.Section.HOTBAR));
     }
 
     protected void setupEntityInventory() {
         int inventorySlotTop = TOP_BAR_HEIGHT + ((MAIN_TOP + MAIN_HEIGHT - TOP_BAR_HEIGHT) - INVENTORY_SLOT_SIZE) / 2;
-        this.addSlot(new ResourceHandlerSlot(this.inventory, this.inventory::set, 0, 153, inventorySlotTop) {
+        this.addSlot(new ResourceHandlerSlot(this.inventory, this.inventory::set, 0, 153, inventorySlotTop, Slot.Section.CONTAINER) {
 
             @Override
             public boolean isActive() {

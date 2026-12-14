@@ -163,14 +163,14 @@ public abstract class AbstractSatchelContainer extends AbstractContainerMenu {
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 9; j++)
                 this.addSlot(new Slot(this.playerInventory, j + i * 9 + hotbarSlots, playerInventoryLeft + j * 18,
-                        playerInventoryTop + i * 18));
+                        playerInventoryTop + i * 18, Slot.Section.INVENTORY));
     }
 
     protected void setupPlayerHotbar() {
         int hotbarTop = 232;
         int hotbarLeft = 44;
         for (int i = 0; i < 9; i++) {
-            this.addSlot(new Slot(this.playerInventory, i, hotbarLeft + i * 18, hotbarTop));
+            this.addSlot(new Slot(this.playerInventory, i, hotbarLeft + i * 18, hotbarTop, Slot.Section.HOTBAR));
         }
     }
 

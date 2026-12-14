@@ -207,7 +207,7 @@ public abstract class StorageControllerContainerBase extends AbstractContainerMe
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 3; ++col) {
                 this.addSlot(
-                        new Slot(this.matrix, index++, layout.craftingGridX(col), layout.craftingGridY(row)));
+                        new Slot(this.matrix, index++, layout.craftingGridX(col), layout.craftingGridY(row), Slot.Section.INPUT));
             }
         }
     }
@@ -221,7 +221,7 @@ public abstract class StorageControllerContainerBase extends AbstractContainerMe
 
     protected void setupOrderInventorySlot() {
         StorageMenuLayout layout = this.menuLayout();
-        this.addSlot(new Slot(this.orderInventory, 0, layout.orderSlotX() + 1, layout.orderSlotY() + 1));
+        this.addSlot(new Slot(this.orderInventory, 0, layout.orderSlotX() + 1, layout.orderSlotY() + 1, Slot.Section.INPUT));
     }
 
     protected void setupStorageControllerSlots() {
@@ -233,11 +233,11 @@ public abstract class StorageControllerContainerBase extends AbstractContainerMe
     }
 
     protected Slot createPlayerInventorySlot(int slotIndex, int x, int y) {
-        return new Slot(this.playerInventory, slotIndex, x, y);
+        return new Slot(this.playerInventory, slotIndex, x, y, Slot.Section.INVENTORY);
     }
 
     protected Slot createHotbarSlot(int slotIndex, int x, int y) {
-        return new Slot(this.playerInventory, slotIndex, x, y);
+        return new Slot(this.playerInventory, slotIndex, x, y, Slot.Section.HOTBAR);
     }
 
     protected StorageMenuVariant menuVariant() {
