@@ -37,13 +37,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent.Post;
 
 import java.util.HashSet;
 import java.util.Set;
 
-public class ThirdEyeEffectRenderer implements GuiLayer {
+public class ThirdEyeEffectRenderer implements HudLayer {
 
     public static final int MAX_THIRD_EYE_DISTANCE = 10;
     /**

@@ -12,10 +12,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import org.jetbrains.annotations.NotNull;
 
-public class GoldenSacrificialBowlHUD implements GuiLayer {
+public class GoldenSacrificialBowlHUD implements HudLayer {
     private static final GoldenSacrificialBowlHUD instance = new GoldenSacrificialBowlHUD();
 
     public static GoldenSacrificialBowlHUD get() {

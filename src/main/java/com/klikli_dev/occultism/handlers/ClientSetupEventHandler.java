@@ -86,7 +86,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.HashMap;
@@ -304,9 +304,9 @@ public class ClientSetupEventHandler {
     }
 
     @SubscribeEvent
-    public static void onRegisterGuiOverlays(RegisterGuiLayersEvent event) {
+    public static void onRegisterHudLayers(RegisterHudLayersEvent event) {
         event.registerAboveAll(Identifier.fromNamespaceAndPath(Occultism.MODID, "third_eye"), Occultism.THIRD_EYE_EFFECT_RENDERER);
-        event.registerAbove(VanillaGuiLayers.HOTBAR, Identifier.fromNamespaceAndPath("occultism", "golden_sacrificial_bow_hud"), GoldenSacrificialBowlHUD.get());
-        event.registerAbove(VanillaGuiLayers.HOTBAR, Identifier.fromNamespaceAndPath("occultism", "teleport_tablet_hud"), TeleportTabletHUD.get());
+        event.registerAbove(VanillaHudLayers.HOTBAR, Identifier.fromNamespaceAndPath("occultism", "golden_sacrificial_bow_hud"), GoldenSacrificialBowlHUD.get());
+        event.registerAbove(VanillaHudLayers.HOTBAR, Identifier.fromNamespaceAndPath("occultism", "teleport_tablet_hud"), TeleportTabletHUD.get());
     }
 }

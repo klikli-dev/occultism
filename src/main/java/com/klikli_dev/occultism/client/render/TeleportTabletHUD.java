@@ -8,10 +8,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import org.jetbrains.annotations.NotNull;
 
-public class TeleportTabletHUD  implements GuiLayer {
+public class TeleportTabletHUD  implements HudLayer {
     private static final TeleportTabletHUD instance = new TeleportTabletHUD();
 
     public static TeleportTabletHUD get() {
