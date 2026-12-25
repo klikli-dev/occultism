@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.3-1.272.2] - 2026-12-25
+### :bug: Bug Fixes
+- [`8d921bd`](https://github.com/klikli-dev/occultism/commit/8d921bdbcd752b6dca5da9d49740cf1e4d2b6cbd) - lumberjack sapling loss, tree soils, and single-trunk replanting *(PR [#1764](https://github.com/klikli-dev/occultism/pull/1764) by [@Baughn](https://github.com/Baughn))*
+
+### :white_check_mark: Tests
+- [`a87db7a`](https://github.com/klikli-dev/occultism/commit/a87db7af3b62ab1af27c4f99b964f9dea7de85b3) - assert lumberjacks consume exactly one sapling per planted stump *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.3-1.272.1] - 2026-12-14
 ### :bug: Bug Fixes
 - [`810a721`](https://github.com/klikli-dev/occultism/commit/810a72152d6aa5794a29bfc498f16dc00cdc4b57) - prevent crash in debug world when glyph color cycle overflows *(PR [#1759](https://github.com/klikli-dev/occultism/pull/1759) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -3175,3 +3183,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-1.271.1]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.271.0...release/v26.3-1.271.1
 [release/v26.3-1.272.0]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.271.1...release/v26.3-1.272.0
 [release/v26.3-1.272.1]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.272.0...release/v26.3-1.272.1
+[release/v26.3-1.272.2]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.272.1...release/v26.3-1.272.2
