@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.1.2-1.268.2] - 2026-12-25
+### :bug: Bug Fixes
+- [`0bfc250`](https://github.com/klikli-dev/occultism/commit/0bfc25051270803461a7066e66da0d889b45684d) - lumberjack sapling loss, tree soils, and single-trunk replanting *(PR [#1764](https://github.com/klikli-dev/occultism/pull/1764) by [@Baughn](https://github.com/Baughn))*
+
+### :white_check_mark: Tests
+- [`b043294`](https://github.com/klikli-dev/occultism/commit/b04329449527590c57c58dc3d08339ae4ef0257f) - assert lumberjacks consume exactly one sapling per planted stump *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.1.2-1.268.1] - 2026-12-14
 ### :bug: Bug Fixes
 - [`f8db12a`](https://github.com/klikli-dev/occultism/commit/f8db12a437e0b976e4d2b5e4bf69e62ee5ed42a9) - unbreakable ritual no longer removes max damage component *(PR [#1760](https://github.com/klikli-dev/occultism/pull/1760) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -3062,3 +3070,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.1.2-1.267.1]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.267.0...release/v26.1.2-1.267.1
 [release/v26.1.2-1.268.0]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.267.1...release/v26.1.2-1.268.0
 [release/v26.1.2-1.268.1]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.268.0...release/v26.1.2-1.268.1
+[release/v26.1.2-1.268.2]: https://github.com/klikli-dev/occultism/compare/release/v26.1.2-1.268.1...release/v26.1.2-1.268.2
