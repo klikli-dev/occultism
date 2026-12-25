@@ -12,7 +12,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Plane;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.entity.ai.behavior.BlockPosTracker;
@@ -168,8 +167,8 @@ public class FellTreeBehaviour<E extends SpiritEntity> extends ExtendedBehaviour
                 if (visited.add(posR)
                         && level.hasChunkAt(posR)
                         && isWithinFellArea(pos, posR)
-                        && level.getBlockState(posR).is(BlockTags.LOGS)
-                        && level.getBlockState(posR.below()).is(BlockTags.DIRT)) {
+                        && NearestTreeSensor.isLog(level, posR)
+                        && NearestTreeSensor.isTreeSoil(level, posR.below())) {
                     list.add(posR);
                     toVisit.add(posR);
                 }

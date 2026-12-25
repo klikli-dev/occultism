@@ -1,13 +1,13 @@
 package com.klikli_dev.occultism.common.entity.ai.behaviour;
 
 import com.klikli_dev.occultism.common.entity.ai.BrainUtil;
+import com.klikli_dev.occultism.common.entity.ai.sensor.NearestTreeSensor;
 import com.klikli_dev.occultism.common.entity.spirit.SpiritEntity;
 import com.klikli_dev.occultism.registry.OccultismMemoryTypes;
 import com.klikli_dev.occultism.util.ItemTransferUtil;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.ai.behavior.BlockPosTracker;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -43,7 +43,7 @@ public class ReplantSaplingBehaviour<E extends SpiritEntity> extends ExtendedBeh
         if (entity.level().isEmptyBlock(lastFelledTree)) {
             BrainUtil.setMemory(entity, MemoryModuleType.LOOK_TARGET, new BlockPosTracker(lastFelledTree));
 
-            if (entity.level().getBlockState(lastFelledTree.below()).is(BlockTags.DIRT)) {
+            if (NearestTreeSensor.isTreeSoil(entity.level(), lastFelledTree.below())) {
                 var handler = entity.inventory;
                 int slot = ItemTransferUtil.getFirstMatchingSlot(handler, ItemTags.SAPLINGS);
                 if (slot != -1) {

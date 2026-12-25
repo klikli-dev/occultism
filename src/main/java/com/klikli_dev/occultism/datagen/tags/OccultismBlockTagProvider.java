@@ -394,7 +394,7 @@ public class OccultismBlockTagProvider extends BlockTagsProvider {
                 .add(this.key(OccultismBlocks.STORAGE_STABILIZER_TIER3_DARK.get()))
                 .add(this.key(OccultismBlocks.STORAGE_STABILIZER_TIER4_DARK.get()))
                 .add(this.key(OccultismBlocks.STORAGE_STABILIZER_TIER5_DARK.get()));
-        this.tag(OccultismTags.Blocks.TREE_SOIL).addTag(BlockTags.DIRT);
+        this.tag(OccultismTags.Blocks.TREE_SOIL).addTag(BlockTags.SUBSTRATE_OVERWORLD);
         this.tag(OccultismTags.Blocks.WORLDGEN_BLACKLIST).add(this.key(Blocks.END_PORTAL), this.key(Blocks.END_PORTAL_FRAME));
         this.tag(OccultismTags.Blocks.OTHERWORLD_LOGS)
                 .add(this.key(OccultismBlocks.OTHERWORLD_LOG.get()))
