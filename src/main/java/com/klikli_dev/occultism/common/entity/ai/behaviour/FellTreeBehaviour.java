@@ -157,6 +157,9 @@ public class FellTreeBehaviour<E extends SpiritEntity> extends ExtendedBehaviour
         Deque<BlockPos> toVisit = new ArrayDeque<>();
         Set<BlockPos> visited = new HashSet<>();
         toVisit.add(pos);
+        //the trunk we chopped is a stump too, otherwise trees with a single trunk are never replanted
+        visited.add(pos);
+        list.add(pos);
 
         int maxFelledBlocks = Occultism.SERVER_CONFIG.lumberjack.maxFelledBlocks.getAsInt();
 
