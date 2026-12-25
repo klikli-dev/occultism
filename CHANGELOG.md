@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-1.272.2] - 2026-12-25
+### :bug: Bug Fixes
+- [`9c4840c`](https://github.com/klikli-dev/occultism/commit/9c4840c6ac9643a01f9c5c5d86eb1f3e060974b8) - lumberjack sapling loss, tree soils, and single-trunk replanting *(PR [#1764](https://github.com/klikli-dev/occultism/pull/1764) by [@Baughn](https://github.com/Baughn))*
+
+### :white_check_mark: Tests
+- [`8687147`](https://github.com/klikli-dev/occultism/commit/86871473bb60cdb8f4e7d8d23800d51e3fedf5f3) - assert lumberjacks consume exactly one sapling per planted stump *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.4-1.272.1] - 2026-12-14
 ### :sparkles: New Features
 - [`bedcaeb`](https://github.com/klikli-dev/occultism/commit/bedcaebb13f3e78c399e5cebc3d9940c8b7fe480) - update to Minecraft 26.4 *(PR [#1763](https://github.com/klikli-dev/occultism/pull/1763) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -3181,3 +3189,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-1.272.0]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.271.1...release/v26.3-1.272.0
 [release/v26.3-1.272.1]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.272.0...release/v26.3-1.272.1
 [release/v26.4-1.272.1]: https://github.com/klikli-dev/occultism/compare/release/v26.4-0.0.0...release/v26.4-1.272.1
+[release/v26.4-1.272.2]: https://github.com/klikli-dev/occultism/compare/release/v26.4-1.272.1...release/v26.4-1.272.2
