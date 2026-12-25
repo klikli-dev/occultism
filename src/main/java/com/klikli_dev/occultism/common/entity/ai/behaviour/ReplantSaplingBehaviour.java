@@ -1,22 +1,19 @@
 package com.klikli_dev.occultism.common.entity.ai.behaviour;
 
 import com.klikli_dev.occultism.common.entity.ai.BrainUtil;
+import com.klikli_dev.occultism.common.entity.ai.sensor.NearestTreeSensor;
 import com.klikli_dev.occultism.common.entity.spirit.SpiritEntity;
 import com.klikli_dev.occultism.registry.OccultismMemoryTypes;
 import com.klikli_dev.occultism.util.ItemTransferUtil;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.ai.behavior.BlockPosTracker;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.List;
 
@@ -46,18 +43,13 @@ public class ReplantSaplingBehaviour<E extends SpiritEntity> extends ExtendedBeh
         if (entity.level().isEmptyBlock(lastFelledTree)) {
             BrainUtil.setMemory(entity, MemoryModuleType.LOOK_TARGET, new BlockPosTracker(lastFelledTree));
 
-            if (entity.level().getBlockState(lastFelledTree.below()).is(BlockTags.DIRT)) {
+            if (NearestTreeSensor.isTreeSoil(entity.level(), lastFelledTree.below())) {
                 var handler = entity.inventory;
                 int slot = ItemTransferUtil.getFirstMatchingSlot(handler, ItemTags.SAPLINGS);
                 if (slot != -1) {
-                    ItemStack sapling = handler.getResource(slot).toStack();
-                    if (sapling.getItem() instanceof BlockItem saplingBlockItem) {
+                    if (handler.getResource(slot).getItem() instanceof BlockItem saplingBlockItem) {
                         entity.level().setBlockAndUpdate(lastFelledTree, saplingBlockItem.getBlock().defaultBlockState());
-                        sapling.shrink(1);
-                        try (var tx = Transaction.openRoot()) {
-                            handler.set(slot, ItemResource.of(sapling), sapling.getCount());
-                            tx.commit();
-                        }
+                        ItemTransferUtil.extractItem(handler, slot, 1, false);
                     }
                 }
             }
