@@ -136,6 +136,10 @@ public class GameTestRegistry {
 
     public static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CAVE_WATER_CHECK_CACHE_EVICTION =
             TEST_FUNCTIONS.register("cave_water_check_cache_eviction", () -> CaveWaterCheckCacheGameTests::evictedRootsAreRecomputedWithoutChangingTheResult);
+    public static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> LUMBERJACK_REPLANTS_SINGLE_TRUNK =
+            TEST_FUNCTIONS.register("lumberjack_replants_single_trunk", () -> LumberjackGameTests::replantsSingleTrunk);
+    public static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> LUMBERJACK_REPLANTS_TWO_BY_TWO_TRUNK =
+            TEST_FUNCTIONS.register("lumberjack_replants_two_by_two_trunk", () -> LumberjackGameTests::replantsTwoByTwoTrunk);
 
     public static void onRegisterGameTests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(Identifier.fromNamespaceAndPath(Occultism.MODID, "map_item_resource_handler"));
@@ -190,6 +194,10 @@ public class GameTestRegistry {
         registerTest(event, CAVE_WATER_CHECK_CACHE_CONCURRENT, caveWaterCheckCacheEnvironment, structure, 40, 0);
         registerTest(event, CAVE_WATER_CHECK_CACHE_FAILED_CALCULATION, caveWaterCheckCacheEnvironment, structure, 40, 0);
         registerTest(event, CAVE_WATER_CHECK_CACHE_EVICTION, caveWaterCheckCacheEnvironment, structure, 40, 0);
+
+        var lumberjackEnvironment = event.registerEnvironment(Identifier.fromNamespaceAndPath(Occultism.MODID, "lumberjack"));
+        registerTest(event, LUMBERJACK_REPLANTS_SINGLE_TRUNK, lumberjackEnvironment, structure, 40, 0);
+        registerTest(event, LUMBERJACK_REPLANTS_TWO_BY_TWO_TRUNK, lumberjackEnvironment, structure, 40, 0);
     }
 
     private static void registerTest(
