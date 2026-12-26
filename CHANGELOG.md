@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-1.272.3] - 2026-12-26
+### :bug: Bug Fixes
+- [`4ca5cb1`](https://github.com/klikli-dev/occultism/commit/4ca5cb18b209f86e485376c44107a5bf5cf5b42a) - update magic particles lib to 1.11.3 to fix black screen on startup *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.4-1.272.2] - 2026-12-25
 ### :bug: Bug Fixes
 - [`9c4840c`](https://github.com/klikli-dev/occultism/commit/9c4840c6ac9643a01f9c5c5d86eb1f3e060974b8) - lumberjack sapling loss, tree soils, and single-trunk replanting *(PR [#1764](https://github.com/klikli-dev/occultism/pull/1764) by [@Baughn](https://github.com/Baughn))*
@@ -3190,3 +3195,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-1.272.1]: https://github.com/klikli-dev/occultism/compare/release/v26.3-1.272.0...release/v26.3-1.272.1
 [release/v26.4-1.272.1]: https://github.com/klikli-dev/occultism/compare/release/v26.4-0.0.0...release/v26.4-1.272.1
 [release/v26.4-1.272.2]: https://github.com/klikli-dev/occultism/compare/release/v26.4-1.272.1...release/v26.4-1.272.2
+[release/v26.4-1.272.3]: https://github.com/klikli-dev/occultism/compare/release/v26.4-1.272.2...release/v26.4-1.272.3
